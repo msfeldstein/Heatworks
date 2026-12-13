@@ -1,0 +1,11 @@
+float3 n=abs(Face.xyz);float3 weight=n*n*n;
+weight/=max(.001,weight.x+weight.y+weight.z);
+float3 p=site*.412+Seed*84.;
+float3 triplanar=Texture2DSample(Rock,RockSampler,p.xy).rgb*weight.z+
+ Texture2DSample(Rock,RockSampler,p.xz).rgb*weight.y+
+ Texture2DSample(Rock,RockSampler,p.yz).rgb*weight.x;
+float wet=1-smoothstep(-2.2,-1.54,site.z);
+float flora=smoothstep(.36,.68,field.f(site.xy*.96+Seed))*smoothstep(.25,.87,n.z);
+float3 quartz=lerp(float3(.81,.79,.75),float3(1.18,1.097,.97),Seed);
+float3 col=lerp(triplanar*quartz*lerp(.52,1.56,Pigment.rgb),float3(.128,.123,.071),flora*.61);
+return col*(.96-.55*wet);

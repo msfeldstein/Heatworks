@@ -1,0 +1,14 @@
+
+float2 n=Texture2DSample(Bump,BumpSampler,stoneUV).rg*2.-1.;
+float2 side=sign(frac(panel+.5)-.5);
+float2 lip=(1.-smoothstep(.008,.031+pixel*.31,edge))*side;
+if(abs(Age-6.)<.1){
+ float2 groove=frac(wall/float2(2.,1.52)+.5)-.5;
+ return normalize(float3(n*.65-.32*sign(groove)*(1.-smoothstep(.005,.023,abs(groove)))*(1.-smoothstep(.02,.19,pixel)),1.));
+}
+if(abs(Age-7.)<.1)return normalize(float3(n*.3,1.));
+if(abs(Age-8.)<.1)return normalize(float3(.21*sin(wall.x*91.),.19*sin(wall.y*75.),1.));
+if(castWall)return normalize(float3(n*.49-.19*lip*(1.-smoothstep(.025,.165,pixel)),1.));
+float ridge=smoothstep(.11,.18,flute)-smoothstep(.22,.29,flute)-smoothstep(.66,.73,flute)+smoothstep(.77,.84,flute);
+if(roof)ridge=.16*sin(8.72665*wall.x);
+return normalize(float3(ridge*.51*filterRib,.0,1.));

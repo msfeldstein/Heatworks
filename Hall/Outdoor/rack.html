@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heatworks • Equipment gallery</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1419;color:#ecf3f1;font:16px/1.45 "Segoe UI",sans-serif}
+main{width:min(94vw,1500px);margin:0 auto;padding:30px 0}header,nav,footer,.pair,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:clamp(29px,4vw,47px);font-weight:540;line-height:1.15;margin-top:7px;letter-spacing:-.04em}
+small,.tag{font:600 12px/1.5 Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:#93ddce}
+header p,footer,article p,#desc{color:#acbdc2}header p{max-width:430px}
+nav{border-bottom:1px solid #34434a;justify-content:flex-start;margin:24px 0;gap:9px}
+button,a{color:inherit;font:inherit;cursor:pointer}button{background:#1d2d34;border:1px solid #3a4a51;border-radius:6px;padding:8px 14px}
+nav button{border-radius:0;border:0;background:none;color:#aac0c7;padding:12px 17px;border-bottom:3px solid transparent}
+nav button[aria-pressed=true]{border-color:#87e4cc;color:#a4f5df;background:#14282c}
+button:hover,button:focus-visible{background:#24413f}a{color:#96dfcb;text-decoration-thickness:1px;text-underline-offset:4px}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,396px),1fr));gap:20px}
+article{background:#142128;border:1px solid #2b3941;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+article>div{padding:18px 20px 19px;display:flex;flex-direction:column;gap:10px;flex:1}
+article p{flex:1;font-size:15px}.pair{justify-content:flex-start}.pair button{font-size:14px;padding:6px 10px}
+h2{font-size:21px;line-height:1.22;font-weight:600;letter-spacing:-.016em}
+img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}.photo{display:block;width:100%;padding:0;border:none;overflow:hidden;border-radius:0;background:#0b1114}
+.photo img{transition:transform .24s}.photo:hover img{transform:scale(1.045)}
+footer{margin-top:30px;border-top:1px solid #34434a;padding-top:17px;font-size:14px}
+dialog{border:1px solid #36474e;border-radius:10px;padding:0;width:min(97vw,1600px);background:#111d23;color:#edf3f2}
+dialog::backdrop{background:#03080bef}dialog img{max-height:73vh;background:#081015}
+.bar{padding:12px 18px}.bar button{padding:5px 13px}#desc{padding:0 18px 16px;font-size:15px}
+@media(max-width:700px){main{padding-top:15px}nav{gap:3px}nav button{padding:8px 7px;font-size:14px}}
+</style>
+<main>
+<header><div><small>Heatworks &nbsp; / &nbsp; Outdoor Works</small><h1>Equipment gallery</h1></div>
+<p>30 views from the Unreal build. Open an image and use the arrow keys to step through the family. Press Esc to return.</p></header>
+<nav aria-label="Equipment family"></nav><section aria-label="Equipment views"></section>
+<footer><span>In the game, select a part and choose <b>Inspect alone</b>. Section views show illustrative internals.</span><a href="Hall/Outdoor/README.md">Model notes and references</a></footer>
+</main>
+<dialog aria-labelledby="caption">
+<a target="_blank" rel="noopener" id="full"><img id="hero" alt=""></a>
+<div class="bar"><h2 id="caption"></h2><div class="pair"><small id="count"></small><button id="prev" aria-label="Previous view">←</button><button id="next" aria-label="Next view">→</button><button id="close">Close</button></div></div>
+<p id="desc"></p>
+</dialog>
+<script>
+const groups=[
+ ['Cooling',[
+ [1,'Natural-draft tower','116 m tall','A curved concrete shell rests on paired diagonal legs. The basin, fill supports and inner lining are visible through the openings.'],
+ [2,'Mechanical-draft tower','Six cells','Flared fan stacks sit above louvred inlets. The cold basin runs the length of the bank.'],
+ [3,'Hybrid tower','Six cells','An upper dry coil bank and headers sit above the wet section. Look for the finned panels below the fan deck.'],
+ [4,'Air-cooled condenser','15 fan bays','The inclined fin banks meet at three high headers. The fans sit below the A-frames.'],
+ [5,'River intake and outfall','Separate channels','The intake has angled trash racks, screen housings and a lifting gantry. The adjacent channel carries the return flow.']]],
+ ['Heat supply',[
+ [6,'Coal boiler','68 m tall','The steel frame carries the furnace, back pass and service decks. The coal mills sit below the steam drum.'],
+ [7,'American PWR','Illinois reference','The concrete drum and broad metal crown retain the proportions of the earlier Byron and Braidwood study.'],
+ [8,'Gas turbine and HRSG','42 m tall','Follow the equipment from the intake filters and acoustic enclosure to the heat recovery banks, drums and stack.'],
+ [9,'Geothermal wellfield','Four separator modules','Wellhead valves, separator vessels, raised access decks and insulated headers share the compact pad.']]],
+ ['Turbine train',[
+ [10,'High-pressure turbine','HP','The split casing, valve chest and bearing lines frame a compact rotor.',20,'Seven example pairs with the upper casing removed.'],
+ [11,'Intermediate-pressure turbine','IP','The wider body has a raised crossover, oil lines and instrument panel.',21,'Six example pairs with increasing blade height.'],
+ [12,'Low-pressure turbine','LP','Two broad exhaust hoods flank the central inlet.',22,'The two flow paths mirror five example rows per side.'],
+ [13,'Generator','Synchronous machine','End covers, cooling grilles and a local panel flank the shaft.',23,'The display exposes the rotor, retaining rings and lower stator windings.'],
+ [14,'Reheater','Vertical bank','A braced casing encloses the inlet and outlet headers and tube bank.',24,'Nine illustrative serpentine circuits connect the headers.']]],
+ ['Water systems',[
+ [15,'Surface condenser','Water boxes and hotwell','Expansion joints, vent lines and stiffeners surround the steam neck.',25,'The exposed tube banks use a reduced tube count for performance.'],
+ [16,'Boiler feed pump','Multistage','A seal supply assembly and local controls sit beside the barrel and driver.',26,'The impeller stack follows the pump workshop stage count.'],
+ [17,'Circulating water pump','Single unit','The motor and pump share a base with a local instrument stand and small-bore services.',27,'The removable cover exposes the impeller.'],
+ [30,'Circulating pump bank','Three units','Shared suction and discharge headers connect the parallel machines. Inspect an individual pump outside a bank for a section view.'],
+ [18,'Open feedwater heater','Deaerator','Relief fittings, instrument lines and access platforms surround the storage vessel.',28,'The upper section reveals the sprays and tray stack.'],
+ [19,'Closed feedwater heater','Shell and tube','A split water box and external return pipe sit beside a lagged shell.',29,'The section shows the separated channels, supports and U-tube returns.']]]
+];
+const $=s=>document.querySelector(s),dialog=$('dialog'),path=i=>'Hall/Outdoor/Views/rack'+i+'.png';
+let list=[],pos=0;
+function show(i){
+ pos=(i+list.length)%list.length;
+ const [n,name,desc]=list[pos];
+ $('#hero').src=$('#full').href=path(n);$('#hero').alt=name;
+ $('#caption').textContent=name;$('#desc').textContent=desc;$('#count').textContent=(pos+1)+' / '+list.length;
+ if(!dialog.open)dialog.showModal()
+}
+function select(index){
+ $('section').replaceChildren();list=[];
+ [...$('nav').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+ for(const [n,name,tag,desc,inside,detail] of groups[index][1]){
+  const a=document.createElement('article'),j=list.length;
+  list.push([n,name,desc]);if(inside)list.push([inside,name+' · Section',detail]);
+  a.innerHTML='<button class="photo"><img src="'+path(n)+'" alt="Open '+name+'"></button><div><span class="tag">'+tag+'</span><h2>'+name+'</h2><p>'+desc+'</p><div class="pair"><button>Full view</button>'+(inside?'<button>View section</button>':'')+'</div></div>';
+  a.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>show(i===2?j+1:j));$('section').append(a)
+ }
+}
+groups.forEach(([name],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>select(i);$('nav').append(b)});
+$('#prev').onclick=()=>show(pos-1);$('#next').onclick=()=>show(pos+1);$('#close').onclick=()=>dialog.close();
+document.addEventListener('keydown',e=>{if(dialog.open&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(pos+(e.key==='ArrowRight'?1:-1))}});
+select(0)
+</script></html>

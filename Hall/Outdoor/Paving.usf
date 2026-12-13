@@ -1,0 +1,13 @@
+float d=max(length(ddx(uv)),length(ddy(uv)));
+float concrete=step(.184,Tint.g);
+float aggregate=(field.n(uv*45)-.5)*(1.-smoothstep(.01,.17,d));
+float wear=(field.f(uv*.28)-.5);
+float2 tile=abs(frac((uv+4.5)/9)-.5)*9;
+float joint=1-smoothstep(.015,.046+d*.4,min(tile.x,tile.y));
+float variation=1.+aggregate*.46+wear*.28+(field.n(uv*1.42)-.5)*.145;
+float lane=min(abs(uv.y-34),abs(uv.x+89));
+float tyre=1-smoothstep(.04,.27,abs(abs(lane-1.95)-.92));
+variation-=.081*tyre*(1.-concrete);
+variation-=joint*concrete*.16*(1.-smoothstep(.03,.55,d));
+float3 road=Texture2DSample(Tar,TarSampler,uv*.16).rgb;
+return float4(Tint.rgb*variation*lerp(.54+min(road*5.2,1.51),float3(1.,1.,1.),concrete),1);

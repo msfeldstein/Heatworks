@@ -1,0 +1,32 @@
+
+#charts{color:var(--mint)}
+#diagrams{width:min(1180px,97vw);max-width:97vw;max-height:96vh;padding:19px 23px;font-variant-numeric:tabular-nums}
+#diagrams h2{font-size:22px}#diagrams .group{gap:6px;flex-wrap:wrap}
+#diagrams .hint5{color:#b5d0da;font-size:13px;line-height:1.5}
+#diagrams .controls5{display:flex;gap:16px;margin:13px 0 10px;flex-wrap:wrap}
+.controls5 label{flex:1;min-width:128px;font-size:12px;color:var(--muted)}.controls5 select{display:block;width:100%;color:var(--fg);margin-top:4px;padding:6px 9px}
+.metrics5{display:grid;grid-template-columns:repeat(4,1fr);padding:8px 0;margin-bottom:10px;background:#0b212c;border:1px solid var(--edge);border-radius:8px}
+.metrics5 div{padding:0 14px;border-right:1px solid var(--edge)}.metrics5 div:last-child{border:0}.metrics5 strong{font-size:19px;display:inline-block;margin-right:9px}.metrics5 small{display:block}.metrics5 span{color:var(--mint);font-size:13px;white-space:nowrap}
+.plotwrap5{display:grid;grid-template-columns:minmax(0,1fr) 259px;gap:13px}
+.plotwrap5>div{background:#0a202b;border:1px solid var(--edge);border-radius:8px;min-width:0;padding:12px}
+#steamPlot{display:block;width:100%;max-height:50vh;min-height:260px;cursor:crosshair;margin:2px 0}
+#steamPlot text{font:600 12px 'Segoe UI',sans-serif;text-anchor:middle}
+#steamPlot .grid5 text{font-weight:400;fill:#b0cbd6}.grid5 path{stroke:#26434f;stroke-width:.85}.axis5{fill:#d5e7ec}
+#steamPlot [data-state]{cursor:pointer}#steamPlot [data-state]:hover circle{stroke:white}
+.key5{display:flex;justify-content:center;flex-wrap:wrap;gap:5px 15px;font-size:12px;font-weight:600}
+.key5 span:not(:last-child):before{content:'';display:inline-block;width:13px;height:3px;margin-right:5px;vertical-align:middle;background:currentColor}
+#probeInfo{font-size:15px;padding:2px 3px 8px}#probeInfo>div:nth-child(2){color:var(--muted);font-size:13px;margin-bottom:6px}
+#probeInfo .line{font-size:13px;min-height:30px;padding:4px 0;gap:2px}#probeInfo .line b{white-space:nowrap}
+.inspector5{display:flex;flex-direction:column}.states5{flex:1;height:0;min-height:140px;overflow:auto;scrollbar-width:thin}
+.state5{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;padding:4px 6px;font-weight:400}.state5 b{display:inline-block;width:20px;text-align:center;margin-right:6px}.state5.current{border-color:#437485;background:#183e4b;color:#fff}
+.bottom5{margin-top:11px}.bottom5 button{white-space:nowrap}
+@media(max-width:960px){#diagrams{padding:14px}.plotwrap5{grid-template-columns:1fr}.inspector5{display:grid;grid-template-columns:1fr 1fr;gap:16px}.states5{height:180px}#diagrams .row{flex-wrap:wrap}.metrics5 strong{font-size:15px}#saveBar{gap:2px}#saveBar button{padding:6px;font-size:12px}}
+@media(max-width:600px){.metrics5{grid-template-columns:1fr 1fr}.inspector5{grid-template-columns:1fr}#steamPlot{min-height:unset}}
+
+#diagrams .inspector5{contain:size}
+#diagrams select[data-cycle="22"],select[data-k="22"]{min-width:153px}
+#diagrams .state5{min-height:28px}
+@media(max-width:960px){#diagrams .inspector5{contain:none}}
+@media(max-height:830px) and (min-width:961px){
+ #diagrams{padding:12px 17px}#diagrams .controls5{margin:6px 0}.metrics5{padding:5px 0;margin-bottom:6px}.bottom5{margin-top:6px}.plotwrap5>div{padding:8px}#steamPlot{max-height:48vh}
+}

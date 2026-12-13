@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Heatworks • Outdoor Works</title>
+<style>
+*{box-sizing:border-box}body{background:#0b151c;color:#e6f1f1;font:16px/1.45 "Segoe UI",sans-serif;margin:0}main{width:min(94vw,1380px);margin:auto;padding:24px 0}header,nav,.info{display:flex;align-items:center;justify-content:space-between;gap:16px}header{padding-bottom:18px}em{font:700 12px Consolas,monospace;letter-spacing:.1em;color:#77ddc4}h1{font-size:clamp(24px,3vw,36px);line-height:1.1;margin:7px 0;font-weight:600}aside{font-size:14px;color:#a1b7c3;text-align:right}aside strong{color:white}figure{background:#111f28;margin:0;overflow:hidden;border-radius:12px;border:1px solid #263b4a}#compare{display:flex;gap:10px;align-items:center;padding:7px 0 12px;color:#9bc4ba;font-size:14px}#compare[hidden]{display:none}#compare input{flex:1;accent-color:#80e1c2;cursor:ew-resize}#frame{position:relative}#prior{position:absolute;inset:0;pointer-events:none;clip-path:inset(0 100% 0 0)}#prior[hidden]{display:none}img{display:block;width:100%;object-fit:contain;max-height:65vh}nav{gap:4px;background:#14242e;padding:8px;flex-wrap:wrap}button{flex:auto;padding:11px 8px;color:#b7c9d0;font:600 14px "Segoe UI";background:none;border:0;border-radius:6px;cursor:pointer}button:hover{background:#2b414f}button[aria-pressed=true]{background:#80e1c2;color:#10232d}.info{margin:12px 0}p{margin:0;color:#bedaeb}small{color:#91a6b2}a{color:#88e3c9}kbd{font:13px Consolas;background:#1f323e;padding:3px 6px;border-radius:4px}footer{padding-top:15px;border-top:1px solid #29404c;font-size:14px;color:#8aa3b0}@media(max-width:720px){header,.info{display:block}aside{text-align:left}button{flex:1 1 30%}}
+</style>
+<main><header><div><em>HEATWORKS &nbsp; / &nbsp; UNREAL ENGINE 5.9</em><h1>Riverbend No. 1</h1></div><aside>Start the playable outdoor build<br><strong>F:\Heatworks\Play Outdoor.cmd</strong></aside></header>
+<figure><div id="frame"><img id="pic" alt=""><img id="prior" alt="" hidden></div><nav aria-label="Unreal views"></nav></figure>
+<div class="info"><p id="caption"></p><small><kbd>←</kbd> <kbd>→</kbd> &nbsp; Browse renders</small></div>
+<label id="compare"><span>Earlier model</span><input type="range" value="0" min="0" max="100" aria-label="Reveal earlier model"><span>Updated model</span></label><footer>Captured in the running game with the interface hidden. The tube groups are schematic. &nbsp; <a href="Process schematics.html">Process schematics</a> · <a href="Pumps and heaters.html">Pumps and feedwater heaters</a> · <a href="Hall/Outdoor/README.md">Controls and assumptions</a> · <a href="Outdoor plant plan.html">Scale study</a></footer></main>
+<script>
+const views=[
+['Station','A 116 m natural draft tower and the boiler frame flank the steam train. Press Home to frame the station.'],
+['Turbine deck','Unit frames the shaft line 12 m above grade. The large crossover feeds the low-pressure casing above the condenser.'],
+['Tube bundles','Cut exposes the tubes and the hotwell inside the 14 × 9 × 11 m condenser envelope.'],
+['Ground level','Walk puts the camera at 1.72 m. Move with WASD and drag to look up at the exhaust hood.'],
+['Enclosure','Bldg adds a removable turbine building around the shaft line.'],
+['Site boundary','Plot shows the entire 600 × 400 m parcel, switchyard and riverbank. Grid marks 5 m intervals.'],
+['HP turbine','Follow the shaft from the front bearing to the split casing. Paired valve actuators flank the steam inlet.'],
+['Generator','Six cooler packs flank the stator. The ribbed housing at the free end encloses the exciter.'],
+['Condenser','Inspect alone hides the surrounding steelwork and pipes. The two large flanges on the divided water box are the cooling-water connections.']
+];let index=0;
+const buttons=views.map(([name],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>go(i);document.querySelector('nav').append(b);return b});
+const slider=document.querySelector('#compare input'),prior=document.getElementById('prior');
+slider.oninput=()=>{prior.style.clipPath='inset(0 '+(100-slider.value)+'% 0 0)'};
+function go(i){index=(i+views.length)%views.length;const image=document.querySelector('img');image.src='Hall/Outdoor/Views/'+(index+1)+'.png';image.alt=views[index][0];
+ const compare=index>=1&&index<=3;
+ prior.hidden=document.getElementById('compare').hidden=!compare;
+ if(compare){prior.src='Hall/Outdoor/Views/before'+(index+1)+'.png';slider.value=0;slider.oninput()}
+ document.getElementById('caption').textContent=views[index][1];buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===index)))}
+window.onkeydown=e=>{if(e.target===slider)return;if(e.key==='ArrowRight')go(index+1);if(e.key==='ArrowLeft')go(index-1)};go(1)
+</script></html>

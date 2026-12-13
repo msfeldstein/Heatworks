@@ -1,0 +1,46 @@
+// World-space ribbons and tube sleeves. Tex.x is arc length in metres.
+// The circulation speed is deliberately compressed for legibility.
+float service=floor(Pigment.r*10.+.5);
+float mode=floor(Pigment.g*10.+.5);
+float flux=saturate(Pigment.b);
+float progress=Along.x,seed=Along.y;
+float3 tint=service<.5?float3(1.,.431,.043):service<1.5?float3(.018,.47,1.02):service<2.5?float3(1.,.103,.12):float3(.56,.20,1.);
+float3 head=lerp(tint,float3(1.,1.,.95),.70);
+float hot=(service<.5||abs(service-2.)<.5)?1.:0.;
+float speed=(.46+.54*flux)*lerp(1.,1.33,hot);
+float stepM=mode<.5?7.2:mode<1.5?1.77:mode<2.5?2.15:mode<3.5?.23:1.45;
+float t=Clock*speed*(mode<.5?.83:mode<2.5?1.04:mode<3.5?3.1:.73)+seed*5.67;
+float path=Tex.x/stepM;
+float age=frac(t-path+.038);
+float trail=smoothstep(0.,.045,age)*(1.-smoothstep(.045,.71,age));
+float peak=smoothstep(.0,.045,age)*(1.-smoothstep(.045,.14,age));
+float pixel=fwidth(path);
+float fade=smoothstep(.1,.54,pixel);
+float alpha=0.;
+float3 color=lerp(tint*1.12,head*1.48,peak);
+if(mode<.5){
+ // A moving family of circumferential bands follows every bend.
+ float ridge=1.-smoothstep(.022,.067,abs(age-.077));
+ alpha=lerp(.026+.51*trail*trail+.51*ridge,.18,fade);
+ color=lerp(tint*.96,head*1.7,ridge);
+}else if(mode<1.5){
+ // Steam filaments and internal water paths.
+ alpha=.19+.57*trail+.24*peak;
+ color+=tint*.38*trail;
+}else if(mode<2.5){
+ // Trace a tube, including its return bend.
+ alpha=.33+.49*trail+.17*peak;
+}else if(mode<3.5){
+ float bead=1.-smoothstep(.025,.24,abs(age-.31));
+ alpha=.11+.89*bead;
+ color=lerp(tint,head,bead);
+}else{
+ // A low-opacity turbulent envelope behind the brighter streamlines.
+ float a=Tex.y*6.283185;
+ float2 ripple=float2(Tex.x*2.7-Clock*speed*2.4,seed*53.)+float2(cos(a),sin(a))*.73;
+ float f=field.f(ripple+field.spin(ripple)*.53);
+ alpha=(.07+.27*smoothstep(.24,.82,f))*(.52+.48*trail);
+ color=lerp(tint,head,.27+.53*f);
+}
+if(mode>.5)alpha*=smoothstep(0.,.035,progress)*(1.-smoothstep(.93,1.,progress));
+return float4(color,saturate(alpha)*(.65+.35*flux));

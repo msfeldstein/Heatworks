@@ -1,0 +1,131 @@
+{
+  "StudioFinish": {
+    "size": "1536 × 900",
+    "suites": [
+      "PROCESS CHECKS",
+      "REGRESSION",
+      "ECONOMICS",
+      "PATHS",
+      "GESTURES",
+      "STUDIO"
+    ],
+    "passMessages": 156,
+    "offscreen": {
+      "windows": 16,
+      "frames": 7284,
+      "medianWindowFPS": 145.8,
+      "medianWindowP50ms": 5.54,
+      "medianWindowP95ms": 11.535,
+      "worstFrameMs": 704.49,
+      "uploads": 33,
+      "meanUploadMs": 1.146
+    }
+  },
+  "StudioFinalCareer": {
+    "size": "1536 × 900",
+    "suites": [
+      "PROCESS CHECKS",
+      "REGRESSION",
+      "SHIFT",
+      "UTILITY SIM",
+      "UTILITY"
+    ],
+    "passMessages": 209,
+    "offscreen": {
+      "windows": 25,
+      "frames": 11724,
+      "medianWindowFPS": 122.1,
+      "medianWindowP50ms": 6.87,
+      "medianWindowP95ms": 13.48,
+      "worstFrameMs": 714.62,
+      "uploads": 22,
+      "meanUploadMs": 1.588
+    }
+  },
+  "StudioMechanical": {
+    "size": "1536 × 900",
+    "suites": [
+      "PROCESS CHECKS",
+      "REGRESSION",
+      "LP HEADER",
+      "PROCESS FLOW",
+      "WATER FX",
+      "MOTION",
+      "ALL PLANT SUITES"
+    ],
+    "passMessages": 214,
+    "offscreen": {
+      "windows": 39,
+      "frames": 18423,
+      "medianWindowFPS": 192.5,
+      "medianWindowP50ms": 3.97,
+      "medianWindowP95ms": 9.86,
+      "worstFrameMs": 13289.92,
+      "uploads": 36,
+      "meanUploadMs": 0.806
+    }
+  },
+  "StudioCertification": {
+    "size": "1536 × 900",
+    "suites": [
+      "PROCESS CHECKS",
+      "REGRESSION",
+      "ECONOMICS",
+      "PATHS",
+      "ENVELOPE",
+      "PROJECTS",
+      "CIVIL",
+      "CONNECTIONS",
+      "TOURS",
+      "GESTURES",
+      "STUDIO"
+    ],
+    "passMessages": 246,
+    "offscreen": {
+      "windows": 41,
+      "frames": 19507,
+      "medianWindowFPS": 156.9,
+      "medianWindowP50ms": 4.93,
+      "medianWindowP95ms": 10.95,
+      "worstFrameMs": 685.28,
+      "uploads": 99,
+      "meanUploadMs": 1.071
+    },
+    "p50_p95_p99_ms": {
+      "solve": [
+        2.4,
+        2.8,
+        2.9
+      ],
+      "describeScene": [
+        5.4,
+        6.3,
+        6.5
+      ],
+      "cameraInterval": [
+        16.7,
+        16.8,
+        16.8
+      ]
+    },
+    "syntheticPointerMs": {
+      "part:y": [
+        0.3,
+        1.4
+      ],
+      "part:x": [
+        0.3,
+        2.5
+      ],
+      "via:y": [
+        0.1,
+        0.6
+      ]
+    }
+  },
+  "sha256": {
+    "Outdoor/sim.wasm": "883e5974d4e5a0ace96a9ab5e782b761c74540983a6e64a0c47666631254f910",
+    "Content/Controls/yard.html": "721e97e0e36d90b1b0af62b40217874db7b3ae2ef52ebdf0b3efafdf5d07c96a",
+    "Binaries/Win64/UnrealEditor-HeatworksHall.dll": "adac65fd423422abdefaa5f72d4b4a7fb5f47163a1eb7b1c9146e7b5927de2ca"
+  }
+}

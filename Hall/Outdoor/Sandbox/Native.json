@@ -1,0 +1,250 @@
+{
+  "SandboxFinishEdit": {
+    "resolutions": [
+      [
+        1920,
+        1080
+      ]
+    ],
+    "suites": [
+      "PROCESS CHECKS",
+      "REGRESSION",
+      "PARCEL",
+      "PLANS",
+      "FIXTURE",
+      "CORRIDORS",
+      "INDEX",
+      "GROW",
+      "CAMPUS",
+      "COORDINATION",
+      "SANDBOX"
+    ],
+    "passMessages": 198,
+    "captures": 29
+  },
+  "SandboxFinishSources": {
+    "resolutions": [
+      [
+        1920,
+        1080
+      ]
+    ],
+    "suites": [
+      "PROCESS CHECKS",
+      "REGRESSION",
+      "SUPPLIES",
+      "SECTIONS",
+      "GRID",
+      "BATTERY",
+      "EXPORT",
+      "CELLS",
+      "SOLAR",
+      "SANDBOX"
+    ],
+    "passMessages": 236,
+    "captures": 57
+  },
+  "SandboxFinishLive": {
+    "resolutions": [
+      [
+        2560,
+        1440
+      ]
+    ],
+    "suites": [
+      "PROCESS CHECKS",
+      "REGRESSION",
+      "EXHIBITS",
+      "ACCESS",
+      "FLEET",
+      "ATLAS",
+      "BASIN",
+      "SANDBOX"
+    ],
+    "passMessages": 222,
+    "captures": 43
+  },
+  "SandboxFinishStudio": {
+    "resolutions": [
+      [
+        1600,
+        900
+      ]
+    ],
+    "suites": [
+      "PROCESS CHECKS",
+      "REGRESSION",
+      "ECONOMICS",
+      "PATHS",
+      "ENVELOPE",
+      "CIVIL",
+      "CONNECTIONS",
+      "TOURS",
+      "GESTURES",
+      "STUDIO"
+    ],
+    "passMessages": 207,
+    "captures": 40,
+    "timings_ms_p50_p95_p99": {
+      "solve": [
+        2.4,
+        2.7,
+        2.9
+      ],
+      "reuseDraw": [
+        4.3,
+        4.7,
+        4.9
+      ],
+      "controls": [
+        16.7,
+        16.7,
+        16.8
+      ]
+    }
+  },
+  "SandboxFinishMachines": {
+    "resolutions": [
+      [
+        1600,
+        900
+      ]
+    ],
+    "suites": [
+      "PROCESS CHECKS",
+      "REGRESSION",
+      "LP HEADER",
+      "PROCESS FLOW",
+      "WATER FX",
+      "MOTION",
+      "ALL PLANT SUITES"
+    ],
+    "passMessages": 214,
+    "captures": 33
+  },
+  "SandboxFullSize": {
+    "resolutions": [
+      [
+        2560,
+        1440
+      ]
+    ],
+    "suites": [
+      "PROCESS CHECKS",
+      "REGRESSION",
+      "SCALE",
+      "CAMPUS",
+      "COORDINATION",
+      "FLIGHT",
+      "SANDBOX"
+    ],
+    "passMessages": 164,
+    "captures": 24,
+    "orbit": [
+      {
+        "frames": 480,
+        "fps": 153.1,
+        "medianMS": 6.52,
+        "p95MS": 7.23,
+        "maxMS": 8.03
+      },
+      {
+        "frames": 480,
+        "fps": 152.9,
+        "medianMS": 6.53,
+        "p95MS": 7.22,
+        "maxMS": 15.56
+      },
+      {
+        "frames": 480,
+        "fps": 152.7,
+        "medianMS": 6.56,
+        "p95MS": 7.25,
+        "maxMS": 14.77
+      }
+    ],
+    "camera": {
+      "count": 726.0,
+      "medianMS": 16.7,
+      "p95MS": 18.2,
+      "maxMS": 19.6
+    }
+  },
+  "SandboxTerrain2": {
+    "resolutions": [
+      [
+        1280,
+        720
+      ]
+    ],
+    "suites": [
+      "PROCESS CHECKS",
+      "REGRESSION",
+      "ATLAS",
+      "MILL",
+      "SANDBOX"
+    ],
+    "passMessages": 109,
+    "captures": 18
+  },
+  "SandboxPortfolio2": {
+    "resolutions": [
+      [
+        1920,
+        1080
+      ]
+    ],
+    "suites": [
+      "PROCESS CHECKS",
+      "REGRESSION",
+      "PROFILES",
+      "MANUAL",
+      "WHOLE",
+      "SANDBOX"
+    ],
+    "passMessages": 155,
+    "captures": 23
+  },
+  "SandboxFinalSave": {
+    "resolutions": [
+      [
+        1536,
+        900
+      ]
+    ],
+    "suites": [
+      "PROCESS CHECKS",
+      "REGRESSION",
+      "NAMED",
+      "WHOLE",
+      "MANUAL",
+      "EXHIBITS",
+      "FLIGHT",
+      "SANDBOX"
+    ],
+    "passMessages": 208,
+    "captures": 23
+  },
+  "SandboxFinalSmall": {
+    "resolutions": [
+      [
+        1280,
+        720
+      ]
+    ],
+    "suites": [
+      "PROCESS CHECKS",
+      "REGRESSION",
+      "GROUNDS",
+      "MANUAL",
+      "WHOLE",
+      "PLANS",
+      "SHOP",
+      "YARD",
+      "EXHIBITS",
+      "SANDBOX"
+    ],
+    "passMessages": 230,
+    "captures": 38
+  }
+}

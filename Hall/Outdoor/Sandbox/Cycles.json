@@ -1,0 +1,199 @@
+{
+  "cases": 192,
+  "plants": {
+    "Lakeshore \u00b7 triple LP": {
+      "points": 12,
+      "permitted": 8,
+      "worst": 0.00028066061712073305,
+      "metric": "extractions"
+    },
+    "Summit \u00b7 supercritical": {
+      "points": 12,
+      "permitted": 8,
+      "worst": 0.00018158754901798158,
+      "metric": "hp"
+    },
+    "Canyon \u00b7 combined cycle": {
+      "points": 12,
+      "permitted": 12,
+      "worst": 0.0003451867231558363,
+      "metric": "extractions"
+    },
+    "Cascades \u00b7 flash steam": {
+      "points": 12,
+      "permitted": 8,
+      "worst": 6.0456288404663167e-05,
+      "metric": "hp"
+    },
+    "Twin flow": {
+      "points": 12,
+      "permitted": 8,
+      "worst": 0.0002649259681663731,
+      "metric": "extractions"
+    },
+    "Estuary \u00b7 ABWR": {
+      "points": 12,
+      "permitted": 8,
+      "worst": 0.00028594627844537605,
+      "metric": "extractions"
+    },
+    "Willow \u00b7 Compact BWR": {
+      "points": 12,
+      "permitted": 8,
+      "worst": 0.00012539731767334487,
+      "metric": "extractions"
+    },
+    "North Channel \u00b7 PHWR": {
+      "points": 12,
+      "permitted": 8,
+      "worst": 0.0002641538269673174,
+      "metric": "extractions"
+    },
+    "High Moor \u00b7 Gas cooled": {
+      "points": 12,
+      "permitted": 8,
+      "worst": 0.00029691001388680734,
+      "metric": "extractions"
+    },
+    "Junction \u00b7 Grid and storage": {
+      "points": 12,
+      "permitted": 8,
+      "worst": 0.00031871369509017496,
+      "metric": "extractions"
+    },
+    "Crossroads \u00b7 Split grid": {
+      "points": 12,
+      "permitted": 8,
+      "worst": 0.0002649259681663731,
+      "metric": "extractions"
+    },
+    "Sawmill \u00b7 Wood chips": {
+      "points": 12,
+      "permitted": 8,
+      "worst": 0.0002364503343464483,
+      "metric": "extractions"
+    },
+    "Solstice \u00b7 Salt tower": {
+      "points": 12,
+      "permitted": 9,
+      "worst": 0.00024413029316908453,
+      "metric": "extractions"
+    },
+    "Mill Creek \u00b7 Rail yard": {
+      "points": 12,
+      "permitted": 8,
+      "worst": 0.0002364503343464483,
+      "metric": "extractions"
+    },
+    "High Line \u00b7 Elevated works": {
+      "points": 12,
+      "permitted": 8,
+      "worst": 0.00031871369519526836,
+      "metric": "extractions"
+    },
+    "Riverbend No. 1": {
+      "points": 12,
+      "permitted": 8,
+      "worst": 0.00031871369509017496,
+      "metric": "extractions"
+    }
+  },
+  "largest": {
+    "flow": {
+      "name": "Estuary \u00b7 ABWR",
+      "climate": 1,
+      "level": 1,
+      "relative": 9.833123219267804e-05,
+      "solver": 1882.8927734757533,
+      "heos": 1882.7076445132097
+    },
+    "extractions": {
+      "name": "Canyon \u00b7 combined cycle",
+      "climate": 2,
+      "level": 1,
+      "relative": 0.0003451867231558363,
+      "solver": 15.57229826511767,
+      "heos": 15.566924769366919
+    },
+    "turbine": {
+      "name": "Summit \u00b7 supercritical",
+      "climate": 2,
+      "level": 0.85,
+      "relative": 4.716457676784298e-05,
+      "solver": 175.0122633767345,
+      "heos": 175.0040093866991
+    },
+    "hp": {
+      "name": "High Moor \u00b7 Gas cooled",
+      "climate": 1,
+      "level": 0.55,
+      "relative": 0.0002254970610648476,
+      "solver": 84.20105693193813,
+      "heos": 84.18207412162936
+    },
+    "ip": {
+      "name": "Sawmill \u00b7 Wood chips",
+      "climate": 1,
+      "level": 0.55,
+      "relative": 7.14899755047119e-05,
+      "solver": 8.413761072897813,
+      "heos": 8.414362615475081
+    },
+    "lp": {
+      "name": "Canyon \u00b7 combined cycle",
+      "climate": 2,
+      "level": 0.85,
+      "relative": 8.370656509461187e-05,
+      "solver": 69.27974293730689,
+      "heos": 69.28554259208799
+    },
+    "reject": {
+      "name": "Canyon \u00b7 combined cycle",
+      "climate": 1,
+      "level": 0.55,
+      "relative": 7.685970002949172e-05,
+      "solver": 148.52719968619428,
+      "heos": 148.5386163196874
+    },
+    "quality": {
+      "name": "High Moor \u00b7 Gas cooled",
+      "climate": 1,
+      "level": 0.55,
+      "relative": 5.9076620984045986e-05,
+      "solver": 91.61715469249957,
+      "heos": 91.62256744419005
+    },
+    "gross": {
+      "name": "Summit \u00b7 supercritical",
+      "climate": 2,
+      "level": 0.85,
+      "relative": 4.716457676789986e-05,
+      "solver": 172.3870794260835,
+      "heos": 172.3789492458986
+    },
+    "feed": {
+      "name": "High Moor \u00b7 Gas cooled",
+      "climate": 0,
+      "level": 0.55,
+      "relative": 8.870459458194544e-05,
+      "solver": 6.701852879455667,
+      "heos": 6.701258447041933
+    },
+    "net": {
+      "name": "Summit \u00b7 supercritical",
+      "climate": 2,
+      "level": 0.85,
+      "relative": 5.049426203849459e-05,
+      "solver": 159.8835195302171,
+      "heos": 159.875446737516
+    },
+    "eff": {
+      "name": "Summit \u00b7 supercritical",
+      "climate": 2,
+      "level": 0.85,
+      "relative": 5.049426203852792e-05,
+      "solver": 37.61965165416873,
+      "heos": 37.61775217353318
+    }
+  }
+}

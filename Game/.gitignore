@@ -1,0 +1,10 @@
+/Binaries/
+/DerivedDataCache/
+/Intermediate/
+/Saved/
+/.vs/
+/Tools/*.exe
+/Tools/*.pdb
+*.sln
+*.slnx
+

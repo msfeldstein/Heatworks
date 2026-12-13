@@ -1,0 +1,16 @@
+// Matching sky coordinates with a ground-side lobe. Give the panel tiles
+// independent normal errors and anti-aliased reflectance at the edges.
+float2 uv=Tex.xy*float2(6.,5.);
+float2 salt=floor(uv);
+float2 noise=frac(sin(float2(dot(salt,float2(36.,82.41)),dot(salt,float2(7.,28.11))))*391.081);
+float3 r=normalize(Ray.xyz+float3((noise.x-.5)*.021,0,(noise.y-.5)*.021));
+float2 dd=max(fwidth(uv),float2(.0001,.0001));
+float2 seam=1-smoothstep(.018-dd*.64,.018+dd*.64,.5-abs(frac(uv)-.5));
+float edge=(1-saturate(max(dd.x,dd.y)*3))*max(seam.x,seam.y);
+float2 st=float2(atan2(r.y,r.x)*.15915494+.34+Time*.000043,acos(clamp(abs(r.z),0.,1.))*.31830989);
+float lod=clamp(log2(max(dd.x,dd.y)*64),0.,7.);
+float3 sky=Texture2DSampleLevel(Clouds,CloudsSampler,st,lod).rgb;
+float3 rgb=lerp(float3(.105,.156,.125),sky*float3(.91,1,1.06),smoothstep(-.15,.064,r.z));
+rgb+=float3(.49,.59,.63)*pow(1-abs(r.z),13.);
+rgb*=Mood==2?float3(.022,.056,.12):Mood==3?float3(.87,.94,.99):Mood==1?float3(1.27,.66,.36):float3(1,1,1);
+return .94*lerp(rgb,float3(.07,.104,.14),edge);

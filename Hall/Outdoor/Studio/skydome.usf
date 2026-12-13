@@ -1,0 +1,15 @@
+float3 d=-normalize(Eye.xyz);
+float2 st=float2(atan2(d.y,d.x)*.15915494+.34+Clock*.000043,acos(clamp(d.z,-1.,1.))*.31830989);
+float3 pixel=Texture2DSampleLevel(SkyPhoto,SkyPhotoSampler,st,0).rgb;
+float haze=1-smoothstep(0.,.42,d.z);
+float alignment=saturate(dot(d,normalize(Sun.rgb)));
+float3 sky=pow(max(0.,pixel),1.08)*SkyTint.rgb;
+float cloud=saturate(pixel.r-.25*pixel.b);
+float3 dust=Edge.rgb*haze*(.27+cloud*.44);
+sky+=dust;
+if(Mood>.5 && Mood<1.5)sky+=float3(1.35,.52,.13)*pow(alignment,23.)*(.18+1.2*cloud);
+if(Mood>1.5)sky+=float3(.026,.045,.11)*pow(alignment,36.);
+float disc=smoothstep(.99990,.999946,alignment);
+float3 sun=Mood>1.5?float3(.76,.91,1.4):float3(7.1,4.45,2.);
+sky+=sun*(disc+.16*pow(alignment,370.))*(1.-.78*cloud);
+return float4(sky,smoothstep(.015,.104,d.z)*.98);

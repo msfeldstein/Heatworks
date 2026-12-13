@@ -1,0 +1,87 @@
+#bay9 #opsY{border-color:#c39850;background:#48371f;color:#ffda8c;height:38px;font-weight:650}
+#bay9 #opsY:hover{background:#644b26}
+#bar9{overflow-x:auto}
+#bay9:not(.operating) .op-only,#bay9.operating :is(#bar9,#stock9,#panel9,#ports9,#hud9,#view9,#tray9,#foot9){display:none!important}
+#bay9.operating:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) clamp(312px,25vw,400px);grid-template-rows:60px 82px minmax(0,1fr) clamp(160px,24vh,255px);grid-template-areas:"ot ot" "os os" "ov od" "oc ol";--liner:#324654;--opbg:#101e29;--oplabel:#b1c9d6;font-variant-numeric:tabular-nums}
+#bay9.operating #body9{grid-area:ov}
+#bay9 .op-only{background:var(--opbg);min-width:0;min-height:0}
+#bay9 :is(.op-only,#opDialog) button{font:600 14px 'Segoe UI',sans-serif;padding:7px 13px;cursor:pointer}
+#bay9 :is(.op-only,#opDialog) button.opMint{background:#76e7c4;color:#0d2d2a;border-color:#76e7c4}
+#bay9 :is(.op-only,#opDialog) button.opMint:hover{background:#a1f7dc}
+#bay9 .op-only button.opActive{background:#234b4c;color:#8af6d5;border-color:#428c83}
+#bay9 :is(.op-only,#opDialog) small{font:600 11px/1.4 'Segoe UI',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#aec3d1}
+#bay9 .opGreen,#opEvents .ok{color:#78ebc4}
+#bay9 .opGold,#opEvents .warn{color:#ffcb75}
+#bay9 .opRed,#opEvents .trip,#opProblem{color:#ff9c88}
+#opTop,.opRow,.opGroup,#opStats,#opForecast,.opIssue,#opNav{display:flex;align-items:center;gap:10px}
+#opTop{grid-area:ot;border-bottom:1px solid var(--liner);padding:0 20px;gap:17px}
+.opTitle{min-width:0;line-height:1.25}
+#opName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px;font-weight:650}
+#opClock{margin-left:auto;font:15px Consolas;color:#a6becb;white-space:nowrap}
+#opClock b{font:600 24px Consolas;color:white}
+#opRun{min-width:126px}
+.opGroup{gap:4px}
+#opStats{grid-area:os;border-bottom:1px solid var(--liner);gap:0;background:linear-gradient(105deg,#1b3440,#162632)}
+#opStats>div{padding:0 1.6vw;flex:1;border-right:1px solid #354b58;white-space:nowrap}
+#opStats strong{display:block;font-size:clamp(18px,1.7vw,30px);font-weight:600;line-height:1.35}
+#opStats em{font:500 14px 'Segoe UI';color:#bdd1dc}
+#bay9 #opNav,#bay9 #opState,#bay9 #opForecast{position:absolute;z-index:3;background:#0e1e2bf0;box-shadow:0 4px 16px #04111d45;border:1px solid #4d636d;border-radius:9px}
+#opNav{left:16px;top:15px;gap:4px;padding:4px}
+#opState{right:16px;top:15px;font:13px Consolas;padding:12px 16px;pointer-events:none}
+#opForecast{left:16px;bottom:14px;padding:10px 16px;gap:20px}
+#opForecast b{display:block;font-size:16px}
+#opDesk{grid-area:od;overflow:auto;border-left:1px solid var(--liner);scrollbar-width:thin}
+.opRow,.opIssue{justify-content:space-between;min-width:0}
+.opRow span{color:#bad0dd}
+.opSection{padding:17px 19px 19px;border-bottom:1px solid var(--liner);display:grid;gap:10px}
+#opDesk #opSlider{flex:1;accent-color:#73eac3;cursor:pointer;padding:0}
+#opDesk .opGroup button{flex:1;padding-inline:6px}
+#opLoad{font-size:21px;color:#73ebc8}
+#opAlarm:not(:empty){background:#352920;padding:13px 16px;border-bottom:1px solid #905c3e;display:grid;gap:9px}
+.opTrip{color:#ff9c87;line-height:1.45}
+#opAlarm button{background:#71402b;border-color:#d68758;font-size:13px;padding:7px}
+#opAlarm .opTrip button{margin-left:16px}
+.opHold{justify-content:flex-start;padding:13px 17px;color:#c3d5da}
+#bay9 :is(.opHold,#opDialog) input{accent-color:#6decc2;width:16px;height:16px;vertical-align:middle}
+#opTrend{grid-area:oc;display:flex;flex-direction:column;padding:14px 18px 8px;border-top:1px solid var(--liner)}
+#opTrend .opRow{justify-content:flex-start;gap:20px;font-size:13px}
+#opScore{margin-left:auto}
+#opChart{flex:1;min-height:0;margin-top:7px}
+#opChart text{font:12px Consolas;fill:#a8bfcd}
+#opLog{grid-area:ol;border:1px solid var(--liner);padding:13px 17px;display:flex;flex-direction:column;gap:9px}
+#opEvents{overflow:auto;scrollbar-width:thin}
+#opEvents>div{display:flex;gap:12px;font-size:13px;line-height:1.32;padding:7px 0;border-top:1px solid #263b48}
+#opEvents time{font:13px Consolas;color:#9bb8ca;padding-top:2px}
+#bay9 #opDialog{box-sizing:border-box;background:linear-gradient(130deg,#192f3c,#101f2b);border:1px solid #506977;border-radius:14px;width:min(570px,95vw);max-height:94vh;overflow:auto;padding:28px 32px;color:#eff7fb;box-shadow:0 25px 100px #020d18aa;font:15px/1.48 'Segoe UI',sans-serif}
+#opDialog::backdrop{background:#06121f99}
+#opDialog h2{font:650 30px/1.23 'Segoe UI';margin:8px 0 14px;text-transform:none;letter-spacing:-.5px}
+#opDialog p{color:#c3d3dd;margin:10px 0 18px}
+#opDialog label{font-weight:600}
+.opGoals,.opChoices{display:grid;gap:8px;grid-template-columns:repeat(3,1fr);margin:16px 0}
+.opGoals>div{background:#0c1c26;border-radius:6px;padding:12px;color:#b8cbd6;font-size:13px}
+.opGoals b,.opChoices b{display:block;color:white;font-size:17px}
+.opChoices{grid-template-columns:1fr 1fr}
+#bay9 #opDialog .opChoices button{background:#203745;padding:14px;text-align:left;color:#b7cdd6;font:13px/1.65 'Segoe UI';white-space:normal;min-width:0;overflow-wrap:anywhere}
+#bay9 #opDialog .opChoices button:first-child{background:#14403d;border-color:#48a892}
+#bay9 #opDialog .opChoices button:hover:enabled{background:#245854;border-color:#79ebcc}
+#opProblem:not(:empty){margin-bottom:12px}
+#opDialog .opRow{padding-block:4px;font-size:14px}
+@media(max-height:820px){
+ #bay9.operating:not([hidden]){grid-template-rows:50px 66px minmax(0,1fr) 162px}
+ .opSection{padding:9px 14px;gap:5px}
+ #bay9 .op-only button{padding:5px 10px;font-size:13px}
+ #opDesk{font-size:13px}
+ .opHold{padding:7px 12px}
+ #opTrend,#opLog{padding-top:8px}
+}
+@media(max-width:1080px){
+ #opStats>div{padding:0 10px}
+ #opStats>div:nth-child(5),#opTrend .opRow #opScore{display:none}
+ #opTop{gap:8px;padding:0 9px}
+ #opState{top:62px}
+ #opForecast{gap:9px;padding:7px 9px}
+}
+
+#opForecast small{display:block}
+#opForecast button{margin-top:3px}
+#opAlarm .opTrip button[data-op=derate]{margin:6px 0 0}

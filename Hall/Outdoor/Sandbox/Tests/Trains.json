@@ -1,0 +1,8035 @@
+[
+  {
+    "name": "Riverbend No. 1",
+    "qty": 1,
+    "nodes": [
+      {
+        "id": 1,
+        "k": "fire",
+        "tag": "B-001",
+        "name": "Boiler",
+        "ports": [
+          {
+            "key": "s0",
+            "service": "steam",
+            "out": true,
+            "name": "Live steam",
+            "required": true
+          },
+          {
+            "key": "f0",
+            "service": "water",
+            "out": false,
+            "name": "Return",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Main pressure",
+            "140 bar(a)"
+          ],
+          [
+            "Main temperature",
+            "540 Â°C"
+          ],
+          [
+            "Main steam",
+            "139.2 kg/s"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "140 bar(a)",
+          "name": "Main pressure"
+        },
+        "branch": null
+      },
+      {
+        "id": 2,
+        "k": "hp",
+        "tag": "HP-002",
+        "name": "HP turbine",
+        "ports": [
+          {
+            "key": "L",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft left",
+            "required": false
+          },
+          {
+            "key": "R",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft right",
+            "required": false
+          },
+          {
+            "key": "i",
+            "service": "steam",
+            "out": false,
+            "name": "Steam chest",
+            "required": true
+          },
+          {
+            "key": "s",
+            "service": "steam",
+            "out": true,
+            "name": "Casing outlet",
+            "required": true
+          },
+          {
+            "key": "b",
+            "service": "tap",
+            "out": true,
+            "name": "Bleed steam",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Outlet pressure",
+            "30 bar(a)"
+          ],
+          [
+            "Outlet temperature",
+            "316.2 Â°C"
+          ],
+          [
+            "Steam entering",
+            "139.18 kg/s"
+          ],
+          [
+            "Shaft power",
+            "55.58 MW"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "30 bar(a)",
+          "name": "Outlet pressure"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 3,
+        "k": "rh",
+        "tag": "RH-003",
+        "name": "Reheater",
+        "ports": [
+          {
+            "key": "i",
+            "service": "steam",
+            "out": false,
+            "name": "Cold reheat",
+            "required": true
+          },
+          {
+            "key": "s",
+            "service": "steam",
+            "out": true,
+            "name": "Hot reheat",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Reheat setpoint",
+            "540 Â°C"
+          ]
+        ],
+        "bank": [],
+        "reading": null,
+        "branch": "A"
+      },
+      {
+        "id": 4,
+        "k": "ip",
+        "tag": "IP-004",
+        "name": "IP turbine",
+        "ports": [
+          {
+            "key": "L",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft left",
+            "required": false
+          },
+          {
+            "key": "R",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft right",
+            "required": false
+          },
+          {
+            "key": "i",
+            "service": "steam",
+            "out": false,
+            "name": "Hot reheat inlet",
+            "required": true
+          },
+          {
+            "key": "s",
+            "service": "steam",
+            "out": true,
+            "name": "Crossover",
+            "required": true
+          },
+          {
+            "key": "b",
+            "service": "tap",
+            "out": true,
+            "name": "Bleed steam",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Outlet pressure",
+            "7 bar(a)"
+          ],
+          [
+            "Outlet temperature",
+            "333.1 Â°C"
+          ],
+          [
+            "Steam entering",
+            "139.18 kg/s"
+          ],
+          [
+            "Shaft power",
+            "58.21 MW"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "7 bar(a)",
+          "name": "Outlet pressure"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 5,
+        "k": "lp",
+        "tag": "LP-005",
+        "name": "LP turbine",
+        "ports": [
+          {
+            "key": "L",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft left",
+            "required": false
+          },
+          {
+            "key": "R",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft right",
+            "required": false
+          },
+          {
+            "key": "i",
+            "service": "steam",
+            "out": false,
+            "name": "LP admission",
+            "required": true
+          },
+          {
+            "key": "s",
+            "service": "steam",
+            "out": true,
+            "name": "Downward exhaust",
+            "required": true
+          },
+          {
+            "key": "b",
+            "service": "tap",
+            "out": true,
+            "name": "Bleed steam",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Outlet pressure",
+            "0.079 bar(a)"
+          ],
+          [
+            "Outlet temperature",
+            "41.2 Â°C"
+          ],
+          [
+            "Steam entering",
+            "114.57 kg/s"
+          ],
+          [
+            "Shaft power",
+            "81.56 MW"
+          ],
+          [
+            "Outlet quality",
+            "93.39 %"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "0.079 bar(a)",
+          "name": "Outlet pressure"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 6,
+        "k": "cond",
+        "tag": "C-006",
+        "name": "Condenser",
+        "ports": [
+          {
+            "key": "i0",
+            "service": "steam",
+            "out": false,
+            "name": "Exhaust",
+            "required": true
+          },
+          {
+            "key": "w0",
+            "service": "water",
+            "out": true,
+            "name": "Condensate",
+            "required": true
+          },
+          {
+            "key": "c",
+            "service": "cool",
+            "out": false,
+            "name": "Cold water in",
+            "required": true
+          },
+          {
+            "key": "ret",
+            "service": "warm",
+            "out": true,
+            "name": "Warm water out",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Backpressure",
+            "7.84 kPa(a)"
+          ],
+          [
+            "Heat rejected",
+            "257.2 MWth"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "7.84 kPa(a)",
+          "name": "Backpressure"
+        },
+        "branch": null
+      },
+      {
+        "id": 7,
+        "k": "open",
+        "tag": "DA-007",
+        "name": "Open heater",
+        "ports": [
+          {
+            "key": "f",
+            "service": "water",
+            "out": false,
+            "name": "Water in",
+            "required": true
+          },
+          {
+            "key": "w",
+            "service": "water",
+            "out": true,
+            "name": "Water out",
+            "required": true
+          },
+          {
+            "key": "t",
+            "service": "tap",
+            "out": false,
+            "name": "Bleed inlet",
+            "required": true
+          },
+          {
+            "key": "h",
+            "service": "drain",
+            "out": false,
+            "name": "Drain inlet",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Water outlet",
+            "164.6 Â°C"
+          ],
+          [
+            "Bleed pressure",
+            "6.937 bar(a)"
+          ],
+          [
+            "Bleed steam",
+            "24.6 kg/s"
+          ],
+          [
+            "Heater duty",
+            "72.71 MWth"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "TI",
+          "value": "164.6 Â°C",
+          "name": "Water outlet"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 8,
+        "k": "pump",
+        "tag": "P-008",
+        "name": "Feed pump",
+        "ports": [
+          {
+            "key": "f",
+            "service": "water",
+            "out": false,
+            "name": "Radial suction",
+            "required": true
+          },
+          {
+            "key": "w",
+            "service": "water",
+            "out": true,
+            "name": "Top discharge",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Delivered flow",
+            "0.154 mÂ³/s"
+          ],
+          [
+            "Total head",
+            "1,503.21 m"
+          ],
+          [
+            "Motor input",
+            "2.607 MW"
+          ],
+          [
+            "NPSH margin",
+            "9.77 m"
+          ]
+        ],
+        "bank": [
+          {
+            "name": "P1",
+            "status": "Duty"
+          }
+        ],
+        "reading": {
+          "code": "FI",
+          "value": "0.154 mÂ³/s",
+          "name": "Delivered flow"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 9,
+        "k": "wet",
+        "tag": "CT-009",
+        "name": "Wet tower",
+        "ports": [
+          {
+            "key": "k",
+            "service": "cool",
+            "out": true,
+            "name": "Cold basin outlet",
+            "required": true
+          },
+          {
+            "key": "hot",
+            "service": "warm",
+            "out": false,
+            "name": "Warm distribution inlet",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Water rise",
+            "10 K"
+          ],
+          [
+            "Makeup",
+            "565.8 mÂ³/h"
+          ],
+          [
+            "Fan load",
+            "0 MW"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "TI",
+          "value": "10 K",
+          "name": "Water rise"
+        },
+        "branch": null
+      },
+      {
+        "id": 10,
+        "k": "gen",
+        "tag": "G-010",
+        "name": "Generator",
+        "ports": [
+          {
+            "key": "drive",
+            "service": "shaft",
+            "out": false,
+            "name": "Drive coupling",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Terminal output",
+            "192.42 MW"
+          ],
+          [
+            "Shaft input",
+            "195.35 MW"
+          ],
+          [
+            "Rating",
+            "250 MW"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "JI",
+          "value": "192.42 MW",
+          "name": "Terminal output"
+        },
+        "branch": null
+      },
+      {
+        "id": 11,
+        "k": "cw",
+        "tag": "CP-011",
+        "name": "CW pump",
+        "ports": [
+          {
+            "key": "suc",
+            "service": "cool",
+            "out": false,
+            "name": "Pump suction",
+            "required": true
+          },
+          {
+            "key": "del",
+            "service": "cool",
+            "out": true,
+            "name": "Pump discharge",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Delivered flow",
+            "6.152 mÂ³/s"
+          ],
+          [
+            "Total head",
+            "19.84 m"
+          ],
+          [
+            "Motor input",
+            "1.497 MW"
+          ],
+          [
+            "NPSH margin",
+            "7.67 m"
+          ]
+        ],
+        "bank": [
+          {
+            "name": "P1",
+            "status": "Duty"
+          }
+        ],
+        "reading": {
+          "code": "FI",
+          "value": "6.152 mÂ³/s",
+          "name": "Delivered flow"
+        },
+        "branch": null
+      }
+    ],
+    "edges": [
+      {
+        "i": 0,
+        "accessories": [],
+        "source": 1,
+        "out": "s0",
+        "target": 2,
+        "input": "i",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "39.91 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 350 mm"
+          ],
+          [
+            "Wall / lagging",
+            "30.1 / 130 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "35.4 m/s"
+          ],
+          [
+            "Pressure loss",
+            "77.935 kPa"
+          ],
+          [
+            "Wall loss",
+            "14.06 kW"
+          ],
+          [
+            "Inlet",
+            "140 bar(a)"
+          ],
+          [
+            "Temperature",
+            "540 Â°C"
+          ],
+          [
+            "Inlet flow",
+            "139.18 kg/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 1,
+        "accessories": [],
+        "source": 2,
+        "out": "s",
+        "target": 3,
+        "input": "i",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "31.84 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 650 mm"
+          ],
+          [
+            "Wall / lagging",
+            "29.25 / 90 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "3"
+          ],
+          [
+            "Peak speed",
+            "35.61 m/s"
+          ],
+          [
+            "Pressure loss",
+            "22.019 kPa"
+          ],
+          [
+            "Wall loss",
+            "13.55 kW"
+          ],
+          [
+            "Inlet",
+            "30 bar(a)"
+          ],
+          [
+            "Temperature",
+            "316.2 Â°C"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 2,
+        "accessories": [],
+        "source": 3,
+        "out": "s",
+        "target": 4,
+        "input": "i",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "39.51 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 700 mm"
+          ],
+          [
+            "Wall / lagging",
+            "31.5 / 90 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "3"
+          ],
+          [
+            "Peak speed",
+            "45.09 m/s"
+          ],
+          [
+            "Pressure loss",
+            "24.709 kPa"
+          ],
+          [
+            "Wall loss",
+            "31.51 kW"
+          ],
+          [
+            "Inlet",
+            "29.78 bar(a)"
+          ],
+          [
+            "Temperature",
+            "540 Â°C"
+          ],
+          [
+            "Inlet flow",
+            "139.18 kg/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 3,
+        "accessories": [],
+        "source": 4,
+        "out": "s",
+        "target": 5,
+        "input": "i",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "13.4 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 1,300 mm"
+          ],
+          [
+            "Wall / lagging",
+            "20.8 / 90 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "34.15 m/s"
+          ],
+          [
+            "Pressure loss",
+            "2.514 kPa"
+          ],
+          [
+            "Wall loss",
+            "10.81 kW"
+          ],
+          [
+            "Inlet",
+            "7 bar(a)"
+          ],
+          [
+            "Temperature",
+            "333.1 Â°C"
+          ],
+          [
+            "Inlet flow",
+            "114.57 kg/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 4,
+        "accessories": [],
+        "source": 5,
+        "out": "s",
+        "target": 6,
+        "input": "i0",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "1 m"
+          ],
+          [
+            "Internal bore",
+            "3 Ã— 3,000 mm"
+          ],
+          [
+            "Wall / lagging",
+            "48 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "0"
+          ],
+          [
+            "Peak speed",
+            "92.65 m/s"
+          ],
+          [
+            "Pressure loss",
+            "0.034 kPa"
+          ],
+          [
+            "Wall loss",
+            "0 kW"
+          ],
+          [
+            "Inlet",
+            "0.079 bar(a)"
+          ],
+          [
+            "Temperature",
+            "41.2 Â°C"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 5,
+        "accessories": [],
+        "source": 6,
+        "out": "w0",
+        "target": 7,
+        "input": "f",
+        "service": "water",
+        "data": [
+          [
+            "Length",
+            "15.54 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 400 mm"
+          ],
+          [
+            "Wall / lagging",
+            "6.4 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "0.92 m/s"
+          ],
+          [
+            "Pressure loss",
+            "0.905 kPa"
+          ],
+          [
+            "Wall loss",
+            "5.26 kW"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 6,
+        "accessories": [],
+        "source": 7,
+        "out": "w",
+        "target": 8,
+        "input": "f",
+        "service": "water",
+        "data": [
+          [
+            "Length",
+            "17.67 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 400 mm"
+          ],
+          [
+            "Wall / lagging",
+            "6.4 / 65 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "3"
+          ],
+          [
+            "Peak speed",
+            "1.23 m/s"
+          ],
+          [
+            "Pressure loss",
+            "2.019 kPa"
+          ],
+          [
+            "Wall loss",
+            "2.98 kW"
+          ],
+          [
+            "Min above vapor",
+            "12.04 m"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 7,
+        "accessories": [],
+        "source": 8,
+        "out": "w",
+        "target": 1,
+        "input": "f0",
+        "service": "water",
+        "data": [
+          [
+            "Length",
+            "32.79 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 300 mm"
+          ],
+          [
+            "Wall / lagging",
+            "25.8 / 65 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2.01"
+          ],
+          [
+            "Peak speed",
+            "2.17 m/s"
+          ],
+          [
+            "Pressure loss",
+            "6.572 kPa"
+          ],
+          [
+            "Wall loss",
+            "4.9 kW"
+          ],
+          [
+            "Min above vapor",
+            "1,512.76 m"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 8,
+        "accessories": [],
+        "source": 4,
+        "out": "b",
+        "target": 7,
+        "input": "t",
+        "service": "tap",
+        "data": [
+          [
+            "Length",
+            "16.77 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 500 mm"
+          ],
+          [
+            "Wall / lagging",
+            "8 / 90 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "49.84 m/s"
+          ],
+          [
+            "Pressure loss",
+            "6.267 kPa"
+          ],
+          [
+            "Wall loss",
+            "5.72 kW"
+          ],
+          [
+            "Inlet",
+            "7 bar(a)"
+          ],
+          [
+            "Temperature",
+            "333.1 Â°C"
+          ],
+          [
+            "Bleed steam",
+            "24.6 kg/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 9,
+        "accessories": [],
+        "source": 9,
+        "out": "k",
+        "target": 11,
+        "input": "suc",
+        "service": "cool",
+        "data": [
+          [
+            "Length",
+            "58.43 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 2,000 mm"
+          ],
+          [
+            "Wall / lagging",
+            "32 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "1.96 m/s"
+          ],
+          [
+            "Pressure loss",
+            "3.642 kPa"
+          ],
+          [
+            "Wall loss",
+            "0 kW"
+          ],
+          [
+            "Min above vapor",
+            "7.55 m"
+          ],
+          [
+            "Routing",
+            "Above grade"
+          ],
+          [
+            "Water flow",
+            "6.152 mÂ³/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 10,
+        "accessories": [],
+        "source": 11,
+        "out": "del",
+        "target": 6,
+        "input": "c",
+        "service": "cool",
+        "data": [
+          [
+            "Length",
+            "25.84 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 2,000 mm"
+          ],
+          [
+            "Wall / lagging",
+            "32 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "0.09"
+          ],
+          [
+            "Peak speed",
+            "1.96 m/s"
+          ],
+          [
+            "Pressure loss",
+            "0.388 kPa"
+          ],
+          [
+            "Wall loss",
+            "0 kW"
+          ],
+          [
+            "Min above vapor",
+            "26.08 m"
+          ],
+          [
+            "Routing",
+            "Above grade"
+          ],
+          [
+            "Water flow",
+            "6.152 mÂ³/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 11,
+        "accessories": [],
+        "source": 6,
+        "out": "ret",
+        "target": 9,
+        "input": "hot",
+        "service": "warm",
+        "data": [
+          [
+            "Length",
+            "94.67 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 2,000 mm"
+          ],
+          [
+            "Wall / lagging",
+            "32 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "1.96 m/s"
+          ],
+          [
+            "Pressure loss",
+            "3.975 kPa"
+          ],
+          [
+            "Wall loss",
+            "0 kW"
+          ],
+          [
+            "Min above vapor",
+            "9.82 m"
+          ],
+          [
+            "Routing",
+            "Above grade"
+          ],
+          [
+            "Water flow",
+            "6.152 mÂ³/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 12,
+        "accessories": [],
+        "source": 2,
+        "out": "R",
+        "target": 4,
+        "input": "L",
+        "service": "shaft",
+        "data": [
+          [
+            "Length",
+            "2.6 m"
+          ],
+          [
+            "Alignment",
+            "Aligned"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 13,
+        "accessories": [],
+        "source": 4,
+        "out": "R",
+        "target": 5,
+        "input": "L",
+        "service": "shaft",
+        "data": [
+          [
+            "Length",
+            "1.8 m"
+          ],
+          [
+            "Alignment",
+            "Aligned"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 14,
+        "accessories": [],
+        "source": 5,
+        "out": "R",
+        "target": 10,
+        "input": "drive",
+        "service": "shaft",
+        "data": [
+          [
+            "Length",
+            "2 m"
+          ],
+          [
+            "Alignment",
+            "Aligned"
+          ]
+        ],
+        "issues": []
+      }
+    ],
+    "solved": true,
+    "live": false,
+    "faults": [],
+    "stats": [
+      [
+        "Net export",
+        "180.59 MW"
+      ],
+      [
+        "Efficiency",
+        "36.12%"
+      ],
+      [
+        "House load",
+        "11.83 MW"
+      ]
+    ]
+  },
+  {
+    "name": "Twin flow",
+    "qty": 2,
+    "nodes": [
+      {
+        "id": 1,
+        "k": "fire",
+        "tag": "B-001",
+        "name": "Boiler",
+        "ports": [
+          {
+            "key": "s0",
+            "service": "steam",
+            "out": true,
+            "name": "Live steam A",
+            "required": true
+          },
+          {
+            "key": "f0",
+            "service": "water",
+            "out": false,
+            "name": "Return A",
+            "required": true
+          },
+          {
+            "key": "s1",
+            "service": "steam",
+            "out": true,
+            "name": "Live steam B",
+            "required": true
+          },
+          {
+            "key": "f1",
+            "service": "water",
+            "out": false,
+            "name": "Return B",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Main pressure",
+            "140 bar(a)"
+          ],
+          [
+            "Main temperature",
+            "540 Â°C"
+          ],
+          [
+            "Main steam",
+            "135.9 kg/s"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "140 bar(a)",
+          "name": "Main pressure"
+        },
+        "branch": null
+      },
+      {
+        "id": 2,
+        "k": "cond",
+        "tag": "C-002",
+        "name": "Condenser",
+        "ports": [
+          {
+            "key": "i0",
+            "service": "steam",
+            "out": false,
+            "name": "Exhaust A",
+            "required": true
+          },
+          {
+            "key": "w0",
+            "service": "water",
+            "out": true,
+            "name": "Condensate A",
+            "required": true
+          },
+          {
+            "key": "i1",
+            "service": "steam",
+            "out": false,
+            "name": "Exhaust B",
+            "required": true
+          },
+          {
+            "key": "w1",
+            "service": "water",
+            "out": true,
+            "name": "Condensate B",
+            "required": true
+          },
+          {
+            "key": "c",
+            "service": "cool",
+            "out": false,
+            "name": "Cold water in",
+            "required": true
+          },
+          {
+            "key": "ret",
+            "service": "warm",
+            "out": true,
+            "name": "Warm water out",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Backpressure",
+            "7.96 kPa(a)"
+          ],
+          [
+            "Heat rejected",
+            "270.7 MWth"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "7.96 kPa(a)",
+          "name": "Backpressure"
+        },
+        "branch": null
+      },
+      {
+        "id": 3,
+        "k": "wet",
+        "tag": "CT-003",
+        "name": "Wet tower",
+        "ports": [
+          {
+            "key": "k",
+            "service": "cool",
+            "out": true,
+            "name": "Cold basin outlet",
+            "required": true
+          },
+          {
+            "key": "hot",
+            "service": "warm",
+            "out": false,
+            "name": "Warm distribution inlet",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Water rise",
+            "10 K"
+          ],
+          [
+            "Makeup",
+            "595.6 mÂ³/h"
+          ],
+          [
+            "Fan load",
+            "0 MW"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "TI",
+          "value": "10 K",
+          "name": "Water rise"
+        },
+        "branch": null
+      },
+      {
+        "id": 4,
+        "k": "hp",
+        "tag": "HP-004",
+        "name": "HP turbine",
+        "ports": [
+          {
+            "key": "L",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft left",
+            "required": false
+          },
+          {
+            "key": "R",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft right",
+            "required": false
+          },
+          {
+            "key": "i",
+            "service": "steam",
+            "out": false,
+            "name": "Steam chest",
+            "required": true
+          },
+          {
+            "key": "s",
+            "service": "steam",
+            "out": true,
+            "name": "Casing outlet",
+            "required": true
+          },
+          {
+            "key": "b",
+            "service": "tap",
+            "out": true,
+            "name": "Bleed steam",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Outlet pressure",
+            "7 bar(a)"
+          ],
+          [
+            "Outlet temperature",
+            "165 Â°C"
+          ],
+          [
+            "Steam entering",
+            "74.73 kg/s"
+          ],
+          [
+            "Shaft power",
+            "50.17 MW"
+          ],
+          [
+            "Outlet quality",
+            "99.99 %"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "7 bar(a)",
+          "name": "Outlet pressure"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 5,
+        "k": "rh",
+        "tag": "RH-005",
+        "name": "Reheater",
+        "ports": [
+          {
+            "key": "i",
+            "service": "steam",
+            "out": false,
+            "name": "Cold reheat",
+            "required": true
+          },
+          {
+            "key": "s",
+            "service": "steam",
+            "out": true,
+            "name": "Hot reheat",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Reheat setpoint",
+            "540 Â°C"
+          ]
+        ],
+        "bank": [],
+        "reading": null,
+        "branch": "A"
+      },
+      {
+        "id": 6,
+        "k": "lp",
+        "tag": "LP-006",
+        "name": "LP turbine",
+        "ports": [
+          {
+            "key": "L",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft left",
+            "required": false
+          },
+          {
+            "key": "R",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft right",
+            "required": false
+          },
+          {
+            "key": "i",
+            "service": "steam",
+            "out": false,
+            "name": "LP admission",
+            "required": true
+          },
+          {
+            "key": "s",
+            "service": "steam",
+            "out": true,
+            "name": "Downward exhaust",
+            "required": true
+          },
+          {
+            "key": "b",
+            "service": "tap",
+            "out": true,
+            "name": "Bleed steam",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Outlet pressure",
+            "0.081 bar(a)"
+          ],
+          [
+            "Outlet temperature",
+            "78.1 Â°C"
+          ],
+          [
+            "Steam entering",
+            "59.74 kg/s"
+          ],
+          [
+            "Shaft power",
+            "55.08 MW"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "0.081 bar(a)",
+          "name": "Outlet pressure"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 7,
+        "k": "hp",
+        "tag": "HP-007",
+        "name": "HP turbine",
+        "ports": [
+          {
+            "key": "L",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft left",
+            "required": false
+          },
+          {
+            "key": "R",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft right",
+            "required": false
+          },
+          {
+            "key": "i",
+            "service": "steam",
+            "out": false,
+            "name": "Steam chest",
+            "required": true
+          },
+          {
+            "key": "s",
+            "service": "steam",
+            "out": true,
+            "name": "Casing outlet",
+            "required": true
+          },
+          {
+            "key": "b",
+            "service": "tap",
+            "out": true,
+            "name": "Bleed steam",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Outlet pressure",
+            "30 bar(a)"
+          ],
+          [
+            "Outlet temperature",
+            "316.3 Â°C"
+          ],
+          [
+            "Steam entering",
+            "61.14 kg/s"
+          ],
+          [
+            "Shaft power",
+            "24.39 MW"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "30 bar(a)",
+          "name": "Outlet pressure"
+        },
+        "branch": "B"
+      },
+      {
+        "id": 8,
+        "k": "lp",
+        "tag": "LP-008",
+        "name": "LP turbine",
+        "ports": [
+          {
+            "key": "L",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft left",
+            "required": false
+          },
+          {
+            "key": "R",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft right",
+            "required": false
+          },
+          {
+            "key": "i",
+            "service": "steam",
+            "out": false,
+            "name": "LP admission",
+            "required": true
+          },
+          {
+            "key": "s",
+            "service": "steam",
+            "out": true,
+            "name": "Downward exhaust",
+            "required": true
+          },
+          {
+            "key": "b",
+            "service": "tap",
+            "out": true,
+            "name": "Bleed steam",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Outlet pressure",
+            "0.081 bar(a)"
+          ],
+          [
+            "Outlet temperature",
+            "41.7 Â°C"
+          ],
+          [
+            "Steam entering",
+            "61.14 kg/s"
+          ],
+          [
+            "Shaft power",
+            "51.92 MW"
+          ],
+          [
+            "Outlet quality",
+            "83.72 %"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "0.081 bar(a)",
+          "name": "Outlet pressure"
+        },
+        "branch": "B"
+      },
+      {
+        "id": 9,
+        "k": "open",
+        "tag": "DA-009",
+        "name": "Open heater",
+        "ports": [
+          {
+            "key": "f",
+            "service": "water",
+            "out": false,
+            "name": "Water in",
+            "required": true
+          },
+          {
+            "key": "w",
+            "service": "water",
+            "out": true,
+            "name": "Water out",
+            "required": true
+          },
+          {
+            "key": "t",
+            "service": "tap",
+            "out": false,
+            "name": "Bleed inlet",
+            "required": true
+          },
+          {
+            "key": "h",
+            "service": "drain",
+            "out": false,
+            "name": "Drain inlet",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Water outlet",
+            "164.1 Â°C"
+          ],
+          [
+            "Bleed pressure",
+            "6.848 bar(a)"
+          ],
+          [
+            "Bleed steam",
+            "14.99 kg/s"
+          ],
+          [
+            "Heater duty",
+            "38.79 MWth"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "TI",
+          "value": "164.1 Â°C",
+          "name": "Water outlet"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 10,
+        "k": "pump",
+        "tag": "P-010",
+        "name": "Feed pump",
+        "ports": [
+          {
+            "key": "f",
+            "service": "water",
+            "out": false,
+            "name": "Radial suction",
+            "required": true
+          },
+          {
+            "key": "w",
+            "service": "water",
+            "out": true,
+            "name": "Top discharge",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Delivered flow",
+            "0.083 mÂ³/s"
+          ],
+          [
+            "Total head",
+            "1,505.15 m"
+          ],
+          [
+            "Motor input",
+            "1.402 MW"
+          ],
+          [
+            "NPSH margin",
+            "9.76 m"
+          ]
+        ],
+        "bank": [
+          {
+            "name": "P1",
+            "status": "Duty"
+          }
+        ],
+        "reading": {
+          "code": "FI",
+          "value": "0.083 mÂ³/s",
+          "name": "Delivered flow"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 11,
+        "k": "pump",
+        "tag": "P-011",
+        "name": "Feed pump",
+        "ports": [
+          {
+            "key": "f",
+            "service": "water",
+            "out": false,
+            "name": "Radial suction",
+            "required": true
+          },
+          {
+            "key": "w",
+            "service": "water",
+            "out": true,
+            "name": "Top discharge",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Delivered flow",
+            "0.062 mÂ³/s"
+          ],
+          [
+            "Total head",
+            "1,439.98 m"
+          ],
+          [
+            "Motor input",
+            "1.097 MW"
+          ],
+          [
+            "NPSH margin",
+            "9.75 m"
+          ]
+        ],
+        "bank": [
+          {
+            "name": "P1",
+            "status": "Duty"
+          }
+        ],
+        "reading": {
+          "code": "FI",
+          "value": "0.062 mÂ³/s",
+          "name": "Delivered flow"
+        },
+        "branch": "B"
+      },
+      {
+        "id": 12,
+        "k": "gen",
+        "tag": "G-012",
+        "name": "Generator",
+        "ports": [
+          {
+            "key": "drive",
+            "service": "shaft",
+            "out": false,
+            "name": "Drive coupling",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Terminal output",
+            "103.67 MW"
+          ],
+          [
+            "Shaft input",
+            "105.25 MW"
+          ],
+          [
+            "Rating",
+            "250 MW"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "JI",
+          "value": "103.67 MW",
+          "name": "Terminal output"
+        },
+        "branch": null
+      },
+      {
+        "id": 13,
+        "k": "gen",
+        "tag": "G-013",
+        "name": "Generator",
+        "ports": [
+          {
+            "key": "drive",
+            "service": "shaft",
+            "out": false,
+            "name": "Drive coupling",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Terminal output",
+            "75.16 MW"
+          ],
+          [
+            "Shaft input",
+            "76.31 MW"
+          ],
+          [
+            "Rating",
+            "250 MW"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "JI",
+          "value": "75.16 MW",
+          "name": "Terminal output"
+        },
+        "branch": null
+      },
+      {
+        "id": 14,
+        "k": "cw",
+        "tag": "CP-014",
+        "name": "CW pump",
+        "ports": [
+          {
+            "key": "suc",
+            "service": "cool",
+            "out": false,
+            "name": "Pump suction",
+            "required": true
+          },
+          {
+            "key": "del",
+            "service": "cool",
+            "out": true,
+            "name": "Pump discharge",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Delivered flow",
+            "6.477 mÂ³/s"
+          ],
+          [
+            "Total head",
+            "17.57 m"
+          ],
+          [
+            "Motor input",
+            "1.395 MW"
+          ],
+          [
+            "NPSH margin",
+            "7.63 m"
+          ]
+        ],
+        "bank": [
+          {
+            "name": "P1",
+            "status": "Duty"
+          }
+        ],
+        "reading": {
+          "code": "FI",
+          "value": "6.477 mÂ³/s",
+          "name": "Delivered flow"
+        },
+        "branch": null
+      }
+    ],
+    "edges": [
+      {
+        "i": 0,
+        "accessories": [],
+        "source": 1,
+        "out": "s0",
+        "target": 4,
+        "input": "i",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "69.62 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 250 mm"
+          ],
+          [
+            "Wall / lagging",
+            "21.5 / 130 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "37.45 m/s"
+          ],
+          [
+            "Pressure loss",
+            "152.835 kPa"
+          ],
+          [
+            "Wall loss",
+            "19 kW"
+          ],
+          [
+            "Inlet",
+            "140 bar(a)"
+          ],
+          [
+            "Temperature",
+            "540 Â°C"
+          ],
+          [
+            "Inlet flow",
+            "74.73 kg/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 1,
+        "accessories": [],
+        "source": 4,
+        "out": "s",
+        "target": 5,
+        "input": "i",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "33.1 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 900 mm"
+          ],
+          [
+            "Wall / lagging",
+            "14.4 / 90 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "3"
+          ],
+          [
+            "Peak speed",
+            "25.73 m/s"
+          ],
+          [
+            "Pressure loss",
+            "3.385 kPa"
+          ],
+          [
+            "Wall loss",
+            "8.82 kW"
+          ],
+          [
+            "Inlet",
+            "7 bar(a)"
+          ],
+          [
+            "Temperature",
+            "165 Â°C"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 2,
+        "accessories": [],
+        "source": 5,
+        "out": "s",
+        "target": 6,
+        "input": "i",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "45.03 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 1,100 mm"
+          ],
+          [
+            "Wall / lagging",
+            "17.6 / 90 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "3"
+          ],
+          [
+            "Peak speed",
+            "33.85 m/s"
+          ],
+          [
+            "Pressure loss",
+            "3.048 kPa"
+          ],
+          [
+            "Wall loss",
+            "51.61 kW"
+          ],
+          [
+            "Inlet",
+            "6.966 bar(a)"
+          ],
+          [
+            "Temperature",
+            "540 Â°C"
+          ],
+          [
+            "Inlet flow",
+            "59.74 kg/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 3,
+        "accessories": [],
+        "source": 6,
+        "out": "s",
+        "target": 2,
+        "input": "i0",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "15.77 m"
+          ],
+          [
+            "Internal bore",
+            "2 Ã— 2,600 mm"
+          ],
+          [
+            "Wall / lagging",
+            "41.6 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "112.44 m/s"
+          ],
+          [
+            "Pressure loss",
+            "0.139 kPa"
+          ],
+          [
+            "Wall loss",
+            "0 kW"
+          ],
+          [
+            "Inlet",
+            "0.081 bar(a)"
+          ],
+          [
+            "Temperature",
+            "78.1 Â°C"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 4,
+        "accessories": [],
+        "source": 1,
+        "out": "s1",
+        "target": 7,
+        "input": "i",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "73.62 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 250 mm"
+          ],
+          [
+            "Wall / lagging",
+            "21.5 / 130 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "30.54 m/s"
+          ],
+          [
+            "Pressure loss",
+            "106.429 kPa"
+          ],
+          [
+            "Wall loss",
+            "20.1 kW"
+          ],
+          [
+            "Inlet",
+            "140 bar(a)"
+          ],
+          [
+            "Temperature",
+            "540 Â°C"
+          ],
+          [
+            "Inlet flow",
+            "61.14 kg/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 5,
+        "accessories": [],
+        "source": 7,
+        "out": "s",
+        "target": 8,
+        "input": "i",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "31.13 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 450 mm"
+          ],
+          [
+            "Wall / lagging",
+            "20.25 / 90 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "4"
+          ],
+          [
+            "Peak speed",
+            "32.69 m/s"
+          ],
+          [
+            "Pressure loss",
+            "25.325 kPa"
+          ],
+          [
+            "Wall loss",
+            "9.62 kW"
+          ],
+          [
+            "Inlet",
+            "30 bar(a)"
+          ],
+          [
+            "Temperature",
+            "316.3 Â°C"
+          ],
+          [
+            "Inlet flow",
+            "61.14 kg/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 6,
+        "accessories": [],
+        "source": 8,
+        "out": "s",
+        "target": 2,
+        "input": "i1",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "15.77 m"
+          ],
+          [
+            "Internal bore",
+            "2 Ã— 2,600 mm"
+          ],
+          [
+            "Wall / lagging",
+            "41.6 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "86.46 m/s"
+          ],
+          [
+            "Pressure loss",
+            "0.118 kPa"
+          ],
+          [
+            "Wall loss",
+            "0 kW"
+          ],
+          [
+            "Inlet",
+            "0.081 bar(a)"
+          ],
+          [
+            "Temperature",
+            "41.7 Â°C"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 7,
+        "accessories": [],
+        "source": 2,
+        "out": "w0",
+        "target": 9,
+        "input": "f",
+        "service": "water",
+        "data": [
+          [
+            "Length",
+            "35.19 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 300 mm"
+          ],
+          [
+            "Wall / lagging",
+            "4.8 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "0.85 m/s"
+          ],
+          [
+            "Pressure loss",
+            "1.227 kPa"
+          ],
+          [
+            "Wall loss",
+            "9.05 kW"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 8,
+        "accessories": [],
+        "source": 4,
+        "out": "b",
+        "target": 9,
+        "input": "t",
+        "service": "tap",
+        "data": [
+          [
+            "Length",
+            "57.69 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 350 mm"
+          ],
+          [
+            "Wall / lagging",
+            "5.6 / 90 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "3"
+          ],
+          [
+            "Peak speed",
+            "43.41 m/s"
+          ],
+          [
+            "Pressure loss",
+            "15.22 kPa"
+          ],
+          [
+            "Wall loss",
+            "6.76 kW"
+          ],
+          [
+            "Inlet",
+            "7 bar(a)"
+          ],
+          [
+            "Temperature",
+            "165 Â°C"
+          ],
+          [
+            "Bleed steam",
+            "14.99 kg/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 9,
+        "accessories": [],
+        "source": 9,
+        "out": "w",
+        "target": 10,
+        "input": "f",
+        "service": "water",
+        "data": [
+          [
+            "Length",
+            "22.86 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 300 mm"
+          ],
+          [
+            "Wall / lagging",
+            "4.8 / 65 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "3"
+          ],
+          [
+            "Peak speed",
+            "1.17 m/s"
+          ],
+          [
+            "Pressure loss",
+            "2.132 kPa"
+          ],
+          [
+            "Wall loss",
+            "3.01 kW"
+          ],
+          [
+            "Min above vapor",
+            "12.03 m"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 10,
+        "accessories": [],
+        "source": 10,
+        "out": "w",
+        "target": 1,
+        "input": "f0",
+        "service": "water",
+        "data": [
+          [
+            "Length",
+            "66.18 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 200 mm"
+          ],
+          [
+            "Wall / lagging",
+            "17.2 / 65 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "3"
+          ],
+          [
+            "Peak speed",
+            "2.62 m/s"
+          ],
+          [
+            "Pressure loss",
+            "22.428 kPa"
+          ],
+          [
+            "Wall loss",
+            "7.06 kW"
+          ],
+          [
+            "Min above vapor",
+            "1,510.08 m"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 11,
+        "accessories": [],
+        "source": 2,
+        "out": "w1",
+        "target": 11,
+        "input": "f",
+        "service": "water",
+        "data": [
+          [
+            "Length",
+            "77.03 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 300 mm"
+          ],
+          [
+            "Wall / lagging",
+            "4.8 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "3"
+          ],
+          [
+            "Peak speed",
+            "0.87 m/s"
+          ],
+          [
+            "Pressure loss",
+            "2.394 kPa"
+          ],
+          [
+            "Wall loss",
+            "19.75 kW"
+          ],
+          [
+            "Min above vapor",
+            "12.72 m"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 12,
+        "accessories": [],
+        "source": 11,
+        "out": "w",
+        "target": 1,
+        "input": "f1",
+        "service": "water",
+        "data": [
+          [
+            "Length",
+            "71.5 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 200 mm"
+          ],
+          [
+            "Wall / lagging",
+            "17.2 / 65 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2.01"
+          ],
+          [
+            "Peak speed",
+            "1.95 m/s"
+          ],
+          [
+            "Pressure loss",
+            "13.594 kPa"
+          ],
+          [
+            "Wall loss",
+            "1.22 kW"
+          ],
+          [
+            "Min above vapor",
+            "1,448.95 m"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 13,
+        "accessories": [],
+        "source": 3,
+        "out": "k",
+        "target": 14,
+        "input": "suc",
+        "service": "cool",
+        "data": [
+          [
+            "Length",
+            "59.43 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 2,000 mm"
+          ],
+          [
+            "Wall / lagging",
+            "32 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "2.06 m/s"
+          ],
+          [
+            "Pressure loss",
+            "4.045 kPa"
+          ],
+          [
+            "Wall loss",
+            "0 kW"
+          ],
+          [
+            "Min above vapor",
+            "7.49 m"
+          ],
+          [
+            "Routing",
+            "Above grade"
+          ],
+          [
+            "Water flow",
+            "6.477 mÂ³/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 14,
+        "accessories": [],
+        "source": 14,
+        "out": "del",
+        "target": 2,
+        "input": "c",
+        "service": "cool",
+        "data": [
+          [
+            "Length",
+            "32.15 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 2,000 mm"
+          ],
+          [
+            "Wall / lagging",
+            "32 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "0.13"
+          ],
+          [
+            "Peak speed",
+            "2.06 m/s"
+          ],
+          [
+            "Pressure loss",
+            "0.567 kPa"
+          ],
+          [
+            "Wall loss",
+            "0 kW"
+          ],
+          [
+            "Min above vapor",
+            "22.67 m"
+          ],
+          [
+            "Routing",
+            "Above grade"
+          ],
+          [
+            "Water flow",
+            "6.477 mÂ³/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 15,
+        "accessories": [],
+        "source": 2,
+        "out": "ret",
+        "target": 3,
+        "input": "hot",
+        "service": "warm",
+        "data": [
+          [
+            "Length",
+            "101.5 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 2,000 mm"
+          ],
+          [
+            "Wall / lagging",
+            "32 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "2.06 m/s"
+          ],
+          [
+            "Pressure loss",
+            "4.476 kPa"
+          ],
+          [
+            "Wall loss",
+            "0 kW"
+          ],
+          [
+            "Min above vapor",
+            "9.82 m"
+          ],
+          [
+            "Routing",
+            "Above grade"
+          ],
+          [
+            "Water flow",
+            "6.477 mÂ³/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 16,
+        "accessories": [],
+        "source": 4,
+        "out": "R",
+        "target": 6,
+        "input": "L",
+        "service": "shaft",
+        "data": [
+          [
+            "Length",
+            "3 m"
+          ],
+          [
+            "Alignment",
+            "Aligned"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 17,
+        "accessories": [],
+        "source": 6,
+        "out": "R",
+        "target": 12,
+        "input": "drive",
+        "service": "shaft",
+        "data": [
+          [
+            "Length",
+            "1.8 m"
+          ],
+          [
+            "Alignment",
+            "Aligned"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 18,
+        "accessories": [],
+        "source": 7,
+        "out": "R",
+        "target": 8,
+        "input": "L",
+        "service": "shaft",
+        "data": [
+          [
+            "Length",
+            "3 m"
+          ],
+          [
+            "Alignment",
+            "Aligned"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 19,
+        "accessories": [],
+        "source": 8,
+        "out": "R",
+        "target": 13,
+        "input": "drive",
+        "service": "shaft",
+        "data": [
+          [
+            "Length",
+            "1.8 m"
+          ],
+          [
+            "Alignment",
+            "Aligned"
+          ]
+        ],
+        "issues": []
+      }
+    ],
+    "solved": true,
+    "live": false,
+    "faults": [],
+    "stats": [
+      [
+        "Net export",
+        "167.8 MW"
+      ],
+      [
+        "Efficiency",
+        "33.56%"
+      ],
+      [
+        "House load",
+        "11.04 MW"
+      ]
+    ]
+  },
+  {
+    "name": "Nuclear steam",
+    "qty": 1,
+    "nodes": [
+      {
+        "id": 1,
+        "k": "atom",
+        "tag": "RX-001",
+        "name": "Nuclear steam",
+        "ports": [
+          {
+            "key": "s0",
+            "service": "steam",
+            "out": true,
+            "name": "Live steam",
+            "required": true
+          },
+          {
+            "key": "f0",
+            "service": "water",
+            "out": false,
+            "name": "Return",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Main pressure",
+            "57.6 bar(a)"
+          ],
+          [
+            "Main temperature",
+            "272.9 Â°C"
+          ],
+          [
+            "Main steam",
+            "1,470.7 kg/s"
+          ],
+          [
+            "Supply",
+            "Pressurized water"
+          ],
+          [
+            "Steam path",
+            "Indirect Â· saturated"
+          ],
+          [
+            "Input heat",
+            "3,400 MWt"
+          ],
+          [
+            "Steam heat",
+            "3,400 MWt"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "57.6 bar(a)",
+          "name": "Main pressure"
+        },
+        "branch": null
+      },
+      {
+        "id": 2,
+        "k": "hp",
+        "tag": "HP-002",
+        "name": "HP turbine",
+        "ports": [
+          {
+            "key": "L",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft left",
+            "required": false
+          },
+          {
+            "key": "R",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft right",
+            "required": false
+          },
+          {
+            "key": "i",
+            "service": "steam",
+            "out": false,
+            "name": "Steam chest",
+            "required": true
+          },
+          {
+            "key": "s",
+            "service": "steam",
+            "out": true,
+            "name": "Casing outlet",
+            "required": true
+          },
+          {
+            "key": "b",
+            "service": "tap",
+            "out": true,
+            "name": "Bleed steam",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Outlet pressure",
+            "11 bar(a)"
+          ],
+          [
+            "Outlet temperature",
+            "184.1 Â°C"
+          ],
+          [
+            "Steam entering",
+            "1,470.72 kg/s"
+          ],
+          [
+            "Shaft power",
+            "395.7 MW"
+          ],
+          [
+            "Outlet quality",
+            "86.86 %"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "11 bar(a)",
+          "name": "Outlet pressure"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 3,
+        "k": "rh",
+        "tag": "RH-003",
+        "name": "Reheater",
+        "ports": [
+          {
+            "key": "i",
+            "service": "steam",
+            "out": false,
+            "name": "Cold reheat",
+            "required": true
+          },
+          {
+            "key": "s",
+            "service": "steam",
+            "out": true,
+            "name": "Hot reheat",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Reheat setpoint",
+            "258 Â°C"
+          ]
+        ],
+        "bank": [],
+        "reading": null,
+        "branch": "A"
+      },
+      {
+        "id": 4,
+        "k": "ip",
+        "tag": "IP-004",
+        "name": "IP turbine",
+        "ports": [
+          {
+            "key": "L",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft left",
+            "required": false
+          },
+          {
+            "key": "R",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft right",
+            "required": false
+          },
+          {
+            "key": "i",
+            "service": "steam",
+            "out": false,
+            "name": "Hot reheat inlet",
+            "required": true
+          },
+          {
+            "key": "s",
+            "service": "steam",
+            "out": true,
+            "name": "Crossover",
+            "required": true
+          },
+          {
+            "key": "b",
+            "service": "tap",
+            "out": true,
+            "name": "Bleed steam",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Outlet pressure",
+            "4.5 bar(a)"
+          ],
+          [
+            "Outlet temperature",
+            "166.2 Â°C"
+          ],
+          [
+            "Steam entering",
+            "1,277.54 kg/s"
+          ],
+          [
+            "Shaft power",
+            "220.07 MW"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "4.5 bar(a)",
+          "name": "Outlet pressure"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 5,
+        "k": "lp",
+        "tag": "LP-005",
+        "name": "LP turbine",
+        "ports": [
+          {
+            "key": "L",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft left",
+            "required": false
+          },
+          {
+            "key": "R",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft right",
+            "required": false
+          },
+          {
+            "key": "i",
+            "service": "steam",
+            "out": false,
+            "name": "LP admission",
+            "required": true
+          },
+          {
+            "key": "s",
+            "service": "steam",
+            "out": true,
+            "name": "Downward exhaust",
+            "required": true
+          },
+          {
+            "key": "b",
+            "service": "tap",
+            "out": true,
+            "name": "Bleed steam",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Outlet pressure",
+            "0.08 bar(a)"
+          ],
+          [
+            "Outlet temperature",
+            "41.4 Â°C"
+          ],
+          [
+            "Steam entering",
+            "1,025.03 kg/s"
+          ],
+          [
+            "Shaft power",
+            "550.25 MW"
+          ],
+          [
+            "Outlet quality",
+            "86.36 %"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "0.08 bar(a)",
+          "name": "Outlet pressure"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 6,
+        "k": "cond",
+        "tag": "C-006",
+        "name": "Condenser",
+        "ports": [
+          {
+            "key": "i0",
+            "service": "steam",
+            "out": false,
+            "name": "Exhaust",
+            "required": true
+          },
+          {
+            "key": "w0",
+            "service": "water",
+            "out": true,
+            "name": "Condensate",
+            "required": true
+          },
+          {
+            "key": "c",
+            "service": "cool",
+            "out": false,
+            "name": "Cold water in",
+            "required": true
+          },
+          {
+            "key": "ret",
+            "service": "warm",
+            "out": true,
+            "name": "Warm water out",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Backpressure",
+            "7.94 kPa(a)"
+          ],
+          [
+            "Heat rejected",
+            "2,244.4 MWth"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "7.94 kPa(a)",
+          "name": "Backpressure"
+        },
+        "branch": null
+      },
+      {
+        "id": 7,
+        "k": "open",
+        "tag": "DA-007",
+        "name": "Open heater",
+        "ports": [
+          {
+            "key": "f",
+            "service": "water",
+            "out": false,
+            "name": "Water in",
+            "required": true
+          },
+          {
+            "key": "w",
+            "service": "water",
+            "out": true,
+            "name": "Water out",
+            "required": true
+          },
+          {
+            "key": "t",
+            "service": "tap",
+            "out": false,
+            "name": "Bleed inlet",
+            "required": true
+          },
+          {
+            "key": "h",
+            "service": "drain",
+            "out": false,
+            "name": "Drain inlet",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Water outlet",
+            "147.6 Â°C"
+          ],
+          [
+            "Bleed pressure",
+            "4.468 bar(a)"
+          ],
+          [
+            "Bleed steam",
+            "252.51 kg/s"
+          ],
+          [
+            "Heater duty",
+            "659.38 MWth"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "TI",
+          "value": "147.6 Â°C",
+          "name": "Water outlet"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 8,
+        "k": "pump",
+        "tag": "P-008",
+        "name": "Feed pump",
+        "ports": [
+          {
+            "key": "f",
+            "service": "water",
+            "out": false,
+            "name": "Radial suction",
+            "required": true
+          },
+          {
+            "key": "w",
+            "service": "water",
+            "out": true,
+            "name": "Top discharge",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Delivered flow",
+            "1.6 mÂ³/s"
+          ],
+          [
+            "Total head",
+            "590.59 m"
+          ],
+          [
+            "Motor input",
+            "10.824 MW"
+          ],
+          [
+            "NPSH margin",
+            "9.64 m"
+          ]
+        ],
+        "bank": [
+          {
+            "name": "P1",
+            "status": "Duty"
+          }
+        ],
+        "reading": {
+          "code": "FI",
+          "value": "1.6 mÂ³/s",
+          "name": "Delivered flow"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 9,
+        "k": "wet",
+        "tag": "CT-009",
+        "name": "Wet tower",
+        "ports": [
+          {
+            "key": "k",
+            "service": "cool",
+            "out": true,
+            "name": "Cold basin outlet",
+            "required": true
+          },
+          {
+            "key": "hot",
+            "service": "warm",
+            "out": false,
+            "name": "Warm distribution inlet",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Water rise",
+            "10 K"
+          ],
+          [
+            "Makeup",
+            "4,937.7 mÂ³/h"
+          ],
+          [
+            "Fan load",
+            "0 MW"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "TI",
+          "value": "10 K",
+          "name": "Water rise"
+        },
+        "branch": null
+      },
+      {
+        "id": 10,
+        "k": "gen",
+        "tag": "G-010",
+        "name": "Generator",
+        "ports": [
+          {
+            "key": "drive",
+            "service": "shaft",
+            "out": false,
+            "name": "Drive coupling",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Terminal output",
+            "1,148.53 MW"
+          ],
+          [
+            "Shaft input",
+            "1,166.02 MW"
+          ],
+          [
+            "Rating",
+            "1,400 MW"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "JI",
+          "value": "1,148.53 MW",
+          "name": "Terminal output"
+        },
+        "branch": null
+      },
+      {
+        "id": 11,
+        "k": "cw",
+        "tag": "CP-011",
+        "name": "CW pump",
+        "ports": [
+          {
+            "key": "suc",
+            "service": "cool",
+            "out": false,
+            "name": "Pump suction",
+            "required": true
+          },
+          {
+            "key": "del",
+            "service": "cool",
+            "out": true,
+            "name": "Pump discharge",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Delivered flow",
+            "53.694 mÂ³/s"
+          ],
+          [
+            "Total head",
+            "22.53 m"
+          ],
+          [
+            "Motor input",
+            "14.832 MW"
+          ],
+          [
+            "NPSH margin",
+            "7.63 m"
+          ]
+        ],
+        "bank": [
+          {
+            "name": "P1",
+            "status": "Duty"
+          }
+        ],
+        "reading": {
+          "code": "FI",
+          "value": "53.694 mÂ³/s",
+          "name": "Delivered flow"
+        },
+        "branch": null
+      }
+    ],
+    "edges": [
+      {
+        "i": 0,
+        "accessories": [],
+        "source": 1,
+        "out": "s0",
+        "target": 2,
+        "input": "i",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "40.64 m"
+          ],
+          [
+            "Internal bore",
+            "4 Ã— 700 mm"
+          ],
+          [
+            "Wall / lagging",
+            "31.5 / 130 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "3"
+          ],
+          [
+            "Peak speed",
+            "32.68 m/s"
+          ],
+          [
+            "Pressure loss",
+            "47.353 kPa"
+          ],
+          [
+            "Wall loss",
+            "46.55 kW"
+          ],
+          [
+            "Inlet",
+            "57.6 bar(a)"
+          ],
+          [
+            "Temperature",
+            "272.9 Â°C"
+          ],
+          [
+            "Inlet flow",
+            "1,470.72 kg/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 1,
+        "accessories": [],
+        "source": 2,
+        "out": "s",
+        "target": 3,
+        "input": "i",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "47.19 m"
+          ],
+          [
+            "Internal bore",
+            "5 Ã— 1,400 mm"
+          ],
+          [
+            "Wall / lagging",
+            "22.4 / 90 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "4"
+          ],
+          [
+            "Peak speed",
+            "29.68 m/s"
+          ],
+          [
+            "Pressure loss",
+            "8.684 kPa"
+          ],
+          [
+            "Wall loss",
+            "107.12 kW"
+          ],
+          [
+            "Inlet",
+            "11 bar(a)"
+          ],
+          [
+            "Temperature",
+            "184.1 Â°C"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 2,
+        "accessories": [],
+        "source": 3,
+        "out": "s",
+        "target": 4,
+        "input": "i",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "59.72 m"
+          ],
+          [
+            "Internal bore",
+            "4 Ã— 1,500 mm"
+          ],
+          [
+            "Wall / lagging",
+            "24 / 90 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "3"
+          ],
+          [
+            "Peak speed",
+            "39.45 m/s"
+          ],
+          [
+            "Pressure loss",
+            "9.927 kPa"
+          ],
+          [
+            "Wall loss",
+            "167.65 kW"
+          ],
+          [
+            "Inlet",
+            "10.913 bar(a)"
+          ],
+          [
+            "Temperature",
+            "258 Â°C"
+          ],
+          [
+            "Inlet flow",
+            "1,277.54 kg/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 3,
+        "accessories": [],
+        "source": 4,
+        "out": "s",
+        "target": 5,
+        "input": "i",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "27.55 m"
+          ],
+          [
+            "Internal bore",
+            "11 Ã— 1,500 mm"
+          ],
+          [
+            "Wall / lagging",
+            "24 / 90 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "23.01 m/s"
+          ],
+          [
+            "Pressure loss",
+            "1.086 kPa"
+          ],
+          [
+            "Wall loss",
+            "130.97 kW"
+          ],
+          [
+            "Inlet",
+            "4.5 bar(a)"
+          ],
+          [
+            "Temperature",
+            "166.2 Â°C"
+          ],
+          [
+            "Inlet flow",
+            "1,025.03 kg/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 4,
+        "accessories": [],
+        "source": 5,
+        "out": "s",
+        "target": 6,
+        "input": "i0",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "1.85 m"
+          ],
+          [
+            "Internal bore",
+            "22 Ã— 3,400 mm"
+          ],
+          [
+            "Wall / lagging",
+            "54.4 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "0"
+          ],
+          [
+            "Peak speed",
+            "80.51 m/s"
+          ],
+          [
+            "Pressure loss",
+            "0.029 kPa"
+          ],
+          [
+            "Wall loss",
+            "0 kW"
+          ],
+          [
+            "Inlet",
+            "0.08 bar(a)"
+          ],
+          [
+            "Temperature",
+            "41.4 Â°C"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 5,
+        "accessories": [],
+        "source": 6,
+        "out": "w0",
+        "target": 7,
+        "input": "f",
+        "service": "water",
+        "data": [
+          [
+            "Length",
+            "51.63 m"
+          ],
+          [
+            "Internal bore",
+            "2 Ã— 800 mm"
+          ],
+          [
+            "Wall / lagging",
+            "12.8 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "5"
+          ],
+          [
+            "Peak speed",
+            "1.22 m/s"
+          ],
+          [
+            "Pressure loss",
+            "3.549 kPa"
+          ],
+          [
+            "Wall loss",
+            "70.4 kW"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 6,
+        "accessories": [],
+        "source": 7,
+        "out": "w",
+        "target": 8,
+        "input": "f",
+        "service": "water",
+        "data": [
+          [
+            "Length",
+            "27.39 m"
+          ],
+          [
+            "Internal bore",
+            "2 Ã— 800 mm"
+          ],
+          [
+            "Wall / lagging",
+            "12.8 / 65 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "3"
+          ],
+          [
+            "Peak speed",
+            "1.59 m/s"
+          ],
+          [
+            "Pressure loss",
+            "3.245 kPa"
+          ],
+          [
+            "Wall loss",
+            "15.22 kW"
+          ],
+          [
+            "Min above vapor",
+            "10.12 m"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 7,
+        "accessories": [],
+        "source": 8,
+        "out": "w",
+        "target": 1,
+        "input": "f0",
+        "service": "water",
+        "data": [
+          [
+            "Length",
+            "58.99 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 900 mm"
+          ],
+          [
+            "Wall / lagging",
+            "40.5 / 65 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "3"
+          ],
+          [
+            "Peak speed",
+            "2.51 m/s"
+          ],
+          [
+            "Pressure loss",
+            "9.037 kPa"
+          ],
+          [
+            "Wall loss",
+            "19.35 kW"
+          ],
+          [
+            "Min above vapor",
+            "596.8 m"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 8,
+        "accessories": [],
+        "source": 4,
+        "out": "b",
+        "target": 7,
+        "input": "t",
+        "service": "tap",
+        "data": [
+          [
+            "Length",
+            "35.73 m"
+          ],
+          [
+            "Internal bore",
+            "6 Ã— 800 mm"
+          ],
+          [
+            "Wall / lagging",
+            "12.8 / 90 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "36.71 m/s"
+          ],
+          [
+            "Pressure loss",
+            "3.231 kPa"
+          ],
+          [
+            "Wall loss",
+            "51.79 kW"
+          ],
+          [
+            "Inlet",
+            "4.5 bar(a)"
+          ],
+          [
+            "Temperature",
+            "166.2 Â°C"
+          ],
+          [
+            "Bleed steam",
+            "252.51 kg/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 9,
+        "accessories": [],
+        "source": 9,
+        "out": "k",
+        "target": 11,
+        "input": "suc",
+        "service": "cool",
+        "data": [
+          [
+            "Length",
+            "67.5 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 5,600 mm"
+          ],
+          [
+            "Wall / lagging",
+            "89.6 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "2.18 m/s"
+          ],
+          [
+            "Pressure loss",
+            "4.042 kPa"
+          ],
+          [
+            "Wall loss",
+            "0 kW"
+          ],
+          [
+            "Min above vapor",
+            "5.57 m"
+          ],
+          [
+            "Routing",
+            "Above grade"
+          ],
+          [
+            "Water flow",
+            "53.694 mÂ³/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 10,
+        "accessories": [],
+        "source": 11,
+        "out": "del",
+        "target": 6,
+        "input": "c",
+        "service": "cool",
+        "data": [
+          [
+            "Length",
+            "37.59 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 5,600 mm"
+          ],
+          [
+            "Wall / lagging",
+            "89.6 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "0.1"
+          ],
+          [
+            "Peak speed",
+            "2.18 m/s"
+          ],
+          [
+            "Pressure loss",
+            "0.327 kPa"
+          ],
+          [
+            "Wall loss",
+            "0 kW"
+          ],
+          [
+            "Min above vapor",
+            "25.95 m"
+          ],
+          [
+            "Routing",
+            "Above grade"
+          ],
+          [
+            "Water flow",
+            "53.694 mÂ³/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 11,
+        "accessories": [],
+        "source": 6,
+        "out": "ret",
+        "target": 9,
+        "input": "hot",
+        "service": "warm",
+        "data": [
+          [
+            "Length",
+            "119.29 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 5,600 mm"
+          ],
+          [
+            "Wall / lagging",
+            "89.6 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "2.18 m/s"
+          ],
+          [
+            "Pressure loss",
+            "4.215 kPa"
+          ],
+          [
+            "Wall loss",
+            "0 kW"
+          ],
+          [
+            "Min above vapor",
+            "9.82 m"
+          ],
+          [
+            "Routing",
+            "Above grade"
+          ],
+          [
+            "Water flow",
+            "53.694 mÂ³/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 12,
+        "accessories": [],
+        "source": 2,
+        "out": "R",
+        "target": 4,
+        "input": "L",
+        "service": "shaft",
+        "data": [
+          [
+            "Length",
+            "2.49 m"
+          ],
+          [
+            "Alignment",
+            "Aligned"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 13,
+        "accessories": [],
+        "source": 4,
+        "out": "R",
+        "target": 5,
+        "input": "L",
+        "service": "shaft",
+        "data": [
+          [
+            "Length",
+            "2.17 m"
+          ],
+          [
+            "Alignment",
+            "Aligned"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 14,
+        "accessories": [],
+        "source": 5,
+        "out": "R",
+        "target": 10,
+        "input": "drive",
+        "service": "shaft",
+        "data": [
+          [
+            "Length",
+            "2.52 m"
+          ],
+          [
+            "Alignment",
+            "Aligned"
+          ]
+        ],
+        "issues": []
+      }
+    ],
+    "solved": true,
+    "live": false,
+    "faults": [],
+    "stats": [
+      [
+        "Net export",
+        "1,071.74 MW"
+      ],
+      [
+        "Efficiency",
+        "31.52%"
+      ],
+      [
+        "House load",
+        "76.79 MW"
+      ]
+    ]
+  },
+  {
+    "name": "Combined cycle",
+    "qty": 1,
+    "nodes": [
+      {
+        "id": 1,
+        "k": "gas",
+        "tag": "CC-001",
+        "name": "Gas + HRSG",
+        "ports": [
+          {
+            "key": "s0",
+            "service": "steam",
+            "out": true,
+            "name": "Live steam",
+            "required": true
+          },
+          {
+            "key": "f0",
+            "service": "water",
+            "out": false,
+            "name": "Return",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Main pressure",
+            "172.4 bar(a)"
+          ],
+          [
+            "Main temperature",
+            "585 Â°C"
+          ],
+          [
+            "Main steam",
+            "145 kg/s"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "172.4 bar(a)",
+          "name": "Main pressure"
+        },
+        "branch": null
+      },
+      {
+        "id": 2,
+        "k": "hp",
+        "tag": "HP-002",
+        "name": "HP turbine",
+        "ports": [
+          {
+            "key": "L",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft left",
+            "required": false
+          },
+          {
+            "key": "R",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft right",
+            "required": false
+          },
+          {
+            "key": "i",
+            "service": "steam",
+            "out": false,
+            "name": "Steam chest",
+            "required": true
+          },
+          {
+            "key": "s",
+            "service": "steam",
+            "out": true,
+            "name": "Casing outlet",
+            "required": true
+          },
+          {
+            "key": "b",
+            "service": "tap",
+            "out": true,
+            "name": "Bleed steam",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Outlet pressure",
+            "30 bar(a)"
+          ],
+          [
+            "Outlet temperature",
+            "323.9 Â°C"
+          ],
+          [
+            "Steam entering",
+            "145 kg/s"
+          ],
+          [
+            "Shaft power",
+            "68.06 MW"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "30 bar(a)",
+          "name": "Outlet pressure"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 3,
+        "k": "rh",
+        "tag": "RH-003",
+        "name": "Reheater",
+        "ports": [
+          {
+            "key": "i",
+            "service": "steam",
+            "out": false,
+            "name": "Cold reheat",
+            "required": true
+          },
+          {
+            "key": "s",
+            "service": "steam",
+            "out": true,
+            "name": "Hot reheat",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Reheat setpoint",
+            "585 Â°C"
+          ]
+        ],
+        "bank": [],
+        "reading": null,
+        "branch": "A"
+      },
+      {
+        "id": 4,
+        "k": "ip",
+        "tag": "IP-004",
+        "name": "IP turbine",
+        "ports": [
+          {
+            "key": "L",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft left",
+            "required": false
+          },
+          {
+            "key": "R",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft right",
+            "required": false
+          },
+          {
+            "key": "i",
+            "service": "steam",
+            "out": false,
+            "name": "Hot reheat inlet",
+            "required": true
+          },
+          {
+            "key": "s",
+            "service": "steam",
+            "out": true,
+            "name": "Crossover",
+            "required": true
+          },
+          {
+            "key": "b",
+            "service": "tap",
+            "out": true,
+            "name": "Bleed steam",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Outlet pressure",
+            "7 bar(a)"
+          ],
+          [
+            "Outlet temperature",
+            "369.7 Â°C"
+          ],
+          [
+            "Steam entering",
+            "145 kg/s"
+          ],
+          [
+            "Shaft power",
+            "64.28 MW"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "7 bar(a)",
+          "name": "Outlet pressure"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 5,
+        "k": "lp",
+        "tag": "LP-005",
+        "name": "LP turbine",
+        "ports": [
+          {
+            "key": "L",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft left",
+            "required": false
+          },
+          {
+            "key": "R",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft right",
+            "required": false
+          },
+          {
+            "key": "i",
+            "service": "steam",
+            "out": false,
+            "name": "LP admission",
+            "required": true
+          },
+          {
+            "key": "s",
+            "service": "steam",
+            "out": true,
+            "name": "Downward exhaust",
+            "required": true
+          },
+          {
+            "key": "b",
+            "service": "tap",
+            "out": true,
+            "name": "Bleed steam",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Outlet pressure",
+            "0.077 bar(a)"
+          ],
+          [
+            "Outlet temperature",
+            "40.9 Â°C"
+          ],
+          [
+            "Steam entering",
+            "119.96 kg/s"
+          ],
+          [
+            "Shaft power",
+            "89.67 MW"
+          ],
+          [
+            "Outlet quality",
+            "95.12 %"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "0.077 bar(a)",
+          "name": "Outlet pressure"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 6,
+        "k": "cond",
+        "tag": "C-006",
+        "name": "Condenser",
+        "ports": [
+          {
+            "key": "i0",
+            "service": "steam",
+            "out": false,
+            "name": "Exhaust",
+            "required": true
+          },
+          {
+            "key": "w0",
+            "service": "water",
+            "out": true,
+            "name": "Condensate",
+            "required": true
+          },
+          {
+            "key": "c",
+            "service": "cool",
+            "out": false,
+            "name": "Cold water in",
+            "required": true
+          },
+          {
+            "key": "ret",
+            "service": "warm",
+            "out": true,
+            "name": "Warm water out",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Backpressure",
+            "7.69 kPa(a)"
+          ],
+          [
+            "Heat rejected",
+            "274.4 MWth"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "7.69 kPa(a)",
+          "name": "Backpressure"
+        },
+        "branch": null
+      },
+      {
+        "id": 7,
+        "k": "open",
+        "tag": "DA-007",
+        "name": "Open heater",
+        "ports": [
+          {
+            "key": "f",
+            "service": "water",
+            "out": false,
+            "name": "Water in",
+            "required": true
+          },
+          {
+            "key": "w",
+            "service": "water",
+            "out": true,
+            "name": "Water out",
+            "required": true
+          },
+          {
+            "key": "t",
+            "service": "tap",
+            "out": false,
+            "name": "Bleed inlet",
+            "required": true
+          },
+          {
+            "key": "h",
+            "service": "drain",
+            "out": false,
+            "name": "Drain inlet",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Water outlet",
+            "164.6 Â°C"
+          ],
+          [
+            "Bleed pressure",
+            "6.931 bar(a)"
+          ],
+          [
+            "Bleed steam",
+            "25.04 kg/s"
+          ],
+          [
+            "Heater duty",
+            "75.96 MWth"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "TI",
+          "value": "164.6 Â°C",
+          "name": "Water outlet"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 8,
+        "k": "pump",
+        "tag": "P-008",
+        "name": "Feed pump",
+        "ports": [
+          {
+            "key": "f",
+            "service": "water",
+            "out": false,
+            "name": "Radial suction",
+            "required": true
+          },
+          {
+            "key": "w",
+            "service": "water",
+            "out": true,
+            "name": "Top discharge",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Delivered flow",
+            "0.161 mÂ³/s"
+          ],
+          [
+            "Total head",
+            "1,869.09 m"
+          ],
+          [
+            "Motor input",
+            "3.377 MW"
+          ],
+          [
+            "NPSH margin",
+            "9.75 m"
+          ]
+        ],
+        "bank": [
+          {
+            "name": "P1",
+            "status": "Duty"
+          }
+        ],
+        "reading": {
+          "code": "FI",
+          "value": "0.161 mÂ³/s",
+          "name": "Delivered flow"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 9,
+        "k": "wet",
+        "tag": "CT-009",
+        "name": "Wet tower",
+        "ports": [
+          {
+            "key": "k",
+            "service": "cool",
+            "out": true,
+            "name": "Cold basin outlet",
+            "required": true
+          },
+          {
+            "key": "hot",
+            "service": "warm",
+            "out": false,
+            "name": "Warm distribution inlet",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Water rise",
+            "10 K"
+          ],
+          [
+            "Makeup",
+            "603.6 mÂ³/h"
+          ],
+          [
+            "Fan load",
+            "0 MW"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "TI",
+          "value": "10 K",
+          "name": "Water rise"
+        },
+        "branch": null
+      },
+      {
+        "id": 10,
+        "k": "gen",
+        "tag": "G-010",
+        "name": "Generator",
+        "ports": [
+          {
+            "key": "drive",
+            "service": "shaft",
+            "out": false,
+            "name": "Drive coupling",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Terminal output",
+            "218.69 MW"
+          ],
+          [
+            "Shaft input",
+            "222.02 MW"
+          ],
+          [
+            "Rating",
+            "300 MW"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "JI",
+          "value": "218.69 MW",
+          "name": "Terminal output"
+        },
+        "branch": null
+      },
+      {
+        "id": 11,
+        "k": "cw",
+        "tag": "CP-011",
+        "name": "CW pump",
+        "ports": [
+          {
+            "key": "suc",
+            "service": "cool",
+            "out": false,
+            "name": "Pump suction",
+            "required": true
+          },
+          {
+            "key": "del",
+            "service": "cool",
+            "out": true,
+            "name": "Pump discharge",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Delivered flow",
+            "6.564 mÂ³/s"
+          ],
+          [
+            "Total head",
+            "24.63 m"
+          ],
+          [
+            "Motor input",
+            "1.983 MW"
+          ],
+          [
+            "NPSH margin",
+            "7.52 m"
+          ]
+        ],
+        "bank": [
+          {
+            "name": "P1",
+            "status": "Duty"
+          }
+        ],
+        "reading": {
+          "code": "FI",
+          "value": "6.564 mÂ³/s",
+          "name": "Delivered flow"
+        },
+        "branch": null
+      }
+    ],
+    "edges": [
+      {
+        "i": 0,
+        "accessories": [],
+        "source": 1,
+        "out": "s0",
+        "target": 2,
+        "input": "i",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "18.99 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 300 mm"
+          ],
+          [
+            "Wall / lagging",
+            "25.8 / 130 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "43.13 m/s"
+          ],
+          [
+            "Pressure loss",
+            "107.103 kPa"
+          ],
+          [
+            "Wall loss",
+            "6.45 kW"
+          ],
+          [
+            "Inlet",
+            "172.4 bar(a)"
+          ],
+          [
+            "Temperature",
+            "585 Â°C"
+          ],
+          [
+            "Inlet flow",
+            "145 kg/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 1,
+        "accessories": [],
+        "source": 2,
+        "out": "s",
+        "target": 3,
+        "input": "i",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "31.84 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 650 mm"
+          ],
+          [
+            "Wall / lagging",
+            "29.25 / 90 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "3"
+          ],
+          [
+            "Peak speed",
+            "37.78 m/s"
+          ],
+          [
+            "Pressure loss",
+            "24.322 kPa"
+          ],
+          [
+            "Wall loss",
+            "13.9 kW"
+          ],
+          [
+            "Inlet",
+            "30 bar(a)"
+          ],
+          [
+            "Temperature",
+            "323.9 Â°C"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 2,
+        "accessories": [],
+        "source": 3,
+        "out": "s",
+        "target": 4,
+        "input": "i",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "39.51 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 700 mm"
+          ],
+          [
+            "Wall / lagging",
+            "31.5 / 90 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "3"
+          ],
+          [
+            "Peak speed",
+            "49.87 m/s"
+          ],
+          [
+            "Pressure loss",
+            "28.451 kPa"
+          ],
+          [
+            "Wall loss",
+            "34.24 kW"
+          ],
+          [
+            "Inlet",
+            "29.757 bar(a)"
+          ],
+          [
+            "Temperature",
+            "585 Â°C"
+          ],
+          [
+            "Inlet flow",
+            "145 kg/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 3,
+        "accessories": [],
+        "source": 4,
+        "out": "s",
+        "target": 5,
+        "input": "i",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "13.4 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 1,300 mm"
+          ],
+          [
+            "Wall / lagging",
+            "20.8 / 90 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "38.04 m/s"
+          ],
+          [
+            "Pressure loss",
+            "2.932 kPa"
+          ],
+          [
+            "Wall loss",
+            "12.07 kW"
+          ],
+          [
+            "Inlet",
+            "7 bar(a)"
+          ],
+          [
+            "Temperature",
+            "369.7 Â°C"
+          ],
+          [
+            "Inlet flow",
+            "119.96 kg/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 4,
+        "accessories": [],
+        "source": 5,
+        "out": "s",
+        "target": 6,
+        "input": "i0",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "1 m"
+          ],
+          [
+            "Internal bore",
+            "3 Ã— 3,000 mm"
+          ],
+          [
+            "Wall / lagging",
+            "48 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "0"
+          ],
+          [
+            "Peak speed",
+            "100.6 m/s"
+          ],
+          [
+            "Pressure loss",
+            "0.038 kPa"
+          ],
+          [
+            "Wall loss",
+            "0 kW"
+          ],
+          [
+            "Inlet",
+            "0.077 bar(a)"
+          ],
+          [
+            "Temperature",
+            "40.9 Â°C"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 5,
+        "accessories": [],
+        "source": 6,
+        "out": "w0",
+        "target": 7,
+        "input": "f",
+        "service": "water",
+        "data": [
+          [
+            "Length",
+            "15.54 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 400 mm"
+          ],
+          [
+            "Wall / lagging",
+            "6.4 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "0.96 m/s"
+          ],
+          [
+            "Pressure loss",
+            "0.991 kPa"
+          ],
+          [
+            "Wall loss",
+            "5.16 kW"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 6,
+        "accessories": [],
+        "source": 7,
+        "out": "w",
+        "target": 8,
+        "input": "f",
+        "service": "water",
+        "data": [
+          [
+            "Length",
+            "17.67 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 400 mm"
+          ],
+          [
+            "Wall / lagging",
+            "6.4 / 65 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "3"
+          ],
+          [
+            "Peak speed",
+            "1.28 m/s"
+          ],
+          [
+            "Pressure loss",
+            "2.191 kPa"
+          ],
+          [
+            "Wall loss",
+            "2.98 kW"
+          ],
+          [
+            "Min above vapor",
+            "12.02 m"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 7,
+        "accessories": [],
+        "source": 8,
+        "out": "w",
+        "target": 1,
+        "input": "f0",
+        "service": "water",
+        "data": [
+          [
+            "Length",
+            "34.29 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 300 mm"
+          ],
+          [
+            "Wall / lagging",
+            "25.8 / 65 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2.01"
+          ],
+          [
+            "Peak speed",
+            "2.25 m/s"
+          ],
+          [
+            "Pressure loss",
+            "7.275 kPa"
+          ],
+          [
+            "Wall loss",
+            "5.14 kW"
+          ],
+          [
+            "Min above vapor",
+            "1,878.57 m"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 8,
+        "accessories": [],
+        "source": 4,
+        "out": "b",
+        "target": 7,
+        "input": "t",
+        "service": "tap",
+        "data": [
+          [
+            "Length",
+            "16.77 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 500 mm"
+          ],
+          [
+            "Wall / lagging",
+            "8 / 90 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "53.98 m/s"
+          ],
+          [
+            "Pressure loss",
+            "6.907 kPa"
+          ],
+          [
+            "Wall loss",
+            "6.39 kW"
+          ],
+          [
+            "Inlet",
+            "7 bar(a)"
+          ],
+          [
+            "Temperature",
+            "369.7 Â°C"
+          ],
+          [
+            "Bleed steam",
+            "25.04 kg/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 9,
+        "accessories": [],
+        "source": 9,
+        "out": "k",
+        "target": 11,
+        "input": "suc",
+        "service": "cool",
+        "data": [
+          [
+            "Length",
+            "58.56 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 1,900 mm"
+          ],
+          [
+            "Wall / lagging",
+            "30.4 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "2.31 m/s"
+          ],
+          [
+            "Pressure loss",
+            "5.13 kPa"
+          ],
+          [
+            "Wall loss",
+            "0 kW"
+          ],
+          [
+            "Min above vapor",
+            "7.32 m"
+          ],
+          [
+            "Routing",
+            "Above grade"
+          ],
+          [
+            "Water flow",
+            "6.564 mÂ³/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 10,
+        "accessories": [],
+        "source": 11,
+        "out": "del",
+        "target": 6,
+        "input": "c",
+        "service": "cool",
+        "data": [
+          [
+            "Length",
+            "25.84 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 1,900 mm"
+          ],
+          [
+            "Wall / lagging",
+            "30.4 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "0.09"
+          ],
+          [
+            "Peak speed",
+            "2.31 m/s"
+          ],
+          [
+            "Pressure loss",
+            "0.559 kPa"
+          ],
+          [
+            "Wall loss",
+            "0 kW"
+          ],
+          [
+            "Min above vapor",
+            "30.62 m"
+          ],
+          [
+            "Routing",
+            "Above grade"
+          ],
+          [
+            "Water flow",
+            "6.564 mÂ³/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 11,
+        "accessories": [],
+        "source": 6,
+        "out": "ret",
+        "target": 9,
+        "input": "hot",
+        "service": "warm",
+        "data": [
+          [
+            "Length",
+            "94.81 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 1,900 mm"
+          ],
+          [
+            "Wall / lagging",
+            "30.4 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "2.31 m/s"
+          ],
+          [
+            "Pressure loss",
+            "5.621 kPa"
+          ],
+          [
+            "Wall loss",
+            "0 kW"
+          ],
+          [
+            "Min above vapor",
+            "9.82 m"
+          ],
+          [
+            "Routing",
+            "Above grade"
+          ],
+          [
+            "Water flow",
+            "6.564 mÂ³/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 12,
+        "accessories": [],
+        "source": 2,
+        "out": "R",
+        "target": 4,
+        "input": "L",
+        "service": "shaft",
+        "data": [
+          [
+            "Length",
+            "2.6 m"
+          ],
+          [
+            "Alignment",
+            "Aligned"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 13,
+        "accessories": [],
+        "source": 4,
+        "out": "R",
+        "target": 5,
+        "input": "L",
+        "service": "shaft",
+        "data": [
+          [
+            "Length",
+            "1.8 m"
+          ],
+          [
+            "Alignment",
+            "Aligned"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 14,
+        "accessories": [],
+        "source": 5,
+        "out": "R",
+        "target": 10,
+        "input": "drive",
+        "service": "shaft",
+        "data": [
+          [
+            "Length",
+            "2 m"
+          ],
+          [
+            "Alignment",
+            "Aligned"
+          ]
+        ],
+        "issues": []
+      }
+    ],
+    "solved": true,
+    "live": false,
+    "faults": [],
+    "stats": [
+      [
+        "Net export",
+        "651.51 MW"
+      ],
+      [
+        "Efficiency",
+        "56.47%"
+      ],
+      [
+        "House load",
+        "9.17 MW"
+      ]
+    ]
+  },
+  {
+    "name": "Geothermal flash",
+    "qty": 1,
+    "nodes": [
+      {
+        "id": 1,
+        "k": "geo",
+        "tag": "WF-001",
+        "name": "Wellfield",
+        "ports": [
+          {
+            "key": "s0",
+            "service": "steam",
+            "out": true,
+            "name": "Live steam",
+            "required": true
+          },
+          {
+            "key": "f0",
+            "service": "water",
+            "out": false,
+            "name": "Return",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Main pressure",
+            "6 bar(a)"
+          ],
+          [
+            "Main temperature",
+            "158.8 Â°C"
+          ],
+          [
+            "Main steam",
+            "91.5 kg/s"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "6 bar(a)",
+          "name": "Main pressure"
+        },
+        "branch": null
+      },
+      {
+        "id": 2,
+        "k": "hp",
+        "tag": "HP-002",
+        "name": "HP turbine",
+        "ports": [
+          {
+            "key": "L",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft left",
+            "required": false
+          },
+          {
+            "key": "R",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft right",
+            "required": false
+          },
+          {
+            "key": "i",
+            "service": "steam",
+            "out": false,
+            "name": "Steam chest",
+            "required": true
+          },
+          {
+            "key": "s",
+            "service": "steam",
+            "out": true,
+            "name": "Casing outlet",
+            "required": true
+          },
+          {
+            "key": "b",
+            "service": "tap",
+            "out": true,
+            "name": "Bleed steam",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Outlet pressure",
+            "2.5 bar(a)"
+          ],
+          [
+            "Outlet temperature",
+            "127.4 Â°C"
+          ],
+          [
+            "Steam entering",
+            "91.51 kg/s"
+          ],
+          [
+            "Shaft power",
+            "12.84 MW"
+          ],
+          [
+            "Outlet quality",
+            "95.38 %"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "2.5 bar(a)",
+          "name": "Outlet pressure"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 4,
+        "k": "ip",
+        "tag": "IP-004",
+        "name": "IP turbine",
+        "ports": [
+          {
+            "key": "L",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft left",
+            "required": false
+          },
+          {
+            "key": "R",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft right",
+            "required": false
+          },
+          {
+            "key": "i",
+            "service": "steam",
+            "out": false,
+            "name": "Hot reheat inlet",
+            "required": true
+          },
+          {
+            "key": "s",
+            "service": "steam",
+            "out": true,
+            "name": "Crossover",
+            "required": true
+          },
+          {
+            "key": "b",
+            "service": "tap",
+            "out": true,
+            "name": "Bleed steam",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Outlet pressure",
+            "0.9 bar(a)"
+          ],
+          [
+            "Outlet temperature",
+            "96.7 Â°C"
+          ],
+          [
+            "Steam entering",
+            "91.51 kg/s"
+          ],
+          [
+            "Shaft power",
+            "13.77 MW"
+          ],
+          [
+            "Outlet quality",
+            "90.93 %"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "0.9 bar(a)",
+          "name": "Outlet pressure"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 5,
+        "k": "lp",
+        "tag": "LP-005",
+        "name": "LP turbine",
+        "ports": [
+          {
+            "key": "L",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft left",
+            "required": false
+          },
+          {
+            "key": "R",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft right",
+            "required": false
+          },
+          {
+            "key": "i",
+            "service": "steam",
+            "out": false,
+            "name": "LP admission",
+            "required": true
+          },
+          {
+            "key": "s",
+            "service": "steam",
+            "out": true,
+            "name": "Downward exhaust",
+            "required": true
+          },
+          {
+            "key": "b",
+            "service": "tap",
+            "out": true,
+            "name": "Bleed steam",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Outlet pressure",
+            "0.08 bar(a)"
+          ],
+          [
+            "Outlet temperature",
+            "41.4 Â°C"
+          ],
+          [
+            "Steam entering",
+            "91.51 kg/s"
+          ],
+          [
+            "Shaft power",
+            "26.2 MW"
+          ],
+          [
+            "Outlet quality",
+            "83.45 %"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "0.08 bar(a)",
+          "name": "Outlet pressure"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 6,
+        "k": "cond",
+        "tag": "C-006",
+        "name": "Condenser",
+        "ports": [
+          {
+            "key": "i0",
+            "service": "steam",
+            "out": false,
+            "name": "Exhaust",
+            "required": true
+          },
+          {
+            "key": "w0",
+            "service": "water",
+            "out": true,
+            "name": "Condensate",
+            "required": true
+          },
+          {
+            "key": "c",
+            "service": "cool",
+            "out": false,
+            "name": "Cold water in",
+            "required": true
+          },
+          {
+            "key": "ret",
+            "service": "warm",
+            "out": true,
+            "name": "Warm water out",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Backpressure",
+            "7.92 kPa(a)"
+          ],
+          [
+            "Heat rejected",
+            "183.5 MWth"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "7.92 kPa(a)",
+          "name": "Backpressure"
+        },
+        "branch": null
+      },
+      {
+        "id": 8,
+        "k": "pump",
+        "tag": "P-008",
+        "name": "Feed pump",
+        "ports": [
+          {
+            "key": "f",
+            "service": "water",
+            "out": false,
+            "name": "Radial suction",
+            "required": true
+          },
+          {
+            "key": "w",
+            "service": "water",
+            "out": true,
+            "name": "Top discharge",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [],
+        "bank": [
+          {
+            "name": "P1",
+            "status": "Unsolved"
+          }
+        ],
+        "reading": null,
+        "branch": "A"
+      },
+      {
+        "id": 9,
+        "k": "wet",
+        "tag": "CT-009",
+        "name": "Wet tower",
+        "ports": [
+          {
+            "key": "k",
+            "service": "cool",
+            "out": true,
+            "name": "Cold basin outlet",
+            "required": true
+          },
+          {
+            "key": "hot",
+            "service": "warm",
+            "out": false,
+            "name": "Warm distribution inlet",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Water rise",
+            "10 K"
+          ],
+          [
+            "Makeup",
+            "403.7 mÂ³/h"
+          ],
+          [
+            "Fan load",
+            "0 MW"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "TI",
+          "value": "10 K",
+          "name": "Water rise"
+        },
+        "branch": null
+      },
+      {
+        "id": 10,
+        "k": "gen",
+        "tag": "G-010",
+        "name": "Generator",
+        "ports": [
+          {
+            "key": "drive",
+            "service": "shaft",
+            "out": false,
+            "name": "Drive coupling",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Terminal output",
+            "52.01 MW"
+          ],
+          [
+            "Shaft input",
+            "52.81 MW"
+          ],
+          [
+            "Rating",
+            "75 MW"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "JI",
+          "value": "52.01 MW",
+          "name": "Terminal output"
+        },
+        "branch": null
+      },
+      {
+        "id": 11,
+        "k": "cw",
+        "tag": "CP-011",
+        "name": "CW pump",
+        "ports": [
+          {
+            "key": "suc",
+            "service": "cool",
+            "out": false,
+            "name": "Pump suction",
+            "required": true
+          },
+          {
+            "key": "del",
+            "service": "cool",
+            "out": true,
+            "name": "Pump discharge",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Delivered flow",
+            "4.39 mÂ³/s"
+          ],
+          [
+            "Total head",
+            "16.99 m"
+          ],
+          [
+            "Motor input",
+            "0.914 MW"
+          ],
+          [
+            "NPSH margin",
+            "7.62 m"
+          ]
+        ],
+        "bank": [
+          {
+            "name": "P1",
+            "status": "Duty"
+          }
+        ],
+        "reading": {
+          "code": "FI",
+          "value": "4.39 mÂ³/s",
+          "name": "Delivered flow"
+        },
+        "branch": null
+      }
+    ],
+    "edges": [
+      {
+        "i": 0,
+        "accessories": [],
+        "source": 1,
+        "out": "s0",
+        "target": 2,
+        "input": "i",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "36.72 m"
+          ],
+          [
+            "Internal bore",
+            "3 Ã— 650 mm"
+          ],
+          [
+            "Wall / lagging",
+            "10.4 / 90 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "3"
+          ],
+          [
+            "Peak speed",
+            "29.2 m/s"
+          ],
+          [
+            "Pressure loss",
+            "4.102 kPa"
+          ],
+          [
+            "Wall loss",
+            "21 kW"
+          ],
+          [
+            "Inlet",
+            "6 bar(a)"
+          ],
+          [
+            "Temperature",
+            "158.8 Â°C"
+          ],
+          [
+            "Inlet flow",
+            "91.51 kg/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 1,
+        "accessories": [],
+        "source": 4,
+        "out": "s",
+        "target": 5,
+        "input": "i",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "16.13 m"
+          ],
+          [
+            "Internal bore",
+            "4 Ã— 1,300 mm"
+          ],
+          [
+            "Wall / lagging",
+            "20.8 / 90 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "29.44 m/s"
+          ],
+          [
+            "Pressure loss",
+            "0.446 kPa"
+          ],
+          [
+            "Wall loss",
+            "12.86 kW"
+          ],
+          [
+            "Inlet",
+            "0.9 bar(a)"
+          ],
+          [
+            "Temperature",
+            "96.7 Â°C"
+          ],
+          [
+            "Inlet flow",
+            "91.51 kg/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 2,
+        "accessories": [],
+        "source": 5,
+        "out": "s",
+        "target": 6,
+        "input": "i0",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "1 m"
+          ],
+          [
+            "Internal bore",
+            "2 Ã— 2,800 mm"
+          ],
+          [
+            "Wall / lagging",
+            "44.8 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "0"
+          ],
+          [
+            "Peak speed",
+            "112.58 m/s"
+          ],
+          [
+            "Pressure loss",
+            "0.057 kPa"
+          ],
+          [
+            "Wall loss",
+            "0 kW"
+          ],
+          [
+            "Inlet",
+            "0.08 bar(a)"
+          ],
+          [
+            "Temperature",
+            "41.4 Â°C"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 3,
+        "accessories": [],
+        "source": 8,
+        "out": "w",
+        "target": 1,
+        "input": "f0",
+        "service": "water",
+        "data": [
+          [
+            "Length",
+            "35.91 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 250 mm"
+          ],
+          [
+            "Wall / lagging",
+            "4 / 65 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2.01"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 4,
+        "accessories": [],
+        "source": 9,
+        "out": "k",
+        "target": 11,
+        "input": "suc",
+        "service": "cool",
+        "data": [
+          [
+            "Length",
+            "58.87 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 1,650 mm"
+          ],
+          [
+            "Wall / lagging",
+            "26.4 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "2.05 m/s"
+          ],
+          [
+            "Pressure loss",
+            "4.167 kPa"
+          ],
+          [
+            "Wall loss",
+            "0 kW"
+          ],
+          [
+            "Min above vapor",
+            "7.48 m"
+          ],
+          [
+            "Routing",
+            "Above grade"
+          ],
+          [
+            "Water flow",
+            "4.39 mÂ³/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 5,
+        "accessories": [],
+        "source": 11,
+        "out": "del",
+        "target": 6,
+        "input": "c",
+        "service": "cool",
+        "data": [
+          [
+            "Length",
+            "25.84 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 1,650 mm"
+          ],
+          [
+            "Wall / lagging",
+            "26.4 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "0.09"
+          ],
+          [
+            "Peak speed",
+            "2.05 m/s"
+          ],
+          [
+            "Pressure loss",
+            "0.496 kPa"
+          ],
+          [
+            "Wall loss",
+            "0 kW"
+          ],
+          [
+            "Min above vapor",
+            "23.14 m"
+          ],
+          [
+            "Routing",
+            "Above grade"
+          ],
+          [
+            "Water flow",
+            "4.39 mÂ³/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 6,
+        "accessories": [],
+        "source": 6,
+        "out": "ret",
+        "target": 9,
+        "input": "hot",
+        "service": "warm",
+        "data": [
+          [
+            "Length",
+            "95.14 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 1,650 mm"
+          ],
+          [
+            "Wall / lagging",
+            "26.4 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "2.05 m/s"
+          ],
+          [
+            "Pressure loss",
+            "4.628 kPa"
+          ],
+          [
+            "Wall loss",
+            "0 kW"
+          ],
+          [
+            "Min above vapor",
+            "9.82 m"
+          ],
+          [
+            "Routing",
+            "Above grade"
+          ],
+          [
+            "Water flow",
+            "4.39 mÂ³/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 7,
+        "accessories": [],
+        "source": 2,
+        "out": "R",
+        "target": 4,
+        "input": "L",
+        "service": "shaft",
+        "data": [
+          [
+            "Length",
+            "2.6 m"
+          ],
+          [
+            "Alignment",
+            "Aligned"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 8,
+        "accessories": [],
+        "source": 4,
+        "out": "R",
+        "target": 5,
+        "input": "L",
+        "service": "shaft",
+        "data": [
+          [
+            "Length",
+            "1.8 m"
+          ],
+          [
+            "Alignment",
+            "Aligned"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 9,
+        "accessories": [],
+        "source": 5,
+        "out": "R",
+        "target": 10,
+        "input": "drive",
+        "service": "shaft",
+        "data": [
+          [
+            "Length",
+            "2 m"
+          ],
+          [
+            "Alignment",
+            "Aligned"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 10,
+        "accessories": [],
+        "source": 2,
+        "out": "s",
+        "target": 4,
+        "input": "i",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "31.87 m"
+          ],
+          [
+            "Internal bore",
+            "2 Ã— 1,200 mm"
+          ],
+          [
+            "Wall / lagging",
+            "19.2 / 90 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "4"
+          ],
+          [
+            "Peak speed",
+            "27.94 m/s"
+          ],
+          [
+            "Pressure loss",
+            "1.972 kPa"
+          ],
+          [
+            "Wall loss",
+            "16.44 kW"
+          ],
+          [
+            "Inlet",
+            "2.5 bar(a)"
+          ],
+          [
+            "Temperature",
+            "127.4 Â°C"
+          ],
+          [
+            "Inlet flow",
+            "91.51 kg/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 11,
+        "accessories": [],
+        "source": 6,
+        "out": "w0",
+        "target": 8,
+        "input": "f",
+        "service": "water",
+        "data": [
+          [
+            "Length",
+            "42.1 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 300 mm"
+          ],
+          [
+            "Wall / lagging",
+            "4.8 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "3"
+          ]
+        ],
+        "issues": []
+      }
+    ],
+    "solved": true,
+    "live": false,
+    "faults": [],
+    "stats": [
+      [
+        "Net export",
+        "49.74 MW"
+      ],
+      [
+        "Efficiency",
+        "21.04%"
+      ],
+      [
+        "House load",
+        "2.27 MW"
+      ]
+    ]
+  },
+  {
+    "name": "Riverbend No. 1",
+    "qty": 1,
+    "nodes": [
+      {
+        "id": 1,
+        "k": "fire",
+        "tag": "B-001",
+        "name": "Boiler",
+        "ports": [
+          {
+            "key": "s0",
+            "service": "steam",
+            "out": true,
+            "name": "Live steam",
+            "required": true
+          },
+          {
+            "key": "f0",
+            "service": "water",
+            "out": false,
+            "name": "Return",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Main pressure",
+            "140 bar(a)"
+          ],
+          [
+            "Main temperature",
+            "540 Â°C"
+          ],
+          [
+            "Main steam",
+            "138.2 kg/s"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "140 bar(a)",
+          "name": "Main pressure"
+        },
+        "branch": null
+      },
+      {
+        "id": 2,
+        "k": "hp",
+        "tag": "HP-002",
+        "name": "HP turbine",
+        "ports": [
+          {
+            "key": "L",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft left",
+            "required": false
+          },
+          {
+            "key": "R",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft right",
+            "required": false
+          },
+          {
+            "key": "i",
+            "service": "steam",
+            "out": false,
+            "name": "Steam chest",
+            "required": true
+          },
+          {
+            "key": "s",
+            "service": "steam",
+            "out": true,
+            "name": "Casing outlet",
+            "required": true
+          },
+          {
+            "key": "b",
+            "service": "tap",
+            "out": true,
+            "name": "Bleed steam",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Outlet pressure",
+            "30 bar(a)"
+          ],
+          [
+            "Outlet temperature",
+            "316.1 Â°C"
+          ],
+          [
+            "Steam entering",
+            "138.16 kg/s"
+          ],
+          [
+            "Shaft power",
+            "55.18 MW"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "30 bar(a)",
+          "name": "Outlet pressure"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 3,
+        "k": "rh",
+        "tag": "RH-003",
+        "name": "Reheater",
+        "ports": [
+          {
+            "key": "i",
+            "service": "steam",
+            "out": false,
+            "name": "Cold reheat",
+            "required": true
+          },
+          {
+            "key": "s",
+            "service": "steam",
+            "out": true,
+            "name": "Hot reheat",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Reheat setpoint",
+            "540 Â°C"
+          ]
+        ],
+        "bank": [],
+        "reading": null,
+        "branch": "A"
+      },
+      {
+        "id": 4,
+        "k": "ip",
+        "tag": "IP-004",
+        "name": "IP turbine",
+        "ports": [
+          {
+            "key": "L",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft left",
+            "required": false
+          },
+          {
+            "key": "R",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft right",
+            "required": false
+          },
+          {
+            "key": "i",
+            "service": "steam",
+            "out": false,
+            "name": "Hot reheat inlet",
+            "required": true
+          },
+          {
+            "key": "s",
+            "service": "steam",
+            "out": true,
+            "name": "Crossover",
+            "required": true
+          },
+          {
+            "key": "b",
+            "service": "tap",
+            "out": true,
+            "name": "Bleed steam",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Outlet pressure",
+            "7 bar(a)"
+          ],
+          [
+            "Outlet temperature",
+            "333.1 Â°C"
+          ],
+          [
+            "Steam entering",
+            "138.16 kg/s"
+          ],
+          [
+            "Shaft power",
+            "57.79 MW"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "7 bar(a)",
+          "name": "Outlet pressure"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 5,
+        "k": "lp",
+        "tag": "LP-005",
+        "name": "LP turbine",
+        "ports": [
+          {
+            "key": "L",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft left",
+            "required": false
+          },
+          {
+            "key": "R",
+            "service": "shaft",
+            "out": true,
+            "name": "Shaft right",
+            "required": false
+          },
+          {
+            "key": "i",
+            "service": "steam",
+            "out": false,
+            "name": "LP admission",
+            "required": true
+          },
+          {
+            "key": "s",
+            "service": "steam",
+            "out": true,
+            "name": "Downward exhaust",
+            "required": true
+          },
+          {
+            "key": "b",
+            "service": "tap",
+            "out": true,
+            "name": "Bleed steam",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Outlet pressure",
+            "0.079 bar(a)"
+          ],
+          [
+            "Outlet temperature",
+            "41.3 Â°C"
+          ],
+          [
+            "Steam entering",
+            "109.78 kg/s"
+          ],
+          [
+            "Shaft power",
+            "78.1 MW"
+          ],
+          [
+            "Outlet quality",
+            "93.4 %"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "0.079 bar(a)",
+          "name": "Outlet pressure"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 6,
+        "k": "cond",
+        "tag": "C-006",
+        "name": "Condenser",
+        "ports": [
+          {
+            "key": "i0",
+            "service": "steam",
+            "out": false,
+            "name": "Exhaust",
+            "required": true
+          },
+          {
+            "key": "w0",
+            "service": "water",
+            "out": true,
+            "name": "Condensate",
+            "required": true
+          },
+          {
+            "key": "c",
+            "service": "cool",
+            "out": false,
+            "name": "Cold water in",
+            "required": true
+          },
+          {
+            "key": "ret",
+            "service": "warm",
+            "out": true,
+            "name": "Warm water out",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Backpressure",
+            "7.88 kPa(a)"
+          ],
+          [
+            "Heat rejected",
+            "261.2 MWth"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "PI",
+          "value": "7.88 kPa(a)",
+          "name": "Backpressure"
+        },
+        "branch": null
+      },
+      {
+        "id": 7,
+        "k": "closed",
+        "tag": "HX-007",
+        "name": "Closed heater",
+        "ports": [
+          {
+            "key": "f",
+            "service": "water",
+            "out": false,
+            "name": "Water in",
+            "required": true
+          },
+          {
+            "key": "w",
+            "service": "water",
+            "out": true,
+            "name": "Water out",
+            "required": true
+          },
+          {
+            "key": "t",
+            "service": "tap",
+            "out": false,
+            "name": "Bleed inlet",
+            "required": true
+          },
+          {
+            "key": "h",
+            "service": "drain",
+            "out": false,
+            "name": "Drain inlet",
+            "required": false
+          },
+          {
+            "key": "d",
+            "service": "drain",
+            "out": true,
+            "name": "Drain out",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Water outlet",
+            "161.5 Â°C"
+          ],
+          [
+            "Bleed pressure",
+            "6.916 bar(a)"
+          ],
+          [
+            "Bleed steam",
+            "28.39 kg/s"
+          ],
+          [
+            "Heater duty",
+            "69.08 MWth"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "TI",
+          "value": "161.5 Â°C",
+          "name": "Water outlet"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 8,
+        "k": "pump",
+        "tag": "P-008",
+        "name": "Feed pump",
+        "ports": [
+          {
+            "key": "f",
+            "service": "water",
+            "out": false,
+            "name": "Radial suction",
+            "required": true
+          },
+          {
+            "key": "w",
+            "service": "water",
+            "out": true,
+            "name": "Top discharge",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Delivered flow",
+            "0.139 mÂ³/s"
+          ],
+          [
+            "Total head",
+            "1,439.22 m"
+          ],
+          [
+            "Motor input",
+            "2.478 MW"
+          ],
+          [
+            "NPSH margin",
+            "9.81 m"
+          ]
+        ],
+        "bank": [
+          {
+            "name": "P1",
+            "status": "Duty"
+          }
+        ],
+        "reading": {
+          "code": "FI",
+          "value": "0.139 mÂ³/s",
+          "name": "Delivered flow"
+        },
+        "branch": "A"
+      },
+      {
+        "id": 9,
+        "k": "wet",
+        "tag": "CT-009",
+        "name": "Wet tower",
+        "ports": [
+          {
+            "key": "k",
+            "service": "cool",
+            "out": true,
+            "name": "Cold basin outlet",
+            "required": true
+          },
+          {
+            "key": "hot",
+            "service": "warm",
+            "out": false,
+            "name": "Warm distribution inlet",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Water rise",
+            "10 K"
+          ],
+          [
+            "Makeup",
+            "574.7 mÂ³/h"
+          ],
+          [
+            "Fan load",
+            "0 MW"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "TI",
+          "value": "10 K",
+          "name": "Water rise"
+        },
+        "branch": null
+      },
+      {
+        "id": 10,
+        "k": "gen",
+        "tag": "G-010",
+        "name": "Generator",
+        "ports": [
+          {
+            "key": "drive",
+            "service": "shaft",
+            "out": false,
+            "name": "Drive coupling",
+            "required": false
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Terminal output",
+            "188.2 MW"
+          ],
+          [
+            "Shaft input",
+            "191.07 MW"
+          ],
+          [
+            "Rating",
+            "250 MW"
+          ]
+        ],
+        "bank": [],
+        "reading": {
+          "code": "JI",
+          "value": "188.2 MW",
+          "name": "Terminal output"
+        },
+        "branch": null
+      },
+      {
+        "id": 11,
+        "k": "cw",
+        "tag": "CP-011",
+        "name": "CW pump",
+        "ports": [
+          {
+            "key": "suc",
+            "service": "cool",
+            "out": false,
+            "name": "Pump suction",
+            "required": true
+          },
+          {
+            "key": "del",
+            "service": "cool",
+            "out": true,
+            "name": "Pump discharge",
+            "required": true
+          }
+        ],
+        "issues": [],
+        "data": [
+          [
+            "Delivered flow",
+            "6.249 mÂ³/s"
+          ],
+          [
+            "Total head",
+            "19.11 m"
+          ],
+          [
+            "Motor input",
+            "1.465 MW"
+          ],
+          [
+            "NPSH margin",
+            "7.66 m"
+          ]
+        ],
+        "bank": [
+          {
+            "name": "P1",
+            "status": "Duty"
+          }
+        ],
+        "reading": {
+          "code": "FI",
+          "value": "6.249 mÂ³/s",
+          "name": "Delivered flow"
+        },
+        "branch": null
+      }
+    ],
+    "edges": [
+      {
+        "i": 0,
+        "accessories": [],
+        "source": 1,
+        "out": "s0",
+        "target": 2,
+        "input": "i",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "39.91 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 350 mm"
+          ],
+          [
+            "Wall / lagging",
+            "30.1 / 130 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "35.14 m/s"
+          ],
+          [
+            "Pressure loss",
+            "76.804 kPa"
+          ],
+          [
+            "Wall loss",
+            "14.06 kW"
+          ],
+          [
+            "Inlet",
+            "140 bar(a)"
+          ],
+          [
+            "Temperature",
+            "540 Â°C"
+          ],
+          [
+            "Inlet flow",
+            "138.16 kg/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 1,
+        "accessories": [],
+        "source": 2,
+        "out": "s",
+        "target": 3,
+        "input": "i",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "31.84 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 650 mm"
+          ],
+          [
+            "Wall / lagging",
+            "29.25 / 90 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "3"
+          ],
+          [
+            "Peak speed",
+            "35.35 m/s"
+          ],
+          [
+            "Pressure loss",
+            "21.698 kPa"
+          ],
+          [
+            "Wall loss",
+            "13.55 kW"
+          ],
+          [
+            "Inlet",
+            "30 bar(a)"
+          ],
+          [
+            "Temperature",
+            "316.1 Â°C"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 2,
+        "accessories": [],
+        "source": 3,
+        "out": "s",
+        "target": 4,
+        "input": "i",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "39.51 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 700 mm"
+          ],
+          [
+            "Wall / lagging",
+            "31.5 / 90 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "3"
+          ],
+          [
+            "Peak speed",
+            "44.75 m/s"
+          ],
+          [
+            "Pressure loss",
+            "24.347 kPa"
+          ],
+          [
+            "Wall loss",
+            "31.51 kW"
+          ],
+          [
+            "Inlet",
+            "29.783 bar(a)"
+          ],
+          [
+            "Temperature",
+            "540 Â°C"
+          ],
+          [
+            "Inlet flow",
+            "138.16 kg/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 3,
+        "accessories": [],
+        "source": 4,
+        "out": "s",
+        "target": 5,
+        "input": "i",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "13.4 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 1,300 mm"
+          ],
+          [
+            "Wall / lagging",
+            "20.8 / 90 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "32.71 m/s"
+          ],
+          [
+            "Pressure loss",
+            "2.308 kPa"
+          ],
+          [
+            "Wall loss",
+            "10.81 kW"
+          ],
+          [
+            "Inlet",
+            "7 bar(a)"
+          ],
+          [
+            "Temperature",
+            "333.1 Â°C"
+          ],
+          [
+            "Inlet flow",
+            "109.78 kg/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 4,
+        "accessories": [],
+        "source": 5,
+        "out": "s",
+        "target": 6,
+        "input": "i0",
+        "service": "steam",
+        "data": [
+          [
+            "Length",
+            "1 m"
+          ],
+          [
+            "Internal bore",
+            "3 Ã— 3,000 mm"
+          ],
+          [
+            "Wall / lagging",
+            "48 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "0"
+          ],
+          [
+            "Peak speed",
+            "88.44 m/s"
+          ],
+          [
+            "Pressure loss",
+            "0.031 kPa"
+          ],
+          [
+            "Wall loss",
+            "0 kW"
+          ],
+          [
+            "Inlet",
+            "0.079 bar(a)"
+          ],
+          [
+            "Temperature",
+            "41.3 Â°C"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 5,
+        "accessories": [],
+        "source": 6,
+        "out": "w0",
+        "target": 7,
+        "input": "f",
+        "service": "water",
+        "data": [
+          [
+            "Length",
+            "15.54 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 400 mm"
+          ],
+          [
+            "Wall / lagging",
+            "6.4 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "1.1 m/s"
+          ],
+          [
+            "Pressure loss",
+            "1.303 kPa"
+          ],
+          [
+            "Wall loss",
+            "5.56 kW"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 6,
+        "accessories": [],
+        "source": 7,
+        "out": "w",
+        "target": 8,
+        "input": "f",
+        "service": "water",
+        "data": [
+          [
+            "Length",
+            "17.67 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 400 mm"
+          ],
+          [
+            "Wall / lagging",
+            "6.4 / 65 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "3"
+          ],
+          [
+            "Peak speed",
+            "1.11 m/s"
+          ],
+          [
+            "Pressure loss",
+            "1.844 kPa"
+          ],
+          [
+            "Wall loss",
+            "0.45 kW"
+          ],
+          [
+            "Min above vapor",
+            "12.07 m"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 7,
+        "accessories": [],
+        "source": 8,
+        "out": "w",
+        "target": 1,
+        "input": "f0",
+        "service": "water",
+        "data": [
+          [
+            "Length",
+            "32.79 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 300 mm"
+          ],
+          [
+            "Wall / lagging",
+            "25.8 / 65 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2.01"
+          ],
+          [
+            "Peak speed",
+            "2.14 m/s"
+          ],
+          [
+            "Pressure loss",
+            "6.443 kPa"
+          ],
+          [
+            "Wall loss",
+            "4.72 kW"
+          ],
+          [
+            "Min above vapor",
+            "1,448.82 m"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 8,
+        "accessories": [],
+        "source": 4,
+        "out": "b",
+        "target": 7,
+        "input": "t",
+        "service": "tap",
+        "data": [
+          [
+            "Length",
+            "16.97 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 500 mm"
+          ],
+          [
+            "Wall / lagging",
+            "8 / 90 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "57.68 m/s"
+          ],
+          [
+            "Pressure loss",
+            "8.36 kPa"
+          ],
+          [
+            "Wall loss",
+            "5.79 kW"
+          ],
+          [
+            "Inlet",
+            "7 bar(a)"
+          ],
+          [
+            "Temperature",
+            "333.1 Â°C"
+          ],
+          [
+            "Bleed steam",
+            "28.39 kg/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 9,
+        "accessories": [],
+        "source": 9,
+        "out": "k",
+        "target": 11,
+        "input": "suc",
+        "service": "cool",
+        "data": [
+          [
+            "Length",
+            "58.43 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 2,000 mm"
+          ],
+          [
+            "Wall / lagging",
+            "32 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "1.99 m/s"
+          ],
+          [
+            "Pressure loss",
+            "3.757 kPa"
+          ],
+          [
+            "Wall loss",
+            "0 kW"
+          ],
+          [
+            "Min above vapor",
+            "7.54 m"
+          ],
+          [
+            "Routing",
+            "Above grade"
+          ],
+          [
+            "Water flow",
+            "6.249 mÂ³/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 10,
+        "accessories": [],
+        "source": 11,
+        "out": "del",
+        "target": 6,
+        "input": "c",
+        "service": "cool",
+        "data": [
+          [
+            "Length",
+            "25.84 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 2,000 mm"
+          ],
+          [
+            "Wall / lagging",
+            "32 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "0.09"
+          ],
+          [
+            "Peak speed",
+            "1.99 m/s"
+          ],
+          [
+            "Pressure loss",
+            "0.4 kPa"
+          ],
+          [
+            "Wall loss",
+            "0 kW"
+          ],
+          [
+            "Min above vapor",
+            "25.33 m"
+          ],
+          [
+            "Routing",
+            "Above grade"
+          ],
+          [
+            "Water flow",
+            "6.249 mÂ³/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 11,
+        "accessories": [],
+        "source": 6,
+        "out": "ret",
+        "target": 9,
+        "input": "hot",
+        "service": "warm",
+        "data": [
+          [
+            "Length",
+            "94.67 m"
+          ],
+          [
+            "Internal bore",
+            "1 Ã— 2,000 mm"
+          ],
+          [
+            "Wall / lagging",
+            "32 / 0 mm"
+          ],
+          [
+            "Pipe finish",
+            "Welded steel"
+          ],
+          [
+            "Equivalent 90Â° turns",
+            "2"
+          ],
+          [
+            "Peak speed",
+            "1.99 m/s"
+          ],
+          [
+            "Pressure loss",
+            "4.101 kPa"
+          ],
+          [
+            "Wall loss",
+            "0 kW"
+          ],
+          [
+            "Min above vapor",
+            "9.82 m"
+          ],
+          [
+            "Routing",
+            "Above grade"
+          ],
+          [
+            "Water flow",
+            "6.249 mÂ³/s"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 12,
+        "accessories": [],
+        "source": 2,
+        "out": "R",
+        "target": 4,
+        "input": "L",
+        "service": "shaft",
+        "data": [
+          [
+            "Length",
+            "2.6 m"
+          ],
+          [
+            "Alignment",
+            "Aligned"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 13,
+        "accessories": [],
+        "source": 4,
+        "out": "R",
+        "target": 5,
+        "input": "L",
+        "service": "shaft",
+        "data": [
+          [
+            "Length",
+            "1.8 m"
+          ],
+          [
+            "Alignment",
+            "Aligned"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 14,
+        "accessories": [],
+        "source": 5,
+        "out": "R",
+        "target": 10,
+        "input": "drive",
+        "service": "shaft",
+        "data": [
+          [
+            "Length",
+            "2 m"
+          ],
+          [
+            "Alignment",
+            "Aligned"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "i": 15,
+        "source": 7,
+        "out": "d",
+        "target": 6,
+        "input": "hotwell",
+        "service": "drain",
+        "implicit": true,
+        "issues": [],
+        "data": [
+          [
+            "Route",
+            "Default hotwell return"
+          ]
+        ]
+      }
+    ],
+    "solved": true,
+    "live": false,
+    "faults": [],
+    "stats": [
+      [
+        "Net export",
+        "176.8 MW"
+      ],
+      [
+        "Efficiency",
+        "35.36%"
+      ],
+      [
+        "House load",
+        "11.4 MW"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,33 @@
+float2 st=float2(frac(Tex.x),Tex.y);
+float2 frag=site.xy*.67+site.zz*float2(.37,-.51);
+float n0=field.n(frag*3.76);
+float n1=field.n(field.spin(frag*1.87));
+float textureBias=lerp(.719,1.41,saturate(1.25*n1+.48*n0-.38));
+float2 p=float2(site.x+.74*site.y,site.z-.31*site.y);
+float3 hue=lerp(float3(.76,.89,1.13),float3(1.15,1.02,.787),Seed);
+float3 c=Pigment.rgb*hue*lerp(.84,1.04,Seed)*float3(.93,.974,1.126);
+float variation=field.n(p*1.431+Seed*11.);
+float mask=1.;
+if(Tex.x<-.3){
+ float2 barkUV=float2(site.x+site.y*.69,site.z*.52);
+ float3 wood=Texture2DSample(Bark,BarkSampler,barkUV).rgb;
+ return float4(Pigment.rgb*min(2.26,.48+wood*3.75)*(.75+.44*variation),1.);
+}
+if(Tex.x>1.5){
+ bool fir=Tex.x>3.5;
+ float a=Texture2DSample(LeafA,LeafASampler,st).r;
+ float b=Texture2DSample(NeedleA,NeedleASampler,st).r;
+ float3 leaf=Texture2DSample(Leaf,LeafSampler,st).rgb;
+ float3 pine=Texture2DSample(Needle,NeedleSampler,st).rgb;
+ float px=max(length(ddx(st)),length(ddy(st)));
+ float fade=smoothstep(.002,.084,px);
+ float3 photo=fir?pine:leaf;
+ mask=(fir?b*2.12:a*1.52)+fade*(fir?.129:.043)+(n0-.52)*.176;
+ float3 natural=clamp(photo*float3(1.26,1.02,.86),.0,.46);
+ c=c*(.54+min(photo*1.97,.86))+natural*(.202-.1*fade);
+}else{
+ float n=field.n(p*2.93),v=field.n(p*8.38);
+ mask=.29+(n-.5)*.96+(v-.5)*.47+(n1-.5)*.42;
+ c*=.76+.31*n+.14*v;
+}
+return float4(c*textureBias*lerp(.79,1.16,variation),saturate(mask));

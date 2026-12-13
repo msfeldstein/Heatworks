@@ -1,0 +1,51 @@
+// X is chainage in metres, Y is the fraction of one turn about the pipe.
+// The duplicate terminal vertex keeps the seam from unwrapping at 2 pi.
+float3 xyz=Pos.xyz*.01;
+float d=max(length(ddx(xyz)),length(ddy(xyz)));
+float width=max(.17,DataUV.x);
+float skin=DataUV.y;
+float x=Tex.x,v=Tex.y;
+float arc=width*3.141593;
+float f=1.-smoothstep(.015,.12,d);
+float hi=1.-smoothstep(.005,.044,d);
+float noise=nf.n(xyz*3.6)-.5;
+float rough=(nf.n(xyz*52.)-.5)*hi;
+float moss=nf.n(xyz*float3(9.,9.,1.4))-.5;
+float coat=step(3.5,skin);
+float stainless=1.-step(.5,abs(skin-1.));
+float old=1.-step(.5,abs(skin-2.));
+float3 base=lerp(float3(.163,.216,.252),float3(.51,.54,.57),stainless);
+base=lerp(base,float3(.22,.205,.168),old);
+base=lerp(base,Tint.rgb*.35+float3(.062,.112,.125),CW);
+base=lerp(base,float3(.51,.55,.58),coat);
+float period=lerp(6.,1.2,coat);
+float panel=floor(x/period);
+float seam=(frac(x/period+.5)-.5)*period;
+float seamRoll=frac(v*ceil(arc/1.5)+.5+frac(panel*.5))-.5;
+float lip=smoothstep(-.02,.0,seam)-smoothstep(.0,.019,seam);
+float groove=1.-smoothstep(.002,.009+d*.5,abs(seam-.011));
+float split=(1.-smoothstep(.002,.009+d*.55,abs(seamRoll)*min(arc,1.5)))*coat;
+float rib=1.-smoothstep(.008,.017+d*.4,abs(abs(seam)-.095));
+float jitter=nf.hash(float3(panel,floor(v*ceil(arc/1.5)+frac(panel*.5)),2.))-.5;
+float wear=noise*.16+moss*.12+rough*.24+jitter*.07*coat;
+base*=1.+wear+(.25*lip-.49*groove-.46*split-.27*rib*coat)*f;
+base=lerp(base,float3(.25,.072,.025),old*smoothstep(.16,.55,moss*.57+noise));
+float L=clamp(width, .58,1.7);
+float station=(frac((x-1.85*L)/(9.*L)+.5)-.5)*9.;
+float stripe=max(1.-smoothstep(.47,.493,abs(station)),1.-smoothstep(.034,.055,abs(station+.624)));
+float side=abs(frac(v*4.+.5)-.5);
+float chevron=1.-smoothstep(.045,.085,abs(station-.18+.99*side));
+chevron*=1.-smoothstep(.27,.31,side);
+float3 band=lerp(Tint.rgb*.85,float3(.97,.974,.94),chevron*(1.-smoothstep(.046,.18,d)));
+base=lerp(base,band,stripe);
+base=lerp(base,Tint.rgb,.88*Hi);
+if(CW>.5){
+ float tr=x-Phase;
+ float cycle=frac(tr/9.);
+ float front=.5-abs(cycle-.5);
+ float pulse=(1.-smoothstep(.026,.065,front))+.42*(1.-smoothstep(.025,.20,front));
+ float3 glint=lerp(Tint.rgb,float3(.85,.97,.98),.63);
+ base=lerp(base,Tint.rgb*.87,Active*.69)+Active*glint*pulse;
+}
+float matte=.45-.16*coat+.24*old-.07*stainless+.06*stripe+.16*wear;
+return float4(base,clamp(matte,.13,.96));

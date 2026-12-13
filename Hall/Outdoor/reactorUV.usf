@@ -1,0 +1,23 @@
+
+// Variation is the finish ID on this material. The turned shell uses continuous
+// circumference coordinates. Rectangular wings use metre-based planar mapping.
+bool barrel=Age<1.5;
+bool band=Age>=1.5&&Age<2.5;
+bool castBlock=Age>=2.5&&Age<3.5;
+bool roof=Age>=4.5&&Age<5.5;
+bool castWall=barrel||castBlock;
+float2 wall=float2(site.x+site.y,site.z);
+if(barrel)wall=Tex.xy*float2(140.74335,45.6);
+if(band)wall=Tex.xy*float2(160.84954,10.3);
+if(roof||abs(Age-7.)<.1)wall=uv;
+if(abs(Age-6.)<.1)wall=float2(Tex.x*192.,Tex.y*116.);
+if(abs(Age-8.)<.1)wall=float2(site.x+site.y,site.z+site.y*.16);
+float pixel=max(length(ddx(wall)),length(ddy(wall)));
+float2 stoneUV=wall*float2(.246,-.246);
+float pitch=band?160.84954/768.:.237;
+float flute=frac(wall.x/pitch);
+float filterRib=1.-smoothstep(.045,.24,pixel);
+float2 unit=barrel?float2(140.74335/60.,2.85):float2(3.8,3.15);
+float2 panel=wall/unit;
+float2 edge=abs(frac(panel+.5)-.5)*unit;
+float joint=1.-smoothstep(.006,.022+pixel*.42,min(edge.x,edge.y));

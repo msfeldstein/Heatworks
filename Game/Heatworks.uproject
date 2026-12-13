@@ -1,0 +1,7 @@
+{
+    "FileVersion": 3,
+    "EngineAssociation": "5.9",
+    "Category": "Simulation",
+    "Description": "Heatworks - River Bend",
+    "Modules": [ { "Name":"Heatworks", "Type":"Runtime", "LoadingPhase":"Default" } ]
+}

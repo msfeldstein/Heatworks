@@ -1,0 +1,16 @@
+float3 p=Pos.xyz*.01;
+float d=max(length(ddx(p)),length(ddy(p)));
+float3 face=abs(Face.xyz);
+float2 st=face.z>.68?p.xy:float2(face.x>.62?p.y:p.x,p.z);
+float2 grid=st/float2(2.42,1.22);
+float2 g=abs(frac(grid+.5)-.5)*float2(2.42,1.22);
+float edge=1.-smoothstep(.002,.009+d*.55,min(g.x,g.y));
+float tie=1.-smoothstep(.011,.018+d*.32,length(abs(g-float2(.44,.29))));
+float surface=nf.n(p*2.51)-.5;
+float pores=(nf.n(p*92.)-.5)*(1.-smoothstep(.008,.051,d));
+float rain=(nf.n(p*float3(9.,9.,.36))-.5)*(1.-face.z);
+float mould=nf.hash(float3(floor(grid),1.))-.5;
+float base=1.+.22*surface+.28*rain+.46*pores+.12*mould;
+base-=(.28*edge+.63*tie)*(1.-smoothstep(.02,.19,d));
+base-=.28*(1.-smoothstep(.07,.8,p.z+surface*.36));
+return float4(Pigment.rgb*base,.78+surface*.1);

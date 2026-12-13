@@ -1,0 +1,80 @@
+#processY{--paper:#0d1c26;--rule:#2a404e;--mint:#78e5c4;--ink:#eff6fa;--muted:#9db4c3;--mono:Consolas,'Courier New',monospace;position:fixed;inset:0;margin:0;padding:0;border:none;border-radius:0;width:100vw;height:100vh;max-width:none;max-height:none;overflow:hidden;color:var(--ink);font:14px/1.4 'Segoe UI',Arial,sans-serif;background:var(--paper);text-align:left;color-scheme:dark}
+#processY[open]{display:grid;grid-template-rows:66px minmax(0,1fr);grid-template-columns:minmax(0,1fr) clamp(260px,21vw,326px)}
+#processY *{box-sizing:border-box}
+#processY [hidden]{display:none!important}
+#processY button,#processY input{appearance:none;color:inherit;font:600 13px 'Segoe UI',Arial,sans-serif;border:1px solid var(--rule);border-radius:6px;padding:8px 11px;cursor:pointer;background:#1b303e;letter-spacing:0;white-space:nowrap}
+#processY button:hover,#processY button:focus-visible{border-color:#7c9aaa;background:#284250;color:white}
+#processY .pdToolbar button[aria-pressed=true]{color:#9ff4dc;background:#153f3c;border-color:#3b776e}
+#processY :is(button,input,[tabindex]):focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+#processY .pdHead{grid-column:1/-1;display:flex;gap:17px;align-items:center;padding:0 19px;border-bottom:1px solid var(--rule);background:#132631;min-width:0}
+#processY .pdTitle{display:flex;align-items:center;gap:12px;margin-right:auto;min-width:0}
+#processY .pdTitle strong{font-size:18px;letter-spacing:.1px;display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#processY .pdLogo{color:var(--mint);width:38px;height:38px;flex-shrink:0}
+#processY small{color:var(--muted);text-transform:uppercase;font:11px/1.4 var(--mono);letter-spacing:1.1px}
+#processY .pdTitle small{color:var(--mint);white-space:nowrap}
+#processY .pdStatus{font-weight:600;color:var(--mint);white-space:nowrap}
+#processY .pdWarn{color:#ffbe76}
+#processY .pdHeadMetric{padding:0 16px;border-left:1px solid var(--rule)}
+#processY .pdHeadMetric b{font-size:16px;font-weight:600;display:block;white-space:nowrap}
+#processY button.pdPrimary{background:var(--mint);color:#102b29;border-color:var(--mint);font-weight:700;padding:10px 16px}
+#processY button.pdPrimary:hover{background:#b1f8e2}
+#processY .pdMain{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:0;min-height:0}
+#processY .pdToolbar,#processY .pdLegend{padding:11px 14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--rule);background:#10212c}
+#processY .pdToolbar button{background:transparent;border-color:transparent;color:#c0d1db}
+#processY .pdToolbar button:hover{border-color:var(--rule)}
+#processY .pdToolbar .pdEdit{border:1px solid #3a5260}
+#processY .pdToolbar .pdGap{flex:auto}
+#processY .pdLegend{border-top:1px solid var(--rule);border-bottom:0;color:#c0d0dc;gap:8px 18px;font-size:12px;min-height:43px}
+#processY .pdLegend span{display:flex;align-items:center;gap:7px;white-space:nowrap}
+#processY .pdLegend i{width:21px;border-top:3px solid currentColor}
+#processY .pdLegend .pdHint{margin-left:auto;font-size:12px;color:var(--muted)}
+#processY .pdPaper{position:relative;isolation:isolate;overflow:hidden;min-height:0;min-width:0;background:radial-gradient(ellipse at 50% 35%,#142b39,#0c1b25)}
+#processY .pdCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;max-width:none;max-height:none;cursor:grab;touch-action:none;user-select:none;outline:none;border:0;background:transparent}
+#processY .pdCanvas:active{cursor:grabbing}
+#processY .pdCanvas text{font-family:'Segoe UI',Arial,sans-serif;fill:#f0f8fc;pointer-events:none}
+#processY .pdCanvas .pdTag{font:700 16px var(--mono);letter-spacing:.8px}
+#processY .pdCanvas .pdName{font-size:17px;fill:#bad0de}
+#processY .pdCanvas .read{font:600 15px var(--mono);fill:#dcf6ff}
+#processY .pdCanvas .meter{font:700 12px var(--mono);fill:#a6e7dd}
+#processY .pdPiece,#processY .pdPipe{cursor:pointer;transition:opacity .13s}
+#processY .pdPiece [data-box]{fill:transparent;stroke:transparent}
+#processY .pdPiece:hover [data-box],#processY .pdPiece.pdActive [data-box]{fill:#64f0cf0d;stroke:#69ccb3;stroke-width:1.6}
+#processY .pdPipe:hover .pdStroke,#processY .pdPipe.pdActive .pdStroke{stroke-width:5.1}
+#processY .pdPipe.pdActive .pdStroke{filter:drop-shadow(0 0 4px currentColor)}
+#processY .pdDim{opacity:.14}
+#processY .pdSoft{opacity:.51}
+#processY .pdDim:hover,#processY .pdSoft:hover{opacity:1}
+#processY .pdCanvas.noRead .pdReading{display:none}
+#processY .pdCanvas.rearrange .pdPiece{cursor:move}
+#processY .pdFloater{position:absolute;bottom:14px;right:14px;display:flex;gap:4px;align-items:center;background:#132633f2;padding:4px;border:1px solid #345061;border-radius:9px;box-shadow:0 4px 15px #05111b60}
+#processY .pdFloater button{padding:5px 10px;font-size:15px;border:none}
+#processY .pdFloater b{font:13px var(--mono);min-width:51px;text-align:center}
+#processY .pdNotice{position:absolute;bottom:17px;left:16px;font:12px/1.4 var(--mono);color:#9eb9c4;pointer-events:none;max-width:calc(100% - 240px);background:#0e1f29ed;border-radius:5px;padding:4px 7px}
+#processY .pdEmpty{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);font-size:16px;text-align:center;color:var(--muted)}
+#processY .pdSidebar{background:#12232e;border-left:1px solid var(--rule);overflow:auto;scrollbar-width:thin;scrollbar-color:#466876 transparent;padding:16px;min-width:0}
+#processY .pdSidebar button{white-space:normal}
+#processY .pdSidebar .pdTitleRow{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#processY .pdSidebar h2{font-size:20px;line-height:1.25;margin:7px 0 13px;letter-spacing:0;overflow-wrap:anywhere}
+#processY .pdSidebar p{margin:9px 0 14px;color:#a9c1cc;font-size:13px;line-height:1.5}
+#processY .pdSidebar .pdGroup{display:block;margin:19px 0 7px}
+#processY .pdSidebar .pdFact{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #263c49;color:#b3c7d1;font-size:13px}
+#processY .pdFact b{font:600 13px var(--mono);color:#fff;text-align:right}
+#processY .pdSidebar .pdList{display:grid;gap:5px}
+#processY .pdList button{display:flex;gap:8px;width:100%;align-items:center;text-align:left;background:#182e3b;padding:9px 10px;font-weight:500}
+#processY .pdList button:hover{background:#213c49}
+#processY .pdList b{font:600 12px var(--mono);color:var(--mint);min-width:54px}
+#processY .pdList i{width:8px;height:8px;border-radius:50%;flex:none}
+#processY .pdList .warning{font-size:12px;color:#ffc486;background:#382e23;border-color:#695138}
+#processY .pdSidebar input{width:100%;margin-bottom:10px;background:#0c1c26;padding:9px;cursor:text;font-weight:400}
+#processY .pdSidebar .pdPrimary{width:100%;margin:5px 0}
+#processY .pdSmall{font-size:12px;text-align:left;line-height:1.5}
+#processY .pdSidebar .pdWarningBox{color:#ffc486;border-left:2px solid #ffc486;padding:7px 9px;background:#382e23;margin:8px 0;font-size:13px}
+#processY .pdSideButton{display:none}
+@media(max-width:1120px){#processY .pdHeadMetric:last-child,#processY .pdLegend .pdHint{display:none}#processY .pdToolbar{gap:3px;padding:7px}#processY .pdToolbar button{padding:6px;font-size:12px}#processY .pdHeadMetric{padding:0 9px}}
+@media(max-width:960px){#processY[open]{grid-template-columns:minmax(0,1fr)}#processY .pdSideButton{display:block}#processY .pdSidebar{position:absolute;z-index:3;right:0;bottom:0;top:66px;width:min(315px,85vw);box-shadow:-14px 0 30px #06121b88}#processY:not(.pdShowSide) .pdSidebar{display:none}#processY .pdHeadMetric{display:none}#processY .pdHead{padding:0 9px;gap:8px}#processY .pdNotice{display:none}#processY .pdTitle strong{font-size:15px}#processY .pdLogo{display:none}}
+@media(max-width:600px){#processY .pdStatus{display:none}#processY .pdLegend{font-size:11px;gap:5px 10px}#processY .pdTitle small{font-size:9px}#processY .pdHead button{font-size:12px;padding:8px}}
+
+#processY .pdLineLabels{display:none;pointer-events:none}
+#processY .pdLabels .pdLineLabels{display:block}
+#processY .pdCanvas .pdLineId{font:600 14px var(--mono);paint-order:stroke;stroke:#10232f;stroke-width:4px}
+#processY .pdSidebar .pdList button span small{font-size:10px;color:#c1d4de}

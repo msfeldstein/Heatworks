@@ -1,0 +1,30 @@
+// Procedural sheets behind the louvers share the translucent pass with
+// camera-facing vapor parcels. Vertex RGB carries density, seed and type.
+float2 p=Tex.xy;
+float seed=Pigment.g*73.;
+if(Pigment.b>.5){
+ // The height coordinate is measured upwards. The strands gather speed
+ // as they descend from the fill and scatter into white spray at the pool.
+ float drop=sqrt(saturate(1.-p.y)+.07);
+ float dist=p.x+seed;
+ float spread=field.n(float2(dist*2.,Clock*.52))-.5;
+ float2 rain=float2(dist*10.+.35*spread,drop*7.-Clock*6.8);
+ float streak=field.n(rain)+.49*field.n(rain*float2(2.37,1.39)+18.);
+ float sheet=field.n(float2(dist*1.04,drop*2.-Clock*2.1));
+ float splash=1.-smoothstep(.04,.29,p.y+.1*spread);
+ float alpha=smoothstep(.27,1.38,streak)*(.29+.57*sheet)+splash*.26;
+ float3 water=lerp(float3(.083,.23,.245),float3(.68,.79,.77),saturate(.58*streak+.42*splash));
+ return float4(water,alpha*Pigment.r);
+}
+float2 q=p*2.-1.;
+float t=Clock*.17;
+float2 a=q*1.88+float2(seed,t);
+float2 bend=float2(field.n(a+3.1),field.n(field.spin(a)+13.))-.5;
+float billow=field.f(a+1.43*bend+float2(0,t*.68));
+float detail=field.n(a*5.4+3.8*bend+seed);
+float r=length(q+bend*.23);
+float alpha=(1.-smoothstep(.09,1.,r+.46*(.49-billow)))*(1.-smoothstep(.83,1.,length(q)));
+alpha*=saturate(.12+.94*billow+.20*detail);
+float lit=saturate(.39+.50*billow-.21*q.y-.12*q.x+.12*detail);
+float3 cloud=lerp(float3(.33,.403,.484),float3(1.21,1.225,1.19),lit);
+return float4(cloud,alpha*Pigment.r);

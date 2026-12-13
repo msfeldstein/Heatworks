@@ -1,0 +1,2 @@
+float m=field.n(float2(site.x-site.y*.51,site.z+.34*site.y)*.69);
+return float4(Pigment.rgb*(.67+.26*m+.42*Seed),1);

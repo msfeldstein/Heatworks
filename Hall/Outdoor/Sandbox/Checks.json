@@ -1,0 +1,232 @@
+{
+  "productionSHA256": "833f55174f1ae57c81783bdaac5b9a030a11208c26834b8dbdfe47b37dbb8fd0",
+  "readOnlyDraft": false,
+  "checks": {
+    "test_navigation.cjs": {
+      "exit": 0,
+      "output": [
+        "PASS 120 pan, zoom and orbit sequences across 4 viewport sizes, including control-room Ctrl-drag",
+        "PASS 24 inspection and gallery framing cases"
+      ]
+    },
+    "test_models.cjs": {
+      "exit": 0,
+      "output": [
+        "PASS 24 rotated assemblies, reversed shafts, fan staging and isolation",
+        "wet 413",
+        "cells 698",
+        "hybrid 840",
+        "dry 880",
+        "river 280",
+        "fire 1261",
+        "gas 715",
+        "geo 370",
+        "rh 157",
+        "PASS 27 rotor arrangements and 27 heat / cooling layouts in four rotations",
+        "PWR 1 trains 1425 pieces [ 68, 59, 56 ]",
+        "PWR 2 trains 1437 pieces [ 68, 59, 56 ]",
+        "PWR 3 trains 1449 pieces [ 68, 59, 56 ]",
+        "hp 410 [ '-4.64', '0.00', '-3.39' ] [ '4.64', '7.13', '3.44' ]",
+        "ip 427 [ '-4.84', '0.00', '-3.50' ] [ '4.84', '7.43', '3.64' ]",
+        "lp 378 [ '-5.44', '0.00', '-3.90' ] [ '5.44', '8.16', '4.00' ]",
+        "gen 503 [ '-5.84', '0.00', '-3.69' ] [ '5.84', '6.99', '3.69' ]",
+        "cond 652 [ '-7.07', '0.03', '-4.48' ] [ '7.07', '10.96', '4.51' ]",
+        "cw 456 [ '-4.22', '0.00', '-3.78' ] [ '4.22', '5.56', '3.64' ]",
+        "pump 443 [ '-2.51', '0.00', '-1.49' ] [ '2.52', '3.65', '1.93' ]",
+        "open 462 [ '-4.02', '0.00', '-3.41' ] [ '4.03', '8.74', '3.41' ]",
+        "closed 455 [ '-4.01', '0.00', '-3.21' ] [ '4.01', '6.56', '3.21' ]",
+        "cond_open 800 [ '-7.07', '0.03', '-4.28' ] [ '7.07', '7.62', '4.51' ]",
+        "cw_open 417 [ '-4.22', '0.00', '-3.78' ] [ '4.22', '5.56', '3.64' ]",
+        "pump_open 402 [ '-2.51', '0.00', '-1.49' ] [ '2.52', '3.30', '1.49' ]",
+        "open_open 413 [ '-4.02', '0.00', '-3.41' ] [ '4.03', '8.74', '3.41' ]",
+        "closed_open 750 [ '-4.01', '0.00', '-2.37' ] [ '4.01', '5.03', '2.37' ]",
+        "PASS 40 impeller counts and gasket centres in all four rotations",
+        "PASS 108 geometry, coating and port cases plus 10 parallel pump arrangements"
+      ]
+    },
+    "test_process.cjs": {
+      "exit": 0,
+      "output": [
+        "Riverbend No. 1 11 symbols 15 lines 6 ms",
+        "Twin flow 14 symbols 20 lines 8 ms",
+        "Nuclear steam 11 symbols 15 lines 1 ms",
+        "Combined cycle 11 symbols 15 lines 1 ms",
+        "Geothermal flash 9 symbols 12 lines 1 ms",
+        "Riverbend No. 1 11 symbols 16 lines 1 ms",
+        "Large custom train layout 118 symbols 234 lines 56 ms",
+        "Large custom train layout 160 symbols 234 lines 41 ms",
+        "Missing main pipe 11 symbols 14 lines 1 ms"
+      ]
+    },
+    "test_streams.cjs": {
+      "exit": 0,
+      "output": [
+        "PASS extraction, separator loss, open mixing, two cascaded drains, blocked plant"
+      ]
+    },
+    "Studio/checks.cjs": {
+      "exit": 0,
+      "output": [
+        "PASS 10 plants 180 duty points 54 expected lockouts 124 pinned runs max imbalance 1.6004975122996257e-12 MW"
+      ]
+    },
+    "Studio/panels.cjs": {
+      "exit": 0,
+      "output": [
+        "PASS 155 steam charts 30 liquid profiles 52 machine captions and complete and incomplete design sheets"
+      ]
+    },
+    "Studio/verify_physics.py": {
+      "exit": 0,
+      "output": [
+        "{",
+        "  \"splitCases\": 4,",
+        "  \"governorCases\": 4,",
+        "  \"growthMM\": 318.1852173913044,",
+        "  \"properties\": 32,",
+        "  \"frictionCases\": 36,",
+        "  \"cycles\": 9,",
+        "  \"maxRelativeErrors\": {",
+        "    \"HEOS enthalpy\": 0.0002178455451736058,",
+        "    \"HEOS entropy\": 0.0001704867287491547,",
+        "    \"HEOS density\": 0.0002891717475678703,",
+        "    \"HEOS viscosity\": 0.00035132006568030225,",
+        "    \"friction\": 0.026892724744579235,",
+        "    \"DOE bare line\": 0.0225428745916691,",
+        "    \"Spirax sizing (saturated)\": 0.0021608489946743316,",
+        "    \"HEOS sizing (superheated)\": 4.560730550156646e-05,",
+        "    \"condenser LMTD\": 5.157358966087524e-05,",
+        "    \"mass\": 7.29460252600834e-05,",
+        "    \"extraction\": 0.0003044831460987814,",
+        "    \"feed work\": 7.453652232743909e-05,",
+        "    \"CW duty\": 0.0,",
+        "    \"condenser duty\": 5.319197511340165e-05,",
+        "    \"gross\": 6.207583542205977e-05,",
+        "    \"net\": 6.273370118097984e-05,",
+        "    \"efficiency\": 6.273370118090643e-05,",
+        "    \"steam pressure drop\": 0.004584494570778274,",
+        "    \"HEOS individual LP work\": 3.0504918693229127e-05,",
+        "    \"HEOS combined LP work\": 2.9247211422122864e-05,",
+        "    \"LP share\": 1.3877787807814457e-16,",
+        "    \"Governor flow\": 9.356759935692685e-05,",
+        "    \"Free growth mm\": 0.035802371541501884",
+        "  },",
+        "  \"bareMMBtu\": 869.1614434029187,",
+        "  \"insulationSavings\": 0.9151391913740416,",
+        "  \"saturatedBoreMM\": 130.28091036930766,",
+        "  \"superheatedBoreMM\": 114.70309959626903",
+        "}"
+      ]
+    },
+    "Sandbox/Tests/grid_balance.cjs": {
+      "exit": 0,
+      "output": [
+        "{",
+        "  assertions: 3922,",
+        "  stationPoints: 42,",
+        "  hours: 1728,",
+        "  crossroads: [",
+        "    'Crossroads · Split grid',",
+        "    1,",
+        "    167.73778463262443,",
+        "    0.6198408844202034",
+        "  ],",
+        "  junction: [",
+        "    'Junction · Grid and storage',",
+        "    1,",
+        "    180.57175689078156,",
+        "    0.6183974734062588",
+        "  ]",
+        "}"
+      ]
+    },
+    "Sandbox/Tests/thermal_balance.cjs": {
+      "exit": 0,
+      "output": [
+        "{",
+        "  checks: 5647,",
+        "  profiles: 1296,",
+        "  referenceCellMW: 27.34843180242963,",
+        "  referenceDriveKW: 115.77971696842106",
+        "}"
+      ]
+    },
+    "Sandbox/Tests/fleet_balance.cjs": {
+      "exit": 0,
+      "output": [
+        "Station dispatch 1096 assertions, 81 operating mixes and 520 exhaustive comparisons",
+        "{",
+        "  gross: 1392.1928648427036,",
+        "  net: 1296.428835696489,",
+        "  aux: 95.76402914621475,",
+        "  heat: 4144.889999999999,",
+        "  cost: 17992.55633315731,",
+        "  fixed: 21722.88695589114,",
+        "  fuel: 13887.348480251581,",
+        "  service: 4105.207852905729,",
+        "  makeup: 5832.744394882102,",
+        "  online: 4,",
+        "  blocked: 0,",
+        "  unpriced: 0,",
+        "  capacity: 1296.428835696489,",
+        "  eff: 31.277762152831297,",
+        "  delta: 1296.428835696489,",
+        "  margin: 51034.575209705785,",
+        "  rate: 30.63449546593266,",
+        "  largest: 1059.9434976293473",
+        "}"
+      ]
+    },
+    "Sandbox/Tests/estate_balance.cjs": {
+      "exit": 0,
+      "output": [
+        "{ checks: 20175, roads: 90, budgets: 576, poses: 8640 }"
+      ]
+    },
+    "Sandbox/Tests/verify_supply.py": {
+      "exit": 0,
+      "output": [
+        "Lakeshore · triple LP 985.92 0.00205 % maximum error",
+        "Estuary · ABWR 1212.828 0.00402 % maximum error",
+        "Willow · Compact BWR 261.441 0.00387 % maximum error",
+        "North Channel · PHWR 586.288 0.00174 % maximum error",
+        "High Moor · Gas cooled 551.23 0.00285 % maximum error",
+        "Sawmill · Wood chips 42.794 0.00279 % maximum error",
+        "Solstice · Salt tower 16.361 0.00206 % maximum error"
+      ]
+    },
+    "Sandbox/Tests/verify_stations.py": {
+      "exit": 0,
+      "output": [
+        "Lakeshore · triple LP 8 extractions 0.028066 %",
+        "Summit · supercritical 8 hp 0.018159 %",
+        "Canyon · combined cycle 12 extractions 0.034519 %",
+        "Cascades · flash steam 8 hp 0.006046 %",
+        "Twin flow 8 extractions 0.026493 %",
+        "Estuary · ABWR 8 extractions 0.028595 %",
+        "Willow · Compact BWR 8 extractions 0.01254 %",
+        "North Channel · PHWR 8 extractions 0.026415 %",
+        "High Moor · Gas cooled 8 extractions 0.029691 %",
+        "Junction · Grid and storage 8 extractions 0.031871 %",
+        "Crossroads · Split grid 8 extractions 0.026493 %",
+        "Sawmill · Wood chips 8 extractions 0.023645 %",
+        "Solstice · Salt tower 9 extractions 0.024413 %",
+        "Mill Creek · Rail yard 8 extractions 0.023645 %",
+        "High Line · Elevated works 8 extractions 0.031871 %",
+        "Riverbend No. 1 8 extractions 0.031871 %",
+        "flow Estuary · ABWR 1 1 1882.8927734757533 1882.7076445132097 0.009833 %",
+        "extractions Canyon · combined cycle 1 2 15.57229826511767 15.566924769366919 0.034519 %",
+        "turbine Summit · supercritical 0.85 2 175.0122633767345 175.0040093866991 0.004716 %",
+        "hp High Moor · Gas cooled 0.55 1 84.20105693193813 84.18207412162936 0.02255 %",
+        "ip Sawmill · Wood chips 0.55 1 8.413761072897813 8.414362615475081 0.007149 %",
+        "lp Canyon · combined cycle 0.85 2 69.27974293730689 69.28554259208799 0.008371 %",
+        "reject Canyon · combined cycle 0.55 1 148.52719968619428 148.5386163196874 0.007686 %",
+        "quality High Moor · Gas cooled 0.55 1 91.61715469249957 91.62256744419005 0.005908 %",
+        "gross Summit · supercritical 0.85 2 172.3870794260835 172.3789492458986 0.004716 %",
+        "feed High Moor · Gas cooled 0.55 0 6.701852879455667 6.701258447041933 0.00887 %",
+        "net Summit · supercritical 0.85 2 159.8835195302171 159.875446737516 0.005049 %",
+        "eff Summit · supercritical 0.85 2 37.61965165416873 37.61775217353318 0.005049 %"
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+// U ranges identify wood, interior foliage, broadleaf sprays or fir needles.
+float2 coord=float2(frac(Tex.x),Tex.y);
+float3 leaf=Texture2DSample(Leaf,LeafSampler,coord).rgb;
+float3 pine=Texture2DSample(Needle,NeedleSampler,coord).rgb;
+float a=Texture2DSample(LeafA,LeafASampler,coord).r;
+float b=Texture2DSample(NeedleA,NeedleASampler,coord).r;
+float2 barkUV=float2(site.x+site.y*.69,site.z*.52);
+float3 wood=Texture2DSample(Bark,BarkSampler,barkUV).rgb;
+float3 hue=lerp(float3(.64,.89,.91),float3(1.15,1.06,.67),Seed);
+float3 tint=Pigment.rgb*hue*lerp(.86,1.17,Seed);
+float2 p=float2(site.x+.68*site.y,site.z-.31*site.y);
+float n=field.n(p*3.32),n2=field.n(p*11.7);
+float3 c=tint*(.63+n*.42+.21*n2);
+float mask=.235+.85*(n-.5)+.93*(n2-.5);
+if(Tex.x<-.3)return float4(Pigment.rgb*(.51+wood*4.1),1);
+if(Tex.x>1.5){
+    bool fir=Tex.x>3.5;
+    float3 photo=fir?pine:leaf;
+    float dist=saturate(26.*max(length(ddx(coord)),length(ddy(coord))));
+    mask=(fir?b:a)*(fir?2.6:1.35)+dist*(fir?.18:.105);
+    c=tint*(.66+min(photo*2.55,.83));
+}
+return float4(c,saturate(mask));

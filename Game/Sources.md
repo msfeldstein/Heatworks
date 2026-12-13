@@ -1,0 +1,47 @@
+# Heatworks 0.6 • Plant benchmarks
+
+In Design or Finance, choose **Heat source** and **Investment**. **Compare new plants** evaluates four independent designs without editing the site. **Build** chooses that plant and switches to full investment. Retrofit assumes the selected generator already exists. It cannot estimate conversion of a coal unit into another technology.
+
+## A comparison you can reproduce
+
+Connect the return line. For coal use Subcritical. Select Open, Mild and Wet tower. In Finance choose 85% run time and the middle fuel tier. Compare new plants. Flash automatically drops the heater and reheat. Changing from flash to another source enables reheat and leaves the train empty. Undo restores the previous design.
+
+| Plant | Main steam | Grid MW | House MW | Install | Fuel/yr | O&M/yr | Cost/MWh |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Coal | 140 bar, 540 °C | 180.20 | 12.61 | $605.65M | $31.89M | $19.67M | $81.03 |
+| Nuclear PWR | 57.6 bar, 272.9 °C | 1,072.77 | 83.48 | $8.51B | $51.37M | $188.76M | $130.66 |
+| Combined-cycle gas | 172.4 bar, 585 °C | 650.73 | 10.17 | $606.62M | $82.08M | $26.06M | $34.14 |
+| Single-flash geothermal | 6 bar, 158.8 °C | 49.50 | 2.72 | $226.45M | $0 | $8.12M | $80.03 |
+
+Figures are simulated estimates in 2023 dollars. Net MW and total cost change with cycle, site, cooling and weather. Cost per net MWh includes fuel, O&M and full overnight installation recovered over 20 years at 7% real. These are common game assumptions. Changing the sale price changes annual profit without changing production cost. Grid sales use gross electric generation less house loads, electrical losses and pipe penalties. Capital, life and operating hours are fixed for each forecast. The game omits financing during construction, outages beyond selected run time, standby loads, taxes, subsidies, major overhauls and end-of-life costs.
+
+## Capital and operating assumptions
+
+[EIA AEO2025 engineering estimates, summary on PDF page 24](https://www.eia.gov/analysis/studies/powerplants/capitalcost/pdf/capital_cost_AEO2025.pdf#page=24) give the coal, nuclear and gas rates. Reference MW sets capital before upgrades. It stays fixed when net output changes.
+
+| Technology | Model reference | Capital per net kW | Fixed O&M per kW-year | Variable O&M per MWh |
+|---|---:|---:|---:|---:|
+| Coal, EIA case 1 | 180 MW | $4,103 | $61.60 | $6.40 |
+| PWR, EIA case 9 | 1,078 MW | $7,861 | $156.20 | $2.52 |
+| Combined cycle, EIA case 6 | 649 MW | $920.90 | $15.51 | $3.33 |
+| Flash | 50 MW | $4,350 in 2022 | $137 in 2019 | $0 |
+
+The coal rate is an ultra-supercritical scaling proxy from a larger unit. [Steam class adjustments](Diagrams.md) lower the benchmark for earlier boiler classes. The 180 MW coal reference also sets fixed O&M. The nuclear rate allocates half of a two-unit brownfield estimate to one unit. It does not predict the cost of a standalone greenfield reactor. Gas uses the cost per kW from EIA's 627 MW unit scaled to NETL's 649 MW reference. Geothermal uses the [2024 Annual Technology Baseline identified hydrothermal resources ≥200 °C](https://atb.nlr.gov/electricity/2024/geothermal) and [Portland General Electric Appendix M, Table 151](https://assets.ctfassets.net/416ywc1laqmd/4M7VD9qZsjBdspFuqnM9vR/1d4dcffd08385d7751834ce1678df649/2023_CEP-IRP_Appendix_M.pdf#page=24). Field O&M is included. [BLS CPI-U](https://www.bls.gov/cpi/tables/supplemental-files/historical-cpi-u-202312.pdf#page=4) multipliers are 304.7 / 292.655 for 2022 and 304.7 / 255.657 for 2019. Drilling success and local geology can change project costs substantially.
+
+The model replaces an estimated wet cooling allowance inside the plant benchmark with the selected system. It likewise replaces wet upkeep and water, with flash water removed from fixed O&M at 85% run time because its variable benchmark is zero. See [Cooling.md](Cooling.md) for cost ranges, makeup and river calculations. Optional heater packages and long lines are treated as extra work beyond the benchmark. The published plant totals already include standard plant equipment, so the incremental heater premium is illustrative. Heater capital uses the coal proxy times 5 for PWR and 1.15 for gas, with 1.5% annual upkeep. Reheat, pressure settings and group tuning are included in the base package. Low and high fuel tiers are scenarios.
+
+## Heat and house loads
+
+Steam tables use absolute pressure. Stage work, quality, bleed fractions, pump work and heat rejection come from IF97 water properties. The model uses 98.5% steam generator electrical efficiency, 82% hydraulic pump efficiency and 96% motor efficiency. The three steam turbine groups represent expansion sections. Electrical conversion follows the shaft work. Thermal efficiency uses net power divided by the indicated thermal input. The different heat boundaries matter when comparing technologies.
+
+- **Coal** retains the 500 MW HHV fuel input, 450 MW steam duty, $2.51/MMBtu and NETL B12A auxiliaries from [the earlier model](Cooling.md). Reheat reaches 540 °C.
+- **Nuclear** uses a 3,400 MW thermal PWR, saturated steam, an ideal moisture separator at the HP outlet and optional 258 °C reheat. [INL's secondary-cycle diagram](https://sai.inl.gov/content/uploads/29/2024/12/nuclear_to_support_net_final.pdf#page=47) informs steam and reheat conditions. Separator liquid drains to the condenser. Reheat comes from the same total heat budget. The approximation omits detailed crossover, drain recovery and reactor dynamics. [EIA Table 8.4](https://www.eia.gov/electricity/Annual/table.php?t=epa_08_04.html) gives 2023 investor-owned nuclear fuel at 6.40 mills/kWh. The game multiplies $6.40 by **reference** MWh at full heat to avoid charging more fuel when cooling improves. The [AP1000 plant description](https://www.apcnean.org.ar/arch/3e139fc91ebe2e675db2194460badc7c.pdf#page=27) gives 1,200 gross and 1,115 net MW. The model targets that approximate 85 MW difference. The split into 24 MW primary pumps, 6 secondary services, 4 treatment, 13 general services and 0.3% transformer losses is estimated. Electric cycle pumps are solved separately. Wet pump and fan estimates are 15 and 7.5 MW scaled by rejected heat.
+- **Natural gas** uses [NETL B32A.1, exhibits 4-53 and 4-54](https://netl.doe.gov/projects/files/CostandPerformanceBaselineFossilEnergyPlantsVolume1BituminousCoalNaturalGastoElectricity_052125.pdf#page=352). At 1,153.739 MW HHV, the combustion turbine supplies 442 MW electric. A simplified heat recovery steam generator supplies up to 535 MW thermal and 145 kg/s. This single equivalent train approximates the published multi-pressure machine. Its 585 °C reheat and optional regenerative heaters affect output without increasing total fuel. Heat recovery can fall at the flow cap. The [EIA 2023 independent producer gas price](https://www.eia.gov/TODAYinEnergy/detail.php?id=64504) is $2.80/MMBtu. Auxiliaries use 0.82 MW combustion turbine, 0.005 catalyst, 0.88 steam turbine and services, 2 MW transformer at 660 gross, 2.26 wet pump and 1.17 fan at design duty, plus the modeled cycle pumps. With no heaters the game produces about 655 MW net versus 649 in the study.
+- **Geothermal** assumes 520 kg/s of 240 °C saturated liquid from a productive hydrothermal field. An isenthalpic flash to 6 bar yields 17.60% vapor, about 91.5 kg/s. Steam expands through three sections. Separated brine bypasses the turbines and is reinjected with condensate. The return pipe represents a field connection. No purchased fuel, steam reheating or feedwater train is used. Efficiency uses thermal energy extracted between the production flow and the modeled reinjected streams. [UC Davis §6.2.2](https://itspubs.ucdavis.edu/download_pdf.php?id=1425#page=48) reports average flash parasitics near 5.1% of gross. To approximate that total the game uses 0.46 MW reinjection, 0.48 gas removal, 0.26 field services, 0.3% transformer losses and wet pump/fan power of 0.94/0.47 MW at design duty. Well depth, dissolved gases, scaling and reservoir decline are held constant.
+
+## Game and validation boundaries
+
+Nominal cooling duties are 275 / 2,300 / 315 / 190 MW thermal for coal / nuclear / gas / flash. Nominal river flows are 8 / 68 / 9 / 6 m³/s. Intake settings multiply by 0.75, 1 or 1.25. Withdrawal allowances scale with nominal flow and consumption limits with nominal duty. These are separate size-adjusted fictional sites. Real permits are site-specific. Non-coal hybrid electrical demand is estimated at 1.48 times wet demand, including 30% of wet circulating power. Reference heat loads scale installation even when current duty differs. The budget covers $50M × design duty / 275 plus base capital in New build mode.
+
+The offline solver uses 34,412 paths, including 10,988 shorter trains and 9,216 new once-through coal paths from **Tools/diagrams.py**. The original 4,608 coal paths come from the Cycle Lab. Run **python Tools/source_cycles.py** from Game with CoolProp 8.1.0 to regenerate 9,600 additional paths. On this PC the optional Python dependencies are in F:\Heatworks\Tools\steamdeps. The game itself requires no Python or downloads. The generator checks energy conservation. Solver tests exercise the original three-casing designs with six cooling settings and both scopes across weather bins, plus the original coal sweep. Browser tests exercise all four sources, both investment scopes, save migration, commissioning and comparisons. The estimates are for gameplay and have not been validated for engineering design.
+

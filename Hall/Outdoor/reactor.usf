@@ -1,0 +1,74 @@
+
+float3 rock=Texture2DSample(Stone,StoneSampler,stoneUV).rgb;
+float grit=Texture2DSample(Grain,GrainSampler,stoneUV).g;
+float large=field.f(wall*.13)-.5;
+float streak=field.f(wall*float2(3.3,.21))-.5;
+float rain=field.f(wall*float2(1.13,.074))-.5;
+float dark=pow(saturate(.32+rain*1.7+streak*.74),2.);
+float3 base=Coat.rgb;
+float roughness=Matte;
+if(abs(Age-6.)<.1){
+ // A continuous circumference, with alternating form panels and lift joints.
+ float2 form=wall/float2(2.,1.52);
+ float2 edgeDist=abs(frac(form+.5)-.5)*float2(2.,1.52);
+ float2 cellID=floor(form);
+ float vertical=field.n(wall*float2(.93,.039)+17.)-.5;
+ float cloud=field.f(wall*.054)-.5;
+ float2 pin=frac(form*float2(2.,2.))-.5;
+ float pit=1.-smoothstep(.016,.036+pixel*.38,length(pin));
+ float seam=1.-smoothstep(.008,.032+pixel*.26,min(edgeDist.x,edgeDist.y));
+ float liftTone=field.h(float2(3,cellID.y))-.5;
+ float mottling=dot(rock,float3(.25,.59,.16))-.22;
+ float salt=field.f(wall*float2(.32,.086))- .5;
+ float bottom=1.-smoothstep(8.,27.,wall.y+rain*6.);
+ float upper=smoothstep(98.,116.,wall.y+salt*14.);
+ float stain=saturate(.27+vertical+.72*rain+.34*streak);
+ float val=.92+.27*large+.42*cloud+.18*liftTone+.22*(field.h(cellID)-.5)+.36*streak+.27*vertical+.94*mottling;
+ val-=seam*.36*(1.-smoothstep(.06,.29,pixel))+pit*.7*(1.-smoothstep(.01,.07,pixel));
+ val-=(.18+.45*stain)*bottom+(.095+.29*stain)*upper;
+ base*=max(.22,val)*lerp(float3(1.,1.,1.),float3(.88,.94,.77),bottom*.87);
+ roughness=saturate(.72+.23*grit-.16*bottom);
+}else if(abs(Age-7.)<.1){
+ float ripple=field.n(uv*float2(3.6,12.)+Clock*1.6);
+ float eddy=field.f(uv*.6+Clock*.22);
+ base=lerp(base,float3(.43,.54,.52),smoothstep(.52,.84,ripple*.33+eddy*.67));
+ roughness=.28;
+}else if(abs(Age-8.)<.1){
+ float bars=abs(frac(wall.x*14.5)-.5);
+ float narrow=abs(frac(wall.y*12.)-.5);
+ float shade=max(smoothstep(.36,.46,bars),smoothstep(.38,.46,narrow));
+ base*=.7+.6*large+.24*streak+lerp(.75*shade,.24,smoothstep(.012,.12,pixel));
+ roughness=.63;
+}else if(castWall){
+ float panelTint=field.h(floor(panel)+12.)-.5;
+ float lift=field.h(float2(5,floor(panel.y)))-.5;
+ float tone=dot(rock,float3(.31,.54,.15));
+ float detail=clamp(.50+tone*2.1,.54,1.48);
+ float shade=barrel?smoothstep(.81,1.,Tex.y)*.37+(1.-smoothstep(0.,.083,Tex.y))*.41:0;
+ float mortar=1.-smoothstep(.009,.05+pixel*.34,edge.y);
+ float2 holes=(frac(panel*float2(2,3)+.02)-.5)*unit/float2(2,3);
+ float tie=(1.-smoothstep(.017,.031+pixel*.48,length(holes)))*(1.-smoothstep(.015,.068,pixel));
+ float patch=field.n(wall*float2(.61,.78)+.65*large)-.5;
+ float grainy=field.n(wall*6.)-.5;
+ float washed=smoothstep(.55,.94,field.f(wall*float2(.57,.31))+.33*patch+.11*grainy);
+ float luma=.93+.57*large+.21*panelTint+.32*lift+.46*streak-.32*dark-shade;
+ luma+=.33*patch+.28*washed+.19*grainy*(1.-smoothstep(.06,.4,pixel));
+ if(barrel)base*=float3(.80,.89,.99);
+ luma-=.57*tie+(.19*joint+.14*mortar)*(1.-smoothstep(.035,.52,pixel));
+ base*=max(.20,luma)*detail;
+ base=lerp(base,base*float3(1.074,.98,.88),dark);
+ roughness=saturate(Matte+.23*(grit-.5)+.06*panelTint);
+}else if(roof){
+ float seam=abs(frac(wall.x/.72+.5)-.5);
+ float lap=abs(frac(wall.y/5.+.5)-.5);
+ float stripe=1.-smoothstep(.013,.037+pixel*.31,min(seam,lap*5.));
+ base*=.97+large*.39+.12*streak-.33*stripe*(1.-smoothstep(.05,.41,pixel));
+}else{
+ float sheets=field.h(float2(floor(wall.x/(pitch*5)),10.))-.5;
+ float lip=smoothstep(.19,.26,flute)-smoothstep(.7,.77,flute);
+ float dirt=band?pow(abs(Tex.y*2-1.),5.):0.;
+ if(band||Coat.r<.25)base*=float3(.805,.992,1.16);
+ base*=.99+.13*sheets+.27*large+.23*streak-.18*dark-.32*dirt+(.5-lip)*.21*filterRib;
+ roughness+=.09*sheets;
+}
+return float4(base,roughness);

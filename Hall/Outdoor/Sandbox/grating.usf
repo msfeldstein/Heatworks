@@ -1,0 +1,19 @@
+float2 p=uv;
+float2 close=abs(frac(p*float2(20.7,9.84))-.5)*2.;
+float m=field.n(p*1.28);
+float f=field.n(p*19.4);
+float2 rate=fwidth(p);
+float grid=max(.27-close.x,.165-close.y);
+float shadow=1.-smoothstep(-.29,.18,grid);
+float mask=step(.0001,grid);
+float fade=smoothstep(.0048,.033,max(rate.x,rate.y));
+float3 metal=Paint.rgb*lerp(.78,1.14,m)*(.74+.46*f);
+float3 edge=float3(.22,.23,.24)*(.58+.57*f);
+if(abs(Face.z)<.25)return float4(edge,1.);
+if(Plate>.5){
+ float2 q=frac(field.spin(p)*float2(12.,19.))-.5;
+ float rib=(1.-smoothstep(.26,.47,abs(q.x)))*(1.-smoothstep(.03,.14,abs(q.y)));
+ return float4(metal*(.71+.45*(1.-fade)*rib),1.);
+}
+float3 color=lerp(metal*(1.18-.68*shadow),metal*.55,fade);
+return float4(color,saturate(mask+.416*fade));

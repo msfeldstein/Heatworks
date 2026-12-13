@@ -1,0 +1,23 @@
+<div id="opTop" class="op-only">
+ <button data-op="leave">‹ &nbsp; Assembly</button><div class="opTitle"><small>CONTROL ROOM</small><div id="opName"></div></div>
+ <div id="opClock"></div>
+ <div class="opGroup"><button data-op="rate" data-n="1">1×</button><button data-op="rate" data-n="3">3×</button><button data-op="rate" data-n="8">8×</button></div>
+ <button class="opMint" id="opRun" data-op="run" title="Pause or resume · Space">Start shift</button>
+</div>
+<div id="opStats" class="op-only"></div>
+<div id="opDesk" class="op-only">
+ <div id="opAlarm" aria-live="polite"></div>
+ <div class="opSection">
+  <div class="opRow"><small>HEAT INPUT</small><strong id="opLoad"></strong></div>
+  <div class="opRow"><button data-op="minus" aria-label="Reduce heat">−</button><input type="range" id="opSlider" aria-label="Heat input percent" min="55" max="100" step="1"><button data-op="plus" aria-label="Increase heat">+</button></div>
+  <div class="opRow"><span id="opActual"></span><button data-op="match" title="Set heat to the order percentage. Trim to match net export.">Follow order</button></div>
+ </div>
+ <div class="opSection" id="opSink"></div>
+ <label class="opRow opHold"><input type="checkbox" id="opHold" checked> Pause clock on failure or trip</label>
+</div>
+<div class="op-only" id="opTrend">
+ <div class="opRow"><small>GRID DISPATCH &nbsp; / &nbsp; MW</small><span class="opGreen">━ &nbsp; Export</span><span class="opGold">┄ &nbsp; Order</span><span id="opScore"></span></div>
+ <div id="opChart"></div>
+</div>
+<div class="op-only" id="opLog"><small>SHIFT LOG</small><div id="opEvents"></div></div>
+<dialog id="opDialog"></dialog>

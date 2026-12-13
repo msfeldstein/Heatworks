@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heatworks • Pumps and feedwater heaters</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eaf3f3;font:16px/1.45 "Segoe UI",sans-serif;background:#0a141a}
+main{max-width:1390px;width:95%;margin:0 auto;padding:20px 0}header,.row,nav,section{display:flex;align-items:center;justify-content:space-between;gap:14px}h1{margin:3px 0 13px;font-size:clamp(25px,2.3vw,36px);font-weight:580;letter-spacing:-.03em}
+small{color:#80dec4;font:650 12px Consolas,monospace;letter-spacing:.12em}a{color:#97dec9}nav{gap:5px;flex-wrap:wrap;background:#16252e;padding:6px;border:1px solid #30414d;border-radius:11px 11px 0 0}
+button{flex:1 1 auto;background:transparent;color:#b7c9d1;border:0;cursor:pointer;padding:10px;border-radius:7px;font:600 14px "Segoe UI",sans-serif}
+button:hover{background:#29434d}button[aria-pressed=true]{background:#8ae6ca;color:#0e2730}button:focus-visible{outline:3px solid #f6be54}
+figure{margin:0;background:#101e27;border:1px solid #283b47;border-top:0;border-radius:0 0 11px 11px}img{width:100%;height:min(65vh,55vw);object-fit:contain;display:block}
+section{padding:14px 19px;gap:24px}strong{font-size:19px;font-weight:600}p{margin:3px 0;color:#c4d3d9}#switch{color:#efbf72;border:1px solid #8a683e;flex:none;padding:10px 18px}#switch[aria-pressed=true]{background:#563c20;color:#fff4d6}
+footer{padding:14px 0;color:#a4bdc9;font-size:14px}#legend{font-size:14px;color:#a4bdc9}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 5px 0 13px}
+@media(max-width:770px){header,section,.row{display:block}header a{display:inline-block;margin-bottom:10px}nav button{flex-basis:30%}#switch{margin-top:10px}}
+</style>
+<main>
+<header><div><small>HEATWORKS &nbsp; / &nbsp; OUTDOOR WORKS</small><h1>Pumps and feedwater heaters</h1></div><a href="Outdoor tour.html">Explore the full plant ↗</a></header>
+<nav id="tabs" aria-label="Choose equipment"></nav>
+<figure><img id="model" alt="">
+<section><div aria-live="polite"><strong id="title"></strong><p id="note"></p></div><button id="switch"></button></section>
+</figure>
+<footer class="row"><div>Captured in Unreal Engine 5.9. Use <b>Inspect alone</b> in the game to orbit each machine.</div><div id="legend">Use ← and → to change equipment</div></footer>
+</main>
+<script>
+const parts=[
+ ['Feed pump',1,'Barrel feed pump','Water enters the side flange and leaves through the top discharge. The amber guard covers the coupling to the finned motor.','Impeller stack','The feed pump in this example has seven stages. The number of impellers follows the pump workshop setting.'],
+ ['Circulating pump',2,'Split-case circulating pump','The cooling-water connections sit on opposite sides of the lower casing. The driver runs across the flow path.','Circulating-water impeller','Removing the cover reveals the vanes, hub and central shaft. The blade geometry is illustrative.'],
+ ['Parallel bank',9,'Two duty pumps and one automatic standby','The two teal indicators mark the selected duty pumps. The amber pump can take over if one trips. White ticks identify each unit.'],
+ ['Open heater',3,'Deaerating feedwater heater','A vertical deaerator sits above a horizontal storage tank. The sight glass and access platform show the scale of the vessel.','Spray header and trays','Feedwater enters through the spray nozzles and falls over the trays, where it contacts extraction steam.'],
+ ['Closed heater',4,'Shell-and-tube feedwater heater','Two drain connections face the operator. The steam valve is above the insulated shell. Water enters and returns through the end channel.','U-tube bundle','A sample of the return bends, tube support plates and drain cooler shows how the feedwater stays separate from the steam.']
+];
+const el=id=>document.getElementById(id),toggle=el('switch');
+let index=0,inside=false;
+const buttons=parts.map((part,i)=>{const b=document.createElement('button');b.textContent=part[0];b.onclick=()=>select(i);el('tabs').append(b);return b});
+function select(i){index=(i+parts.length)%parts.length;inside=false;render()}
+function render(){
+ const p=parts[index],j=inside?4:2;
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+ el('model').src='Hall/Outdoor/Views/water'+(p[1]+(inside?4:0))+'.png';el('model').alt=el('title').textContent=p[j];el('note').textContent=p[j+1];
+ toggle.hidden=!p[4];toggle.textContent=inside?'Close section':'Show section';toggle.setAttribute('aria-pressed',String(inside));
+}
+toggle.onclick=()=>{if(parts[index][4]){inside=!inside;render()}};
+window.onkeydown=e=>{if(e.key==='ArrowRight')select(index+1);if(e.key==='ArrowLeft')select(index-1)};
+select(0)
+</script></html>

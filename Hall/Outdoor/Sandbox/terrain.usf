@@ -1,0 +1,48 @@
+// Rotate the two crop scales independently. Keep the plot continuous and
+// finely cut. Outside the fence, let slope and drainage control the layers.
+float2 u=uv+site.z*float2(.518,.364);
+float px=max(length(ddx(u)),length(ddy(u)));
+float detail=1.-smoothstep(.043,.498,px);
+float2 warp=float2(field.n(u*.041),field.n(field.spin(u)*.03))-.5;
+float macro=field.f(field.spin(u*.0095));
+float med=field.n(field.spin(u*.097)+warp);
+float grit=field.n(u*5.71);
+float edge=max(abs(uv.x+600.)-900.,abs(uv.y)-600.);
+float yard=1-smoothstep(-3.,7.,edge);
+float3 ground=Pigment.rgb;
+float3 sod=Texture2DSample(Sod,SodSampler,u*.25).rgb;
+float3 sodB=Texture2DSample(Sod,SodSampler,field.spin(u)*.138+warp*.12).rgb;
+float3 meadow=Texture2DSample(Meadow,MeadowSampler,(u+warp*3.2)*.026).rgb;
+float3 moss=Texture2DSample(Meadow,MeadowSampler,field.spin(u)*.0064).rgb;
+float3 fine=lerp(sod,sodB,.22+.56*med);
+float3 fertile=lerp(meadow,moss,.34+.53*macro);
+float grass=saturate((ground.g-ground.r)*19.);
+float stubble=field.n(u*float2(36.,8.));
+float lane=abs(frac((uv.y+1.1*sin(uv.x*.006))*.083333)-.5)*2.;
+float rows=1.-2.*smoothstep(.45,.55,lane);
+float stripe=.49*rows*(1.-smoothstep(.35,4.5,px));
+float3 thatch=lerp(float3(.073,.116,.041),float3(.24,.21,.086),saturate(macro*.88+med*.23-.06));
+ground=lerp(ground,thatch,grass*yard*.38);
+float3 plants=lerp(fertile,fine,smoothstep(.15,.95,detail));
+float3 contrast=.49+min(plants*3.91,1.69);
+float strength=lerp(.55,.88,detail)-.22*yard;
+float mottling=1.+(med-.5)*.184+(macro-.5)*.29+.061*yard*stripe;
+mottling+=detail*((grit-.5)*.23+(stubble-.5)*.29);
+ground=ground*mottling*lerp(float3(1.,1.,1.),contrast,strength);
+float worn=(1-smoothstep(.61,2.61,abs(edge+2.1+warp.x*.512)));
+ground=lerp(ground,float3(.112,.104,.081)*contrast,worn*.32);
+float ridges=field.n(float2(site.x+site.y*.413,site.z*.136+uv.x*.18)*.182);
+float stone=smoothstep(.067,.36,1.-abs(Face.z)+.16*(med-.5)+.093*(ridges-.5))*(1.-yard);
+float ice=smoothstep(780.,895.,site.z+90.*macro+45.*med);
+float layer=sin(.821*site.z+.013*uv.x+.08*uv.y+1.3*ridges);
+float2 rockUV=float2(site.x+.67*site.y,site.z+.123*site.y);
+float3 rock=Texture2DSample(Crag,CragSampler,rockUV*.074).rgb;
+float3 rugged=Texture2DSample(Crag,CragSampler,(field.spin(rockUV*.023)+.069*warp)).rgb;
+float3 rockFace=lerp(rock,rugged,.54-.23*detail)*float3(.81,.843,.824);
+rockFace*=.69+.53*ridges+.117*layer;
+float3 result=lerp(ground,rockFace,stone);
+float top=ice*smoothstep(.15,.75,abs(Face.z)+.32*med);
+result=lerp(result,float3(.52,.561,.59)*(.73+.25*med),top);
+// Break up the bare flatland with changing sward length rather than painted
+// footprints. The edge mask is disabled at the river inlet and on rock.
+return max(.001,result*float3(.83,.88,.95));

@@ -1,0 +1,30 @@
+// World space so coating grain stays the same size on a flange and a large shell.
+// Use band-limiting on fine variations to avoid glints in the overhead view.
+struct FinishNoise {
+ float hash(float3 q) {
+  q=frac(q*float3(.1031,.1030,.0973));
+  q+=dot(q,q.yxz+33.33);
+  return frac((q.x+q.y)*q.z);
+ }
+ float n(float3 p) {
+  float3 b=floor(p),t=frac(p);
+  t=t*t*(3-2*t);
+  float2 ix=float2(0,1);
+  float top=lerp(lerp(hash(b),hash(b+ix.yxx),t.x),
+                 lerp(hash(b+ix.xyx),hash(b+ix.yyx),t.x),t.y);
+  float low=lerp(lerp(hash(b+ix.xxy),hash(b+ix.yxy),t.x),
+                 lerp(hash(b+ix.xyy),hash(b+1),t.x),t.y);
+  return lerp(top,low,t.z);
+ }
+};
+FinishNoise nf;
+float3 xyz=Pos.xyz*.01;
+float pixel=max(length(ddx(xyz)),length(ddy(xyz)));
+float runoff=nf.n(xyz*float3(12,12,1.25))-.5;
+float clouds=nf.n(xyz*1.26)-.5;
+float speckle=(nf.n(xyz*58)-.5)*(1-smoothstep(.006,.044,pixel));
+float up=saturate(Face.z);
+float pattern=clouds*.7+runoff*(1-up)*.48+speckle*.92;
+float dust=Age*saturate(up+clouds)*.07;
+float3 diffuse=lerp(Coat.rgb*(1+Age*pattern),float3(.54,.48,.39),dust);
+return float4(diffuse,clamp(Matte+Age*(pattern*.44+up*.24),.12,.97));

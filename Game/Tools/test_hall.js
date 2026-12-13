@@ -1,0 +1,141 @@
+// Injected only into an isolated local browser copy just above the hall API.
+function verify9(){
+ const check=(x,name)=>{if(!x)throw Error(name+' '+solution.faults.map(a=>a.msg).join(' / '))};
+ const socket=(id,k)=>{const el=document.querySelector('[data-socket="'+id+'-'+k+'"]');check(el,'Missing socket '+id+k);el.click()};
+ const event=(x,y,z)=>{const pt=new V(x,y,z).project(cam),r=surface.getBoundingClientRect();return {clientX:r.left+(pt.x+1)*r.width/2,clientY:r.top+(1-pt.y)*r.height/2,button:0,pointerId:10}};
+ const value=(selector,v)=>{const el=document.querySelector(selector);el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}))};
+ root.setPointerCapture=()=>{}; // Synthetic pointer events have no hardware pointer.
+ try{
+  const field12=(key,n)=>{const e=files.querySelector('[data-field="'+key+'"]');e.value=n;e.dispatchEvent(new Event('input',{bubbles:true}))};
+  projects();$('reserve12').click();
+  check(solution.banks.get(11).redundant&&s(21),'Reserve example');
+  act('curves');$('trip12').click();$('apply12').click();
+  check(solution.banks.get(11).mask===6&&s(21)&&!solution.banks.get(11).redundant,'P3 replaces P1');
+  $('save9').click();$('name9').value='Trip '+Date.now();$('confirm9').click();replace(blank());projects();
+  [...files.querySelectorAll('[data-file]')].at(-1).click();
+  check(solution.banks.get(11).mask===6&&find(11).bank.units[0].mode===3,'Persisted trip dispatch');
+  const cw12=()=>solution.banks.get(11),feed12=()=>solution.banks.get(8);
+  replace(demo());choosePart(11);act('curves');
+  check(Math.abs(vapor12(100)-101.418)<.01,'Vapor pressure at 100 C');
+  check(cw12().ids.length===1&&!cw12().redundant&&Math.abs(cw12().flow-cw12().d.q)<1e-7,'Single operating point');
+  const original=s(0),mw0=s(40);
+  $('backup12').click();$('nplus12').click();$('apply12').click();
+  check(s(21)&&cw12().redundant&&cw12().ids.length===1&&s(40)===mw0,'Idle standby and reserve');
+  act('curves');files.querySelector('[data-unit="0"]').click();$('trip12').click();$('apply12').click();
+  check(!s(21)&&cw12().mask===2&&!cw12().redundant&&cw12().errors.length===0,'Standby transfer and depleted N+1');
+  act('curves');$('nplus12').click();$('apply12').click();check(s(21)&&cw12().mask===2,'Standby supplies duty');
+  act('curves');$('trip12').click();files.querySelector('[data-unit="1"]').click();value('#mode12',0);
+  field12('u.speed',99);$('apply12').click();
+  check(s(21)&&cw12().ids.length===2&&cw12().rows[0].q>cw12().rows[1].q&&Math.abs(cw12().rows.reduce((a,r)=>a+r.q,0)-cw12().d.q)<1e-6,'Unequal parallel operating point');
+  check(Math.abs(s(40)-cw12().power)<.0001&&Math.abs(s(0)-original+s(40)-mw0)<.0001,'Parallel pump electricity');
+  act('curves');$('free12').click();$('plot12').click();$('apply12').click();
+  check(s(21)&&cw12().flow>cw12().d.q&&Math.abs(cw12().system(cw12().flow)-cw12().head)<1e-6,'Unthrottled system intersection');
+  act('curves');field12('level',-12);$('apply12').click();check(!s(21)&&cw12().margin<0&&cw12().issues.some(t=>t.includes('cavitation')),'Cavitation trip');
+  act('curves');field12('level',2);field12('r.1.1',9900);check($('apply12').disabled,'Bad curve rejected');
+  files.close();act('auto12');act('curves');field12('u.speed',55);$('apply12').click();
+  check(!s(21)&&cw12().flow<cw12().d.q,'Low pump speed');
+  act('auto12');choosePart(8);const beforeFeed=s(42),beforeMass=s(4);
+  check(feed12().d.h>1000&&feed12().available>10,'Final lift from steam model');
+  act('curves');field12('r.2.2',67);field12('u.speed',101);$('backup12').click();$('apply12').click();
+  check(s(21)&&s(42)>beforeFeed&&s(4)>beforeMass&&Math.abs(s(86))<1e-5&&feed12().redundant,'Feed energy coupling');
+  const feedSaved=clone(model);replace(blank());replace(feedSaved);
+  check(feed12().redundant&&find(8).bank.units[1].points[2][2]===67,'Pump save round trip');
+  choosePart(8);act('curves');field12('level',1);$('apply12').click();
+  check(!s(21)&&feed12().margin<0,'Feed suction check');
+  replace(twin9());check(solution.banks.size===3&&s(21),'Independent parallel feeds');
+  for(const k of sources){replace(profile9(k));check(solution.solved&&s(21),'Failed source '+k)}
+  replace(demo());check(s(40)>0&&s(41)>0&&used(6,'ret')[0][2]===9&&used(11,'del')[0][2]===6,'Wet CW path');
+  const basePump=s(40),baseNet=s(0),baseFan=s(41),baseAux=s(14);
+  choosePart(11);value('[data-num="eta"]',40);
+  check(Math.abs(s(40)-basePump*2)<.0001&&Math.abs(s(0)+basePump-baseNet)<.001&&Math.abs(s(14)-baseAux-basePump)<.001&&s(41)===baseFan,'CW motor charged once');
+  value('[data-num="rating"]',.2);$('test9').click();check(!s(21)&&!live&&solution.faults.some(f=>f.msg.includes('CW pump overload')),'Undersized CW pump');
+  replace(demo());act('pipe');socket(6,'ret');socket(9,'hot');check(!solution.solved,'Warm return required');act('undo');
+  choosePart(11);act('remove');check(!solution.solved,'CW pump required');
+  choosePart(9);act('loop');check(solution.solved,'Install and connect pump');choosePart(9);
+  value('[data-opt="sink"]',1);check(solution.solved&&s(40)>0&&s(41)>0,'Hybrid CW station');
+  const fan=s(41);choosePart(12);value('[data-num="eta"]',60);check(Math.abs(s(41)-fan)<.001,'Hybrid fan isolation');
+  choosePart(9);value('[data-opt="sink"]',2);check(solution.solved&&!model.parts.some(p=>p.k==='cw')&&s(40)===0&&s(41)>0,'Dry excludes pump');
+  value('[data-opt="sink"]',3);check(solution.solved&&s(40)>0&&Math.abs(s(31)-s(40))<.0001&&s(29)>0&&s(41)===0&&used(9,'hot').length,'River intake and outfall');
+  replace(profile9('gas'));const gt=s(3)-solution.electric;choosePart(10);value('[data-num="eta"]',84);check(gt>0&&Math.abs(s(3)-solution.electric-gt)<.005,'Separate combined-cycle output');
+  replace(demo());check(solution.solved&&s(21)&&Math.abs(s(0)-180.2)<.4,'Demo');
+  check(solution.machines.length===1&&solution.machines[0].drives.length===3&&Math.abs(solution.electric-s(0)-s(14))<.005,'Common generator');
+  check(direction(find(2),portAt(find(2),'i')).y===1&&route(model.links[4]).pts.length===2&&route(model.links[4]).len===1,'Chest and LP hood');
+  check(direction(find(8),portAt(find(8),'f')).z===1&&direction(find(8),portAt(find(8),'w')).y===1,'Pump nozzles');
+  act('pipe');$('top9').click();render9(500);
+  const pos=(id,k)=>document.querySelector('[data-socket="'+id+'-'+k+'"]').getBoundingClientRect();
+  const a=pos(5,'s'),b=pos(6,'i0');
+  check(Math.hypot(a.x-b.x,a.y-b.y)>20,'Overlapping LP and condenser targets');
+  act('move');
+  const saved10=demo();delete saved10.loop11;saved10.parts.pop();saved10.next=11;
+  saved10.links=saved10.links.filter(l=>!['k','ret','del'].includes(l[1]));saved10.links.push([9,'k',6,'c']);
+  replace(upgrade11(saved10));check(solution.solved&&find(11).k==='cw','Upgrade cooling circuit');
+  const legacy=demo();legacy.parts=legacy.parts.filter(p=>p.k!=='gen');legacy.links=legacy.links.filter(l=>!isShaft(l));
+  legacy.parts.at(-1).id=12;legacy.next=13;legacy.links=legacy.links.map(([a,b,c,d])=>[a===11?12:a,b,c===11?12:c,d]);
+  check(validBay(legacy),'Old assembly compatibility');replace(legacy);act('pipe');
+  socket(4,'L');socket(2,'R');socket(5,'L');socket(4,'R');
+  act('move');arm('gen');const hover=event(13.1,5,0);preview9(hover);preview9(hover);
+  check(hotSpot?.height===5,'Elevated magnet');drop9();check(solution.solved&&find(13).y===5,'Elevated drop');
+  edit(()=>find(1).x=-24);arm('gen');socket(2,'L');check(!solution.solved&&solution.faults.some(f=>f.msg.includes('one generator')),'Two generators on shaft');
+  replace(blank());arm('cond');preview9(event(0,0,0));drop9();arm('lp');socket(1,'i0');
+  check(find(2).y===5&&route(model.links[0]).len===1,'Seat over condenser');
+  act('rotate');act('attach');check(find(3).r===1&&shaftFits(portAt(find(2),'R'),portAt(find(3),'drive')),'Rotated rotor');
+  replace(demo());
+  const site=entry.v.join();
+  $('test9').click();check(live,'Run');render9(900);
+  act('chart');check($('diagrams').open&&document.querySelector('[data-cycle]').disabled,'Charts');$('done5').click();
+  $('test9').click();$('empty9').click();check(!model.parts.length,'Empty');$('top9').click();
+  const place=(k,x,z)=>{
+    document.querySelector('[data-part="'+k+'"]').click();
+    const cursor=event(x,0,z);surface.onpointerdown(cursor);root.onpointerup(cursor);check(find(sel)?.k===k,'Place '+k)
+  };
+  place('fire',-10,-5);
+  document.querySelector('[data-part="lp"]').click();socket(1,'s0');
+  check(model.links.length===1&&model.parts.length===2,'Port snap');
+  place('cond',6,4);place('pump',-3,5);place('wet',18,4);place('cw',12,5);
+  $('pipe9').click();
+  for(const [a,b,c,d] of [[2,'s',3,'i0'],[3,'w0',4,'f'],[4,'w',1,'f0'],[5,'k',6,'suc'],[6,'del',3,'c'],[3,'ret',5,'hot']]){if(!used(a,b).length){socket(a,b);socket(c,d)}}
+  check(!solution.solved&&solution.faults.some(f=>f.msg.includes('No generator')),'Missing generator');
+  choosePart(2);act('attach');
+  check(find(7)?.k==='gen'&&model.links.length===8&&solution.solved,'Snap generator');
+  const output=s(0),profit=s(9);
+  value('[data-num="eta"]',90);check(s(0)<output&&s(9)<profit&&Math.abs(solution.electric-.9*solution.machines[0].shaft)<.001,'Generator efficiency');
+  value('[data-num="rating"]',1);$('test9').click();check(!live&&!s(21)&&solution.faults.some(f=>f.msg.includes('overloaded')),'Overload');
+  act('undo');act('undo');choosePart(7);act('up');check(!solution.solved,'Misalignment');
+  $('test9').click();document.querySelector('[data-do^="line-"]').click();document.querySelector('[data-do="align"]').click();check(solution.solved&&find(7).y===0,'Repair alignment');
+  act('pipe');socket(7,'drive');socket(2,'R');check(!solution.solved,'Disconnect shaft');socket(2,'R');socket(7,'drive');
+  check(solution.solved&&s(21)&&solution.length===s(19),'Built plant');
+  socket(2,'s');socket(3,'i0');check(!solution.solved,'Disconnect');$('test9').click();check(!live,'Blocked start');act('undo');check(s(21),'Undo cut');
+  act('redo');check(!solution.solved,'Redo cut');act('undo');
+  act('move');render9(1000);
+  const before=s(19),press=event(4.6,2,4),drag=event(5,0,8);
+  check(pick9(press).id===3,'3D ray');surface.onpointerdown(press);root.onpointermove(drag);root.onpointerup(drag);
+  check(solution.solved&&s(19)!==before&&model.links.length===8,'Drag with pipes');
+  $('rotate9').click();$('up9').click();check(find(3).r===1&&find(3).y===1,'Lift and rotate');
+  act('copy');const dest=event(-10,1,9);surface.onpointerdown(dest);root.onpointerup(dest);
+  check(!solution.solved&&model.parts.length===8,'Duplicate');act('remove');check(s(21)&&solution.solved,'Remove');
+  choosePart(2);act('blades');$('addRow9').click();$('confirm9').click();check(s(99)===1,'Blade edit');
+  replace(demo());line=5;panel='pipe';display();act('insert-closed');const ix=event(6,0,10);surface.onpointerdown(ix);root.onpointerup(ix);
+  check(model.links.length===16&&!solution.solved,'Splice bank');
+  act('pipe');socket(5,'b');socket(12,'t');check(!solution.solved&&broken7()===6,'Final bleed failure');
+  act('undo');act('undo');check(s(21),'Repair');
+  replace(twin9());check(s(21)&&count8()===2&&solution.machines.length===2,'Twin assembly');act('settings');value('[data-num="share1"]',55);check(s(21)&&Math.round(100*bm8(1,4,0,0))===55,'Split fraction');
+  choosePart(12);value('[data-num="eta"]',83.5);
+  check(solution.solved&&Math.abs(s(3)-solution.machines.reduce((sum,m)=>sum+m.mw,0))<.005,'Individual efficiencies');
+  act('undo');
+  $('save9').click();$('name9').value='QA test '+Date.now();$('confirm9').click();replace(blank());projects();
+  [...files.querySelectorAll('[data-file]')].at(-1).click();check(count8()===2&&solution.solved,'Local library');
+  $('exit9').click();check(snapshot().v.join()===site&&!active,'Site isolation');enter9();
+  check(count8()===2&&solution.solved,'Autosave');
+  const originalShares=s(0);
+  act('send');$('confirm9').click();enter9();projects();$('rebuild9').click();
+  check(solution.solved&&count8()===2&&s(21)&&Math.abs(s(0)-originalShares)<.5,'Round trip');
+  exit9(false);$('undo').click();enter9();
+  replace(demo());$('detail9').click();act('send');$('confirm9').click();check(!active&&custom7()&&s(21),'Site transfer');
+  $('undo').click();check(snapshot().v.join()===site,'Undo transfer');enter9();replace(demo());
+  $('tip9').textContent='PASS · pump curves, N+1, cavitation, CW, shafts, load, alignment, ports, snap, pipes, drag, lift, rotation, blades, branches, failures, charts, saves, site transfer';
+  document.body.dataset.hall='pass'
+ }catch(err){
+  document.querySelectorAll('dialog[open]').forEach(x=>x.close());
+  document.body.dataset.hall='fail';const f=document.createElement('div');f.style='position:fixed;z-index:777;left:15px;top:5px;max-width:90%;background:#511;color:#fff;padding:18px;font-size:18px';f.textContent=err.stack;document.body.append(f)
+ }
+}

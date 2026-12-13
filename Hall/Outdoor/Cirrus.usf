@@ -1,0 +1,6 @@
+// Equirectangular sky photograph. Drift is deliberately slow.
+float3 d=-normalize(Eye.xyz);
+float2 st=float2(atan2(d.y,d.x)*.15915494+.34+Clock*.000043,acos(clamp(d.z,-1.,1.))*.31830989);
+float3 pixel=Texture2DSampleLevel(SkyPhoto,SkyPhotoSampler,st,0).rgb;
+float fade=smoothstep(.047,.174,d.z);
+return float4(pixel*float3(.78,.85,.96)+.017,fade*.94);

@@ -1,0 +1,46 @@
+# Unreal Engine and local toolchains
+**/Binaries/
+**/DerivedDataCache/
+**/Intermediate/
+**/Saved/
+**/Content/Developers/
+**/Content/Collections/
+/Setup/
+/Tools/
+/Releases/
+.vs/
+.vscode/
+.idea/
+*.sln
+*.slnx
+*.VC.db
+*.vcxproj*
+*.pdb
+*.obj
+*.exe
+*.dll
+*.log
+*.tmp
+*.zip
+*.7z
+*.pak
+*.utoc
+*.ucas
+*.pyc
+__pycache__/
+.venv/
+.env
+.env.*
+*.pfx
+*.pem
+*.p12
+*.key
+*.mobileprovision
+*.keystore
+*.cert
+*.dmp
+# Rebuilt pages and local QA outputs
+*.wasm
+/Hall/Content/Controls/*.html
+/Hall/Outdoor/Views/
+/Cycle Lab.html

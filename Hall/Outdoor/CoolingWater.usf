@@ -1,0 +1,44 @@
+// Continuous distance along each swept pipe is stored in Tex.x (metres).
+// The custom material's Phase is integrated in the HUD so a stopped
+// system is still, and changing pump speed does not teleport the pattern.
+if(Pipe>.5){
+ float d=Tex.x-Phase;
+ float cycle=frac(d/9.);
+ float front=.5-abs(cycle-.5);
+ float pulse=(1.-smoothstep(.026,.065,front))+.42*(1.-smoothstep(.025,.20,front));
+ float thread=field.n(float2(d*.79,sin(Tex.y*6.28318)*3.4));
+ float3 paint=Tint.rgb*(1.-Active*(.22-.25*thread));
+ float3 glint=lerp(Tint.rgb,float3(.85,.97,.98),.63);
+ return float4(paint+Active*glint*pulse, .36-.14*Active);
+}
+float2 delta=uv-Origin.xy;
+float2 local=float2(dot(delta,Axis.xy),dot(delta,float2(-Axis.y,Axis.x)));
+float2 dir=float2(-1.,0.);
+float foam=0.;
+if(Axis.z>3.5){
+ bool intake=local.y>0.;
+ dir.x=intake?-1.:1.;
+ float x=local.x;
+ float z=abs(local.y)-3.83;
+ // Foam at the intake screens and downstream of the return diffusers.
+ foam=intake?.73*exp(-abs(x-3.34)*1.04):.29*exp(-abs(x+1.)*.27)+
+   .57*exp(-abs(x-5.1)*.6)*(.65+.35*cos(z*2.87));
+ foam+=.32*smoothstep(3.06,3.5,abs(z));
+}else if(Axis.z<1.5){
+ dir=normalize(float2(-40.,3.)-local+float2(.001,.001));
+ foam=exp(-abs(length(local)-33.19)*.81);
+}else{
+ dir=normalize(float2(-50.,3.)-local+float2(.001,.001));
+ foam=exp(-abs(abs(local.y)-6.23)*1.93);
+}
+float2 stream=local-dir*Phase*(Axis.z>3.5?.45:.18);
+float edge=field.f(stream*.69);
+float rip=field.n(stream*float2(4.1,1.9)+edge*2.)-.5;
+float detail=field.n(stream*float2(11.1,4.7)+rip*.67)-.5;
+float wave=(.32+.68*Active)*(rip+.61*detail);
+float3 water=lerp(float3(.016,.115,.126),float3(.041,.24,.237),edge)+wave*.065;
+float patches=smoothstep(.46,.72,edge+.36*rip+.14*detail);
+float white=saturate((foam*(.49+.83*patches+.43*detail)+.29*patches)*Active);
+water=lerp(water,float3(.57,.73,.714),white);
+water+=float3(.24,.38,.48)*pow(1.-saturate(abs(Eye.z)),3.);
+return float4(water,.22+.21*white-.09*wave);

@@ -1,0 +1,22 @@
+// A crown has one main trunk and several curling sprays at each height.
+// Use branch-relative coordinates for the silhouette at both 50 and 800 m.
+float2 p=float2(site.x-.63*site.y,site.z+.413*site.y);
+float2 q=field.spin(p*.205+Seed*12.);
+float m=field.n(q);
+float n=field.n(p*1.173);
+float v=field.n(field.spin(p*2.136));
+float3 tint=lerp(float3(.67,.84,.919),float3(1.29,1.045,.787),Seed);
+if(Tex.x<-.4)return float4(Pigment.rgb*float3(.56,.61,.68),1.);
+float2 t=float2(frac(Tex.x),Tex.y);
+float fir=step(1.25,Tex.x);
+float x=(t.x-.5)*2.,y=t.y;
+float size=lerp(.92,1.17,Seed);
+float branch=abs(frac(8.8*y+Seed*2.+.54*abs(x)+.132*m)-.5);
+float reach=lerp(sqrt(saturate(1.-4.*(y-.5)*(y-.5))),1.2*(1.-y*y)+branch*.205,fir);
+float distance=reach*size-abs(x)+.25*(v-.5)+.19*(m-.5);
+float mask=.412+(n-.5)*.522+(v-.5)*.37;
+mask+=min(.0,distance-.063)*1.45;
+mask-=fir*.14*(branch-.21);
+float shade=lerp(.47,1.27,saturate(.48*y+.58*m+.28*v+.38*n-.371));
+float3 c=Pigment.rgb*tint*(.7+.5*Seed)*shade*(.81+.54*v);
+return float4(c*float3(.91,.95,1.155),saturate(mask));

@@ -1,0 +1,154 @@
+#bay9 #avButton,#bay9 #avQuote{color:#11322f;background:#86e5ce;border-color:#72c7b1;font-weight:700;height:38px}
+#bay9 #avButton:hover,#bay9 #avQuote:hover{background:#a8f6dd}
+#bay9:not(.refitting) .avEdit,#bay9.refitting :is(#projects9,#save9,#exit9,#opsY,#avButton){display:none}
+#bay9.refitting .brand9 small{font-size:0}
+#bay9.refitting .brand9 small:after{content:"CAREER RETROFIT";font-size:11px}
+#bay9 #avDialog{position:fixed;inset:0;box-sizing:border-box;width:100vw;height:100vh;max-width:none;max-height:none;padding:0;margin:0;border:none;border-radius:0;overflow:auto;background:#0c1822;color:#edf6fa;font:15px/1.45 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums;--avEdge:#304554;--avSoft:#afc5ce;--avMint:#80eac7;--avAmber:#ffce85;--avRed:#ff9c83;--avPad:clamp(14px,1.35vw,25px)}
+#avDialog *{box-sizing:border-box}
+#avDialog::backdrop{background:#0c1924bd}
+#bay9.refitting #avDialog{background:none}
+#bay9 #avDialog button{white-space:normal;cursor:pointer;color:#e0edf3;border:1px solid #3b5565;border-radius:7px;background:#1c3241;padding:9px 14px;font:600 14px/1.35 'Segoe UI',sans-serif;text-align:center;transition:background .14s,border-color .14s}
+#bay9 #avDialog button:enabled:hover{background:#294a57;border-color:#75adba}
+#bay9 #avDialog button:focus-visible,#avDialog .avNode:focus-visible{outline:2px solid #ffce85;outline-offset:1px}
+#bay9 #avDialog .avPrimary{border-color:#7ce9c4;background:#77e5c5;color:#092c27;padding:12px 18px;font-weight:700}
+#bay9 #avDialog .avPrimary:enabled:hover{background:#a3f8d8}
+#bay9 #avDialog button:disabled{cursor:default;opacity:.47}
+#bay9 #avDialog .avSelected{background:#173f40;border-color:#54c9ab;color:#a1f5db}
+#bay9 #avDialog .avLink{display:block;background:none;color:#83dad7;border:none;width:100%;padding:10px 0}
+#bay9 #avDialog .avFull{width:100%}
+#bay9 #avDialog small{font:650 11px/1.4 'Segoe UI',sans-serif;color:#a7c0cc;letter-spacing:1.25px;text-transform:uppercase;display:block}
+#bay9 #avDialog :is(h1,h2,h3,p){margin:0;color:inherit;text-transform:none;font-family:'Segoe UI',sans-serif;letter-spacing:normal}
+#bay9 #avDialog h2{font-weight:650;font-size:30px;margin:4px 0 18px;line-height:1.18;letter-spacing:-.6px}
+#bay9 #avDialog h3{font-size:17px;font-weight:650}
+#bay9 #avDialog p{color:#bad0d8;line-height:1.5;margin:8px 0 15px;font-size:14px}
+#bay9 #avDialog .avGood{color:var(--avMint)}
+#bay9 #avDialog .avBad{color:var(--avRed)}
+#avDialog .avFrame{width:min(100%,2000px);height:100%;min-height:570px;margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#avDialog .avHead,#avDialog .avFoot,#avDialog .avBrand,#avDialog .avBrief,#avDialog .avMapBar,#avDialog .avPair,#avDialog .avSub,#avDialog .avActions,#avDialog .avSwitch,#avDialog .avTabs,#avDialog .avHistory{display:flex;align-items:center;gap:12px}
+#avDialog .avHead,#avDialog .avFoot{background:#122431;border-bottom:1px solid var(--avEdge);padding:13px var(--avPad);gap:16px}
+#avDialog .avHead strong{font-size:19px}
+#avDialog .avBrand{font-weight:700;font-size:21px;line-height:1.23;white-space:nowrap;letter-spacing:-.25px;gap:12px}
+#bay9 #avDialog .avBrand small{color:var(--avMint);font-size:10px;letter-spacing:2px}
+#avDialog .avTime{margin-right:auto;margin-left:3vw;text-align:center}
+#bay9 #avDialog .avTime button{background:none;border:0;padding:0 3px 5px;font-size:16px;color:var(--avAmber)}
+#avDialog .avTime>div{display:flex;gap:4px}
+#avDialog .avTime i{background:#354c5c;height:3px;flex:1;border-radius:3px}
+#avDialog .avTime .lit{background:var(--avAmber)}
+#avDialog .avMain{display:grid;grid-template-columns:minmax(0,1fr) clamp(388px,32vw,540px);padding:var(--avPad);gap:var(--avPad);min-height:0}
+#avDialog .avBoard,#avDialog .avSide{border-radius:12px;overflow:hidden;border:1px solid var(--avEdge);display:grid;min-height:0;background:#132532}
+#avDialog .avBoard{grid-template-rows:auto minmax(0,1fr) auto auto}
+#avDialog .avMapBar{justify-content:space-between;padding:12px 18px}
+#avDialog .avMapBar span{font-size:12px;color:var(--avMint)}
+#avDialog .avMapBar b{font-weight:400;color:var(--avAmber)}
+#avDialog .avMapBar em,#avDialog .avLoad em{font-style:normal;font-weight:400;color:var(--avSoft)}
+#avDialog .avViewport{background:radial-gradient(#224344,#112731);min-height:0;overflow:hidden;position:relative;border-block:1px solid var(--avEdge)}
+#avDialog .avMap{width:100%;height:100%;display:block;max-width:none;position:static;touch-action:manipulation}
+#avDialog .avNode{cursor:pointer;outline:none}
+#avDialog .avNode:hover rect,#avDialog .avNode:focus-visible rect{stroke:#ffde9c;stroke-width:2}
+#avDialog .avFlow{animation:avTravel 1.8s linear infinite}
+@keyframes avTravel{to{stroke-dashoffset:-35}}
+@media(prefers-reduced-motion:reduce){#avDialog .avFlow{animation:none}}
+#avDialog .avBrief{padding:13px 18px;background:#1b303c;font-size:14px;color:#cbdae2}
+#avDialog .avBrief b{color:var(--avAmber);white-space:nowrap}
+#avDialog .avLoad,#avDialog .avGoals,#avDialog .avTotals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:15px 18px}
+#avDialog .avLoad b,#avDialog .avGoals b,#avDialog .avTotals strong,#avDialog .avDuo strong{display:block;font-weight:620;font-size:clamp(16px,1.2vw,21px);margin-top:4px}
+#avDialog .avLoad em{font-size:14px}
+#avDialog .avFoot{justify-content:space-between;border-top:1px solid var(--avEdge);border-bottom:0}
+#avDialog .avGoals{flex:1;padding:0;gap:3vw}
+#avDialog .avFoot>small{margin-left:3vw;color:#8dc8bb}
+#avDialog .avTrack{height:5px;overflow:hidden;border-radius:5px;background:#314b58;margin-top:8px}
+#avDialog .avTrack i{display:block;height:100%;border-radius:5px;background:var(--avMint)}
+#avDialog .avSide{grid-template-rows:auto minmax(0,1fr) auto}
+#avDialog .avTabs{padding:9px;gap:4px;border-bottom:1px solid var(--avEdge)}
+#bay9 #avDialog .avTabs button{padding:8px 5px;flex:1}
+#bay9 #avDialog .avTabs button:not(.avSelected){background:none;border-color:transparent;color:#bad1dd}
+#avDialog .avBody{padding:var(--avPad);overflow:auto;scrollbar-width:thin;scrollbar-color:#446474 #132532}
+#avDialog .avSub,#avDialog .avPair,#avDialog .avHistory,#avDialog .avSwitch{justify-content:space-between}
+#avDialog .avCommit{border-top:1px solid var(--avEdge);padding:13px var(--avPad)}
+#avDialog .avSub span,#avDialog .avHistory span{color:var(--avSoft);font-size:13px}
+#avDialog .avSub:not(:first-child){margin-top:17px}
+#avDialog .avPair{padding:7px 0;border-bottom:1px solid #2c424e;font-size:14px}
+#avDialog .avPair span{color:#bed0da}
+#avDialog .avPair b{font-weight:620;text-align:right}
+#avDialog .avList{display:grid;gap:7px;margin:12px 0}
+#bay9 #avDialog .avBid{display:grid;grid-template-columns:1.1fr .85fr 1fr;text-align:left;gap:6px;padding:10px 14px}
+#avDialog .avBid b{display:block;font-weight:650;font-size:15px}
+#avDialog .avBid span{display:block;color:var(--avSoft);font-weight:400;font-size:13px}
+#avDialog .avBid div:last-child{text-align:right}
+#avDialog .avHint{padding:11px 13px;border-radius:6px;color:#c7dee7;background:#1c3544;line-height:1.45;margin:12px 0;font-size:14px}
+#avDialog .avHint.avWarn{color:#ffd091;background:#403225}
+#avDialog .avSwitch{text-align:center;margin-bottom:15px;font-size:19px}
+#avDialog .avSwitch small{margin-top:4px}
+#avDialog .avActions{justify-content:space-between;margin:16px 0 5px;gap:8px}
+#avDialog .avLine{background:#10202c;padding:15px 13px 12px;border-radius:8px;margin-bottom:12px}
+#avDialog .avDuo,#avDialog .avColumns,#avDialog .avChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#avDialog .avDuo{background:#0e1e28;border-radius:8px;margin:10px 0;padding:12px 14px}
+#avDialog .avColumns{gap:26px}
+#avDialog .avShade,#avDialog .avSplash{display:grid;place-items:center;position:absolute;inset:0;background:#05121ccb;overflow:auto;padding:20px;z-index:2}
+#avDialog .avCard,#avDialog .avIntro,#avDialog .avFinish{padding:clamp(20px,2vw,36px);background:linear-gradient(125deg,#1b3441,#0f202c);border:1px solid #405969;border-radius:14px;width:min(540px,100%);box-shadow:0 26px 90px #0006}
+#avDialog .avWide{width:min(850px,100%)}
+#avDialog .avCalendar{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.55fr;gap:0;font-size:14px}
+#avDialog .avCalendar>*{padding:7px 5px;border-bottom:1px solid #334b59}
+#avDialog .avFinish{width:min(920px,96vw);margin:6vh auto}
+#avDialog .avFinish .avBrand{margin-bottom:28px}
+#avDialog .avFinish .avGoals{padding:17px 0;gap:15px}
+#avDialog .avBars{position:relative;display:flex;gap:7px;background:#0d1d28;border-radius:9px;padding:0 10px;margin:12px 0;height:175px}
+#avDialog .avBars:before{content:"";position:absolute;inset:50% 10px auto;height:1px;background:#375160}
+#bay9 #avDialog .avBars button{position:relative;flex:1;height:100%;padding:0;border:none;background:none}
+#avDialog .avBars button i{position:absolute;left:16%;right:16%;background:#78e5c3;border-radius:3px}
+#avDialog .avBars button small{position:absolute;bottom:3px;width:100%}
+#avDialog .avTotals{padding:4px 0}
+#avDialog .avSplash{background:#112930}
+#avDialog .avBackdrop{width:100%;height:100%;position:absolute;inset:0;opacity:.88}
+#avDialog .avIntro{position:relative;width:min(685px,96vw);padding:clamp(24px,3vw,49px)}
+#avDialog .avIntro .avBrand{margin-bottom:36px}
+#bay9 #avDialog .avIntro h1{font-size:clamp(36px,5vw,65px);font-weight:650;line-height:1.05;letter-spacing:-2.3px;margin:12px 0 18px}
+#bay9 #avDialog .avIntro p{font-size:16px}
+#bay9 #avDialog .avChoices button{text-align:left;padding:19px;background:#183744;border-color:#416479;font-weight:400;line-height:1.65}
+#bay9 #avDialog .avChoices button:first-child{background:#16413f;border-color:#56b196}
+#avDialog .avChoices strong{display:block;font-size:21px;margin:6px 0}
+#avDialog .avChoices{margin:24px 0}
+#bay9 #avDialog .avToast{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:8;box-shadow:0 5px 24px #07101770;background:#244957;color:white;max-width:70vw;border-color:#569a9d}
+#avDialog.avBusy{cursor:progress}
+@media(max-width:1250px){#bar9 .brand9{min-width:auto}#bar9 .brand9>div{display:none}#bar9{gap:5px}#bar9 button{padding-inline:8px}}
+@media(max-height:820px),(max-width:1120px){
+ #bay9 #avDialog{--avPad:11px}
+ #avDialog .avHead,#avDialog .avFoot{padding-block:8px;gap:10px}
+ #avDialog .avMain{grid-template-columns:minmax(0,1fr) 365px}
+ #avDialog .avFoot>small{display:none}
+ #avDialog .avLoad,#avDialog .avGoals{gap:10px}
+ #avDialog .avLoad,#avDialog .avBrief,#avDialog .avMapBar{padding:9px 12px}
+ #avDialog .avBrief{font-size:13px}
+ #bay9 #avDialog .avBid{padding:6px 12px}
+ #avDialog .avList{gap:5px}
+ #avDialog .avCommit{padding:9px 11px}
+ #avDialog .avMapBar span{display:none}
+ #bay9 #avDialog .avIntro{padding:24px}
+ #avDialog .avIntro .avBrand{margin-bottom:18px}
+ #avDialog .avChoices{margin:12px 0}
+ #avDialog .avTime{margin-left:auto}
+ #avDialog .avCalendar>*{padding:5px}
+ #avDialog .avFinish{margin:1vh auto}
+}
+
+#bay9 #avDialog .avLoad{background:#132532;border-radius:0;border:0;text-align:left;padding:14px 18px}
+#bay9 #avDialog .avLoad:hover{background:#1b3545}
+#bay9 #avDialog .avSmall{font-size:13px;padding:5px 9px;color:var(--avAmber)}
+#avDialog .avKey{display:flex;flex-wrap:wrap;gap:14px;font-size:13px}
+#avDialog .avPlots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+#avDialog .avStack{background:#0c1c28;border-radius:10px;padding:14px}
+#avDialog .avStackTop{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;color:var(--avSoft);font-size:14px}
+#avDialog .avStackTop b{color:white;font-size:15px}
+#avDialog .avPlot{height:clamp(84px,15vh,180px);display:flex;justify-content:space-around;margin:12px 0 2px;border-block:1px solid #43606e;background:repeating-linear-gradient(0deg,#2d4456 0 1px,transparent 1px 25%)}
+#avDialog .avPlot>div{display:flex;flex-direction:column-reverse;width:31%;height:100%}
+#avDialog .avPlot i{display:block;width:100%}
+#avDialog .avStack .avPair{font-size:13px;padding:6px 0}
+@media(max-height:820px){#avDialog .avStack .avPair{padding:4px 0}#avDialog .avPlots{margin:11px 0}#avDialog .avStack{padding:9px}#bay9 #avDialog .avLoad{padding:8px 12px}}
+@media(max-width:970px){#avDialog .avHead>.avBrand>div,#avDialog .avHead>.avTime>div{display:none}#avDialog .avLoad{grid-template-columns:1fr 1fr}#avDialog .avBrief{display:block}#avDialog .avBrief b{margin-right:8px}}
+#avDialog .avCalendar.avYear{grid-template-columns:.72fr 1fr 1fr .86fr .84fr 1.07fr 1fr 1.7fr;font-size:13px}
+#avDialog .avCalendar.avYear>*{padding:6px 3px}
+#avDialog .avSub .avSwitch{min-width:205px}
+#avDialog .avSub .avSwitch b{font-size:17px}
+#bay9 #avDialog .avCalendar.avYear small{font-size:10px;letter-spacing:.8px}
+#avDialog .avCalendar.avYear+.avHint{margin-bottom:6px}
+@media(max-height:800px){#avDialog .avCalendar.avYear>*{padding:4px 3px}#bay9 #avDialog .avSub h2{margin-bottom:5px}#avDialog .avSub .avSwitch{margin-bottom:4px}}

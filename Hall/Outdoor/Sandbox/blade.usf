@@ -1,0 +1,4 @@
+float2 u=site.xy*.86;
+float m=field.n(u);
+float3 tint=lerp(float3(.77,.93,.91),float3(1.55,1.21,.89),Seed*Seed);
+return Pigment.rgb*tint*(.64+.58*m+.18*Seed);
