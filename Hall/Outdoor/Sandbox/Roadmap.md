@@ -19,7 +19,7 @@ In progress. [Controls, assumptions and verification](ConnectedSystems.md). Loca
 
 ## 0.4 · Living Power Station
 
-In progress. [Operating guide, simplifications and test evidence](LivingPowerStation.md). A warm or cold dynamic trial, operator desk, controls and trends are integrated. DynSuite passed all 25 automated groups. Remaining work includes additional shared-network transients, instrumentation, control logic and the full end-to-end run.
+In progress. [Operating guide, simplifications and test evidence](LivingPowerStation.md). A warm or cold dynamic trial, operator desk, controls and trends are integrated. DynSuite passed all 25 automated groups. CrossSuite and DynCross also exercised transient junctions, service switching, cross-unit sensing and compound rules. Further validation of the shared dynamics, process display, end-to-end workflow and standalone build is open.
 
 - [ ] Instant and dynamic modes. Inventories and levels, inertia, pressure, heat transfer, speed and coastdown, vacuum, startup, warmup, cooldown, synchronizing, load response and changing weather. Test time stepping and return to equilibrium.
 - [ ] Control room. Editable instruments, valves, actuators, PID loops, variable speed drives, pump sequencing, logic, permissives, alarms, trend history and custom displays. Diagnose and stabilize an oscillating feedwater loop.

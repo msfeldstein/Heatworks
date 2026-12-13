@@ -2,6 +2,11 @@
 // faults and the clock are strictly trial state. Times are simulated seconds.
 const dyDt=.25;
 const dyTags={
+ cross:['Steam tie','kg/s',-300,300],crossHeat:['Tie energy','MWt',-500,500],
+ liquidTie:['Return tie','kg/s',-300,300],reject:['Rejection','MWt',0,4000],
+ bus:['Terminal voltage','%',0,120],unserved:['Shed load','MW',0,500],
+ cwFlow:['CW flow','m³/s',0,90],head:['Header head','kPa',0,500],returnC:['CW return','°C',0,80],
+ loss:['Grid losses','MW',0,40],transfer:['Transfer load','MW',0,60],utility:['Site loads','MW',0,100],
  level:['Feed inventory','%',0,100],well:['Hotwell','%',0,100],pressure:['Header','bar',0,320],
  cond:['Condenser','kPa',0,110],rpm:['Shaft','rpm',0,4200],net:['Net power','MW',-200,2200],
  feed:['Feed flow','kg/s',0,3200],out:['Steam flow','kg/s',0,3200],steam:['Evaporation','kg/s',0,3200],
@@ -14,14 +19,14 @@ const dyTags={
 const dyLoops={feed:'Feedwater',admit:'Steam admission',cool:'Condenser cooling'};
 const dyActions={alarm:'Alarm',trip:'Trip unit',hold:'Inhibit start',start:'Start spare feed pump',standby:'Start spare CW pump',
  feed:'Force feed drive',admit:'Force steam valve',cool:'Force cooling drive',fire:'Limit heating',bypass:'Open bypass'};
-const dySignal=k=>Object.hasOwn(dyTags,k);
+const dySignal=k=>typeof k==='string'&&Object.hasOwn(dyTags,k);
 const dyRate=(v,t,rate,dt)=>v+clamp(t-v,-rate*dt,rate*dt);
 const dyLag=(v,t,tau,dt)=>tau>0?v+(t-v)*(-Math.expm1(-dt/tau)):t;
 function dyScheme(){
  const pid=(signal,sp,kp,ti,td,direction,lo,hi,travel,delay)=>({
   signal,sp,kp,ti,td,direction,lo,hi,travel,delay,bias:0,scale:1,filter:1,dead:0,manual:false,value:100
  });
- return {version:1,
+ return {version:1,ports:Array.from({length:8},(_,i)=>dyPort(i)),
   loops:{feed:pid('level',50,4,32,.5,1,0,135,4,1.4),admit:pid('ratio',100,1.6,24,.25,-1,0,130,2,.6),cool:pid('cond',0,3.6,56,0,-1,25,120,8,3)},
   instruments:['net','pressure','level','well','cond','rpm','feed','out'],
   traces:['level','sensor','drive'],rules:[],
@@ -35,6 +40,7 @@ function dyValid(c){
    !Array.isArray(c.traces)||c.traces.length!==3||!c.traces.every(dySignal)||
    !num(c.pickup,0,60)||!num(c.inertia,1,20)||!num(c.heatLag,3,300)||!num(c.storage,15,240)||
    ![c.autoSync,c.autoSpare,c.holdTrip].every(v=>typeof v==='boolean'))return false;
+ if(c.ports!==undefined&&(!Array.isArray(c.ports)||c.ports.length!==8||!c.ports.every(t=>dyPortValid(t,num))))return false;
  for(const key of Object.keys(dyLoops)){
   const p=c.loops[key];
   if(!p||!dySignal(p.signal)||![1,-1].includes(p.direction)||typeof p.manual!=='boolean'||
@@ -42,7 +48,7 @@ function dyValid(c){
    !num(p.filter,.1,60)||!num(p.delay,0,120)||!num(p.bias,-10000,10000)||!num(p.scale,.05,5)||
    !num(p.travel,.25,150)||!num(p.dead,0,50)||!num(p.lo,0,150)||!num(p.hi,p.lo,150)||!num(p.value,0,150))return false
  }
- return c.rules.every(r=>r&&dySignal(r.tag)&&['gt','lt'].includes(r.op)&&Object.hasOwn(dyActions,r.action)&&
+ return c.rules.every(r=>r&&dyAuxCondition(r)&&(r.latch===undefined||typeof r.latch==='boolean')&&dySignal(r.tag)&&['gt','lt'].includes(r.op)&&Object.hasOwn(dyActions,r.action)&&
   num(r.limit,-10000,25000)&&num(r.reset,0,5000)&&num(r.delay,0,600)&&num(r.value,0,150)&&typeof r.enabled==='boolean')
 }
 function dySensor(p,state,measured,dt){
@@ -92,11 +98,17 @@ function dyRules(u,dt){
  const out={};
  u.config.rules.forEach((r,j)=>{
   const state=u.logic[j]??={time:0,active:false};
-  const value=u.read[r.tag],delta=(value-r.limit)*(r.op==='gt'?1:-1);
-  const test=r.enabled&&delta>(state.active?-r.reset:0);
+  const first=dyCompare(u,r.tag,r.op,r.limit,r.reset,state.first);
+  const dual=r.join==='and'||r.join==='or';
+  const second=dual&&dyCompare(u,r.other,r.compare,r.threshold,r.reset,state.second);
+  state.first=r.enabled&&first;state.second=r.enabled&&second;
+  const test=r.enabled&&(r.join==='and'?first&&second:r.join==='or'?first||second:first);
   state.time=test?state.time+dt:0;
-  state.active=test&&state.time+1e-8>=r.delay;
-  const msg='Rule '+(j+1)+' · '+dyTags[r.tag][0]+' '+(r.op==='gt'?'>':'<')+' '+r.limit+' · '+dyActions[r.action];
+  state.holding=test&&state.time+1e-8>=r.delay;
+  state.active=state.holding||!!(r.enabled&&r.latch&&state.active);
+  if(!state.active&&!u.alarms['logic'+j]?.on)return;
+  const desc=(key,op,n)=>dyInfo(u,key)[0]+' '+(op==='gt'?'>':'<')+' '+n;
+  const msg='Rule '+(j+1)+' · '+desc(r.tag,r.op,r.limit)+(dual?' '+r.join+' '+desc(r.other,r.compare,r.threshold):'')+' · '+dyActions[r.action];
   dyAlarm(u,'logic'+j,state.active,msg);
   if(state.active)out[r.action]=r.value
  });

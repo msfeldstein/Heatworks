@@ -95,3 +95,9 @@
 #bay9 #sxDispatch .dyRecent button{padding:5px 10px}
 #bay9 #sxDispatch .dyCtrl .sdRow .dyField{align-self:flex-end}
 #bay9 #sxDispatch .dyMain{grid-template-rows:minmax(0,1fr)}
+
+#bay9 #sxDispatch .dySwitch{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px;border:1px solid #38536a;border-radius:8px;background:#102532}
+#bay9 #sxDispatch .dySwitch div{display:grid;gap:4px}
+#bay9 #sxDispatch .dySwitch small{color:#bdd2e0;font-size:12px}
+#bay9 #sxDispatch .dySwitch button{min-width:68px}
+#bay9 #sxDispatch .dyTabs button{padding-inline:clamp(7px,1vw,17px)}

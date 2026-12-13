@@ -12,13 +12,14 @@ function dyPoint(row,cycle){
 }
 function dyCreateUnit(row,ref,cold=false){
  const config=clone(row.unit.operations||dyScheme());
+ config.ports??=dyScheme().ports;
  const banks={feed:(ref.banks.feed||[]).map(dyBankStart),cool:(ref.banks.cool||[]).map(dyBankStart)};
  const cap=config.storage*ref.kg,steamCap=ref.kg*12,back=ref.kg*7;
  const on=cold?0:1;
  const meter=on*100;
  const rpm=row.unit.parts.find(p=>p.k==='gen')?.rpm||(row.source==='atom'?1800:3600);
  const u={id:row.id,name:row.unit.name,source:row.source,once:ref.p>=220.64||row.source==='geo',rpm,
-  design:{...ref},ref:{...ref},config,banks,logic:[],alarms:{},events:[],time:0,
+  design:{...ref},ref:{...ref},config,banks,ports:[],logic:[],alarms:{},events:[],time:0,
   status:cold?'Cold':'Online',isolated:false,breaker:!!on,enabled:!!on,tripped:false,reason:'',
   cap,steamCap,liquid:cap*.5,well:cap*.75+(1-on)*(steamCap+back),vapor:steamCap*on,returning:back*on,
   totalMass:cap*1.25+steamCap+back,steamMJ:12*ref.steam*on,wall:ref.steam*on,
@@ -46,15 +47,17 @@ function dyTrip(u,msg){
  dyAlarm(u,'trip',true,msg,'trip')
 }
 function dyStart(u){
- if(u.isolated||u.tripped||u.enabled||u.locks?.hold!=null)return false;
+ if(u.isolated||u.blackout||u.instrumentHold||u.tripped||u.enabled||u.locks?.hold!=null)return false;
  u.enabled=true;u.status='Warmup';dyNote(u,'Heat and auxiliaries requested');return true
 }
 function dyReset(u){
- if(!u.tripped||u.speed>.12||u.isolated||u.locks?.trip!=null)return false;
+ if(!u.tripped||u.speed>.12||u.isolated||u.blackout||u.locks?.trip!=null)return false;
  u.tripped=false;u.reason='';u.status='Cold';dyAlarm(u,'trip',false,'');
  dyNote(u,'Trip reset');return true
 }
 function dyPermissive(u){
+ if(u.blackout)return 'Restore auxiliary supply';
+ if(u.instrumentHold)return 'Restore instrument source';
  if(!u.enabled||u.tripped||u.isolated)return 'Start the unit';
  if(u.locks?.hold!=null)return 'Logic inhibit';
  if(u.read.level<20||u.read.level>80)return 'Feed inventory';
@@ -84,10 +87,12 @@ function dyStepUnit(u,weather,dt=dyDt){
   const ctl=c.loops[k],s=loops[k];
   const actual=r[ctl.signal];
   const pv=dySensor(ctl,s,actual+(u.failure[k]||0),dt);
-  return .01*dyPID(ctl,s,pv,sp,bias,dt,force??locks[k])
+  const hold=!ctl.manual&&u.ports[dyPorts.indexOf(ctl.signal)]?.bad;
+  return .01*dyPID(ctl,s,pv,sp,bias,dt,force??locks[k]??(hold?s.pos:null))
  };
  const cooling=controller('cool',c.loops.cool.sp||a.pc,100,!enabled&&u.wall<d.steam*.02?0:!u.breaker?100:null);
- u.cooling=dyLag(u.cooling,Math.min(coolMax,cooling),1.8,dt);
+ u.motor=dyLag(u.motor??u.cooling,u.blackout||u.passiveSink?0:Math.min(coolMax,cooling),1.8,dt);
+ u.cooling=u.motor*(u.cwAvailable??1);
  u.ambient=dyLag(u.ambient,weather,32,dt);
  const refFlow=a.kg/d.kg;
  const ratio=u.vapor/u.steamCap;
@@ -100,7 +105,7 @@ function dyStepUnit(u,weather,dt=dyDt){
  u.steamValve=dyLag(u.steamValve,valve,.48,dt);
  const rundown=Math.max(0,r.steam/d.kg*100+3*(50-r.level));
  const feed=controller('feed',c.loops.feed.sp,100*r.out/d.kg,enabled?null:Math.min(125,rundown));
- u.feed=dyLag(u.feed,Math.min(feedMax,feed),1.1,dt);
+ u.feed=dyLag(u.feed,u.blackout?0:Math.min(feedMax,feed),1.1,dt);
  // Thermal inertia of the heat source, then sensible warmup before steaming.
  const oldWall=u.wall;
  u.fire=dyRate(u.fire,ramp*a.steam/d.steam,.025,dt);
@@ -126,19 +131,16 @@ function dyStepUnit(u,weather,dt=dyDt){
  const delivery=Math.min(u.well,dt*d.kg*u.feed);
  const condensate=Math.min(u.returning,dt*u.returning/7);
  u.liquid+=delivery-evap;u.well+=condensate-delivery;u.returning+=totalOut-condensate;
- u.massError=u.liquid+u.vapor+u.well+u.returning-u.totalMass;
+ u.massError=u.liquid+u.vapor+u.well+u.returning-u.totalMass-(u.exchanged||0);
  u.balance=supplied*dt-((u.wall-oldWall)*c.heatLag+absorbed+(u.steamMJ-previousMJ)+totalOut*perKg+(energy-boil));
  const realRate=admitted*perKg/(a.steam*dt);
  const heatSale=u.breaker?realRate*a.heatMW:0;
  const degradation=clamp(1-.005*(u.condenser-a.pc),.42,1.04);
  const steamPower=realRate*mech*degradation;
- const rejectRate=(realRate*a.reject+bypass*perKg/dt+realRate*mech*(1-degradation))/Math.max(1,a.reject);
- // Approximate condenser saturation from the solved design heat transfer
- // coefficient and circulating flow. Air ingress relaxes towards ambient.
- const flow=Math.max(.04,u.cooling),designRise=a.C&&a.ua?a.reject/(a.C*(-Math.expm1(-a.ua/a.C))):17;
- const tempDelta=u.ambient+designRise*(rejectRate/flow**.68-1);
- const desired=clamp(a.pc*Math.exp(clamp(.048*tempDelta,-5,5)),4,101.325);
- u.condenser=dyLag(u.condenser,u.cooling>.12?desired:101.325,u.cooling>.12?12:9,dt);
+ u.admissionRate=realRate;u.excessReject=bypass*perKg/dt+realRate*mech*(1-degradation);
+ const rejectRate=Math.max(0,realRate+u.excessReject/Math.max(1,a.reject));
+ u.rejectMW=r.reject=rejectRate*a.reject;
+ if(!u.sharedSink)dyVacuum(u,rejectRate,dt);
  if(!u.breaker){
   const rotorEnergy=c.inertia*d.gross*u.speed*u.speed;
   const rollingWatts=steamPower-drag*u.speed*(enabled?1:3);
@@ -158,14 +160,14 @@ function dyStepUnit(u,weather,dt=dyDt){
   cond:u.condenser,rpm:u.rpm*u.speed,net,feed:delivery/dt,out:totalOut/dt,steam:evap/dt,power:gross,
   heat:a.heat*supplied/a.steam,aux,cw:u.cooling*100,drive:u.feed*100,valve:u.steamValve*100,dump:bypass/dt,
   metal:20+(d.T-20)*u.reserve/reserveMax,ambient:a.inlet+u.ambient,sensor:loops.feed.pv,
-  water:a.makeup*rejectRate,sale:heatSale,speed:100*u.speed,output:100*gross/d.gross,ratio:100*u.vapor/u.steamCap});
+  cwFlow:(u.loop?.flow||0)*u.cooling,water:a.makeup*rejectRate,sale:heatSale,speed:100*u.speed,output:100*gross/d.gross,ratio:100*u.vapor/u.steamCap});
  u.energy+=net*dt/3600;u.heatSold+=heatSale*dt/3600;u.fuel+=a.fuel*supplied/a.steam*dt/3600;
  u.cost+=(a.fuel*supplied/a.steam+a.service*gross/a.gross)*dt/3600;
  dyAlarm(u,'level',r.level<30||r.level>70,'Feed inventory outside 30–70%');
  dyAlarm(u,'pressure',r.ratio>110,'High header pressure');
- dyAlarm(u,'vacuum',enabled&&u.breaker&&r.cond>Math.max(18,1.45*a.pc),'Condenser pressure rising');
+ if(!u.sharedSink)dyAlarm(u,'vacuum',enabled&&u.breaker&&r.cond>Math.max(18,1.45*a.pc),'Condenser pressure rising');
  dyAlarm(u,'feed',feedMax<.98&&enabled,'Insufficient feed pump capacity');
- dyAlarm(u,'cool',coolMax<.98&&enabled,'Cooling pump unavailable');
+ dyAlarm(u,'cool',!u.passiveSink&&coolMax<.98&&enabled,'Cooling pump unavailable');
  if(enabled){
   u.status=u.breaker?'Online':spin?'Rolling':r.ratio<48?'Warmup':'Building vacuum';
   if(!u.breaker&&Math.abs(u.speed-1)<.005)u.status='Synchronizing';

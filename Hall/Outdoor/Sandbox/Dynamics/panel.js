@@ -1,7 +1,7 @@
 function dyPanel(sim){
  const host=$('sxDispatch'),d=sim.dynamic,u=dyActive(sim);
  const pos=host.querySelector('.dyCtrl')?.scrollTop||0;
- const cards=u.config.instruments.map(dyReadout).join('');
+ const cards=u.config.instruments.map((k,i)=>dyReadout(k,i,u)).join('');
  const status='<div class="dyState"><b data-dy="status"></b><span data-dy="breaker"></span></div>';
  const top=dyTop(sim,d,u);
  const layout=d.desk?'<div class="dyDesk"><div class="dyTabs">'+Object.entries(dyScreens).map(([id,title])=>dyBtn('Tab',title,id,id===d.screen)).join('')+
@@ -21,12 +21,21 @@ function dyPaint(sim){
  const value=(a,n=1)=>Number.isFinite(a)?fmt(a,n):'—';
  const instrument=(key)=>{
   if(key.startsWith('r.')){const k=key.slice(2);return value(u.read[k],['pressure','cond','net','feed','out','steam','level','sensor'].includes(k)?2:1)}
-  if(key.startsWith('rule.'))return u.logic[+key.slice(5)]?.active?'Active':'Idle';
+  if(key.startsWith('rule.')){
+   const rule=u.logic[+key.slice(5)];
+   return rule?.active?(rule.holding?'Active':'Latched'):rule?.time?value(rule.time)+' s':'Idle'
+  }
   if(key.startsWith('pump.')){
    const [,type,j,i]=key.split('.'),p=u.banks[type][j].units[i];
    return p.trip?'Failed':p.on?'Running':'Standby'
   }
   switch(key){
+   case 'raw':return value(u.ports[d.port||0].raw,3);
+   case 'indicated':return value(u.read[dyPorts[d.port||0]],3)+' '+dyInfo(u,dyPorts[d.port||0])[1];
+   case 'quality':{
+    const z=u.ports[d.port||0];
+    return z.bad?'Missing source':z.frozen?'Frozen':z.slope?'Drifting':'Tracking'
+   }
    case 'time':return dyTime(d.elapsed)+(d.paused?'  Ⅱ':'');
    case 't.net':return value(m.net,2)+' MW';
    case 't.aux':return value(m.aux)+' MW';
@@ -45,13 +54,14 @@ function dyPaint(sim){
    case 'drive':return value(l.req,2)+' / '+value(l.pos,2)+' %';
    case 'pid':return [l.prop,l.i,l.diff].map(a=>value(a,2)).join(' / ')
   }
+  return dySystemMeter(d,u,key)
  };
  for(const el of host.querySelectorAll('[data-dy]')){
   const k=el.dataset.dy,v=instrument(k);if(el.textContent!==v)el.textContent=v;
-  el.classList.toggle('dyWarn',k==='t.alarms'&&m.alarms>0||k==='status'&&u.tripped||v==='Failed')
+  el.classList.toggle('dyWarn',k==='t.alarms'&&m.alarms>0||k==='status'&&u.tripped||v==='Failed'||k==='quality'&&v!=='Tracking'||k==='unserved'&&m.unserved>.001)
  }
  for(const el of host.querySelectorAll('[data-progress]')){
-  const k=el.dataset.progress,[,,lo,hi]=dyTags[k];
+  const k=el.dataset.progress,[,,lo,hi]=dyInfo(u,k);
   el.style.width=clamp((u.read[k]-lo)/(hi-lo)*100,0,100)+'%'
  }
  if($('dyChart'))$('dyChart').innerHTML=dyTrend(u,d);
@@ -82,7 +92,7 @@ function dyVisual(sim,force=false){
  const phase=d.units.map(q=>[q.id,q.breaker,q.read.out>.002*q.design.kg,q.status==='Cold',q.tripped].join('.')).join('/');
  const redrawNeeded=force||d.phase!==phase||live!==streaming;
  live=streaming;d.phase=phase;
- if(redrawNeeded){drawPlant();mark()}dirty=true
+ if(redrawNeeded){drawPlant();mark()}dyPeerUpdate(d,force);dirty=true
 }
 function dyBegin(sim,cold){
  const previous=sim.dynamic;
@@ -127,8 +137,22 @@ function dyChange(key,v){
  case 'signal':c.loops[d.loop].signal=v;u.loops[d.loop].pv=undefined;u.loops[d.loop].prev=undefined;break;
  case 'meter':c.instruments[+a]=v;break;
  case 'trace':c.traces[+a]=v;break;
- case 'rule':c.rules[+a][k]=['tag','action','op'].includes(k)?v:+v;u.logic[+a]=undefined;break
+ case 'portIndex':d.port=+v;break;
+ case 'port':{
+  const t=c.ports[+a];
+  if(k==='signal'){t.signal=v;[t.lo,t.hi]=dyTags[v].slice(2)}
+  else t[k]=k==='tag'?v.trim():+v;
+  if(dyValid(c))dyResetPort(d,u,+a);
+  break
+ }
+ case 'drift':u.ports[d.port||0].slope=+v;break;
+ case 'rule':{
+  const r=c.rules[+a];
+  r[k]=['tag','action','op','join','other','compare'].includes(k)?v:+v;
+  if(k==='join'){r.other??='cond';r.compare??='gt';r.threshold??=15}
+  u.logic[+a]=undefined;dyAlarm(u,'logic'+a,false,'');break
+ }
  }
  if(!dyValid(c)){u.config=prior;dyNote(u,'Invalid range · previous settings restored')}
- dyPanel(sim)
+ dyTotal(d,0);dyPanel(sim)
 }

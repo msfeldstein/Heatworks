@@ -1,14 +1,17 @@
 const dyColors=['#6fe6c4','#ffbc6b','#86bcff'];
 const dyTime=v=>[Math.floor(v/3600),Math.floor(v/60)%60,Math.floor(v)%60].map(x=>String(x).padStart(2,'0')).join(':');
 const dyControlNames={feed:'Feedwater drive',admit:'Steam control valve',cool:'Cooling drive'};
-const dyScreens={plant:'Operation',loop:'PID tuning',logic:'Logic',pumps:'Pumps',alarms:'Alarms',layout:'Display'};
+const dyScreens={plant:'Operation',loop:'PID tuning',logic:'Logic',ports:'Sensors',pumps:'Pumps',utility:'Utilities',alarms:'Alarms',layout:'Display'};
 const dyActive=(sim)=>sim.dynamic.units.find(q=>q.id===sim.watch)||sim.dynamic.units[0];
 const dyBtn=(key,label,val='',on=false,off=false,hint='')=>btn('dy'+key,label,val,on?'sdAccent':'',hint,off);
 const dyField=(fieldKey,val,label,lo,hi,step='any')=>'<div class="dyField">'+field('dy.'+fieldKey,val,label,lo,hi,step)+'</div>';
 const dyList=(fieldKey,val,opts,label='')=>'<label class="dyList"><span>'+txt(label)+'</span>'+list('dy.'+fieldKey,val,opts)+'</label>';
 const dyPair=(name,k)=>'<div class="dyPair"><span>'+name+'</span><strong data-dy="'+k+'">—</strong></div>';
 const dyUnits=(sim,d)=>dyList('unit',sim.watch,d.units.map(u=>[u.id,'U'+u.id+' · '+u.name]),'Monitored unit');
-const dySignalMenu=()=>Object.entries(dyTags).map(([k,v])=>[k,v[0]+' · '+v[1]]);
+const dySignalMenu=(u,physical=false)=>Object.keys(dyTags).filter(k=>!physical||!dyPorts.includes(k)).map(k=>{
+ const [name,unit]=dyInfo(u,k),z=u.config.ports[dyPorts.indexOf(k)];
+ return [k,name+(z?' · '+(z.source?'U'+z.source+' ':'')+dyTags[z.signal][0]:'')+' · '+unit]
+});
 function dyTop(sim,d,u){
  return '<div class="dyTop"><div class="dyBrand"><b>LIVE PLANT</b><span data-dy="time"></span></div>'+
  '<div class="dyBox">'+[['Grid export','net'],['House load','aux'],['Online','online'],['Operating margin','margin'],['Alarms','alarms']].map(([title,k])=>
@@ -17,20 +20,21 @@ function dyTop(sim,d,u){
  dyList('speed',d.speed,[1,2,5,10,30,60].map(n=>[n,n+'×']))+
  dyBtn('Desk',d.desk?'3D yard':'Operator desk','',!d.desk)+dyBtn('Steady','Steady trial')+dyBtn('Exit','Exit')+'</div></div>'
 }
-function dyReadout(key,i){
- const v=dyTags[key];
+function dyReadout(key,i,u){
+ const v=dyInfo(u,key);
  return '<div class="dyCard" data-meter="'+i+'"><div><small>'+v[0]+'</small><span>'+v[1]+'</span></div><strong data-dy="r.'+key+'">—</strong><i><b data-progress="'+key+'"></b></i></div>'
 }
 function dyPicture(d,u){
  const chart=d.window||180;
  return '<div class="dyPlot"><div class="dyPlotHead"><b>Trend history</b><span>'+[60,180,900].map(v=>dyBtn('Span',v/60+' min',v,chart===v)).join('')+'</span></div>'+
- '<div class="dyLegend">'+u.config.traces.map((key,i)=>'<div style="--ink:'+dyColors[i]+'"><i></i><span>'+dyTags[key][0]+'</span><strong data-dy="r.'+key+'"></strong><span>'+dyTags[key][1]+'</span></div>').join('')+'</div>'+
+ '<div class="dyLegend">'+u.config.traces.map((key,i)=>'<div style="--ink:'+dyColors[i]+'"><i></i><span>'+dyInfo(u,key)[0]+'</span><strong data-dy="r.'+key+'"></strong><span>'+dyInfo(u,key)[1]+'</span></div>').join('')+'</div>'+
  '<div id="dyChart"></div><div class="dyFooter"><span>Peak to peak · last 80 s</span><strong data-dy="swing"></strong></div></div>'
 }
 function dyTrend(u,d){
  const el=$('dyChart'),height=250,width=clamp(250*el.clientWidth/Math.max(1,el.clientHeight),580,1520),L=74,R=width-74,span=d.window||180;
  const font=clamp(13*height/Math.max(1,el.clientHeight),11,17);
  const start=Math.max(0,Math.floor(d.elapsed)-span+1),samples=u.samples.slice(-span);
+ if(samples.at(-1).time<u.time)samples.push({...u.read,time:u.time});
  const x=t=>L+(t-start)/span*(R-L);
  let svg='';
  for(let j=0;j<=6;j++){
@@ -43,14 +47,14 @@ function dyTrend(u,d){
  }
  // Shared axes for related quantities. Independent ranges carry colored
  // min/max labels. Keep short disturbances visible in long records.
- const sets=u.config.traces.map((k,i)=>({k,i,unit:['drive','valve','cw'].includes(k)?'actuator':dyTags[k][1]}));
+ const sets=u.config.traces.map((k,i)=>({k,i,unit:['drive','valve','cw'].includes(k)?'actuator':dyInfo(u,k)[1]}));
  for(const {k,i,unit} of sets){
-  const peers=sets.filter(a=>a.unit===unit),v=peers.flatMap(a=>samples.map(t=>t[a.k]));
+  const peers=sets.filter(a=>a.unit===unit),v=peers.flatMap(a=>samples.map(t=>t[a.k]).filter(Number.isFinite));
   const max=Math.max(...v),min=Math.min(...v);
   const margin=Math.max((max-min)*.12,.5,Math.abs(max)*.005);
   const lo=min-margin,hi=max+margin;
   const y=value=>223-211*(value-lo)/(hi-lo);
-  const pp=samples.map((t,j)=>(j?'L':'M')+x(t.time).toFixed(2)+' '+y(t[k]).toFixed(2)).join('');
+  const pp=samples.filter(t=>Number.isFinite(t[k])).map((t,j)=>(j?'L':'M')+x(t.time).toFixed(2)+' '+y(t[k]).toFixed(2)).join('');
   if(peers[0].i===i){
    const a=i===0?L-6:R+6;
    const anchor=i===0?'end':'start';
@@ -78,11 +82,12 @@ function dyUnitPanel(sim,d,u){
   label('Unit response')+row(dyField('option.inertia',c.inertia,'Inertia H · s',1,20),dyField('option.heatLag',c.heatLag,'Heating delay s',3,300))+
   dyField('option.storage',c.storage,'Inventory capacity · rated flow seconds',15,240)+
   help('Inventory capacity applies on the next cold or running start. Response times are compressed for gameplay.')+'</div>';
+ if(k==='ports')return dyPortPanel(d,u);
  if(k==='loop'){
   const p=c.loops[d.loop],f=(key,name,lo,hi)=>dyField('pid.'+key,p[key],name,lo,hi);
   return '<div class="dyCtrl">'+dyList('loop',d.loop,Object.entries(dyControlNames),'Actuator')+
    row(dyBtn('Mode','Automatic','auto',!p.manual),dyBtn('Mode','Manual','manual',p.manual),dyBtn('Default','Restore loop'))+
-   dyList('signal',p.signal,dySignalMenu(),'Measurement')+
+   dyList('signal',p.signal,dySignalMenu(u),'Measurement')+
    row(f('sp',d.loop==='cool'?'Target · 0 = design':'Setpoint',-500,20000),f('value','Manual %',0,150))+
    row(f('kp','Gain Kp',0,500),f('ti','Integral s',0,3600),f('td','Derivative s',0,120))+
    row(f('filter','Filter s',.1,60),f('delay','Sensor lag s',0,120),f('dead','Deadband',0,50))+
@@ -101,7 +106,10 @@ function dyUnitPanel(sim,d,u){
     const f=(key,title,lo,hi)=>dyField('rule.'+i+'.'+key,r[key],title,lo,hi);
     const l=(key,opts)=>dyList('rule.'+i+'.'+key,r[key],opts);
     return '<div class="dyRule">'+row(dyBtn('Enable','Rule '+(i+1),i,r.enabled),'<b data-dy="rule.'+i+'"></b>',dyBtn('Drop','Remove',i))+
-     l('tag',dySignalMenu())+row(l('op',[['gt','Above'],['lt','Below']]),f('limit','Threshold',-10000,25000))+
+     l('tag',dySignalMenu(u))+row(l('op',[['gt','Above'],['lt','Below']]),f('limit','Threshold',-10000,25000))+
+     l('join',[['none','Single condition'],['and','AND · both conditions'],['or','OR · either condition']])+
+     (r.join&&r.join!=='none'?l('other',dySignalMenu(u))+row(l('compare',[['gt','Above'],['lt','Below']]),f('threshold','Second threshold',-10000,25000)):'')+
+     row(dyBtn('Latch','Latch',i,!!r.latch),dyBtn('Release','Clear latch',i,false,!r.latch))+
      l('action',Object.entries(dyActions))+row(f('delay','Delay s',0,600),f('reset','Reset band',0,5000),f('value','Demand %',0,150))+'</div>'
    }).join('')+dyBtn('Rule','+ Add rule','',true,c.rules.length>=32)+'</div>'
  }
@@ -113,8 +121,9 @@ function dyUnitPanel(sim,d,u){
    dyPair('Feed drive','r.drive')+dyPair('Coolant drive','r.cw')+
    help('The pump workshop sets available machines and duty groups. Feedback demand, availability and the standby pickup timer limit each group.')+'</div>'
  }
+ if(k==='utility')return dySystemPanel(d,u);
  if(k==='alarms')return '<div class="dyCtrl">'+label('Event log')+row(dyBtn('Ack','Acknowledge'),dyBtn('Option','Pause on trip','holdTrip',c.holdTrip))+'<div id="dyLog"></div></div>';
- return '<div class="dyCtrl">'+label('Instrument positions')+c.instruments.map((v,i)=>dyList('meter.'+i,v,dySignalMenu(),'Meter '+(i+1))).join('')+
-  label('Trend channels')+c.traces.map((v,i)=>dyList('trace.'+i,v,dySignalMenu(),'Pen '+(i+1))).join('')+
+ return '<div class="dyCtrl">'+label('Instrument positions')+c.instruments.map((v,i)=>dyList('meter.'+i,v,dySignalMenu(u),'Meter '+(i+1))).join('')+
+  label('Trend channels')+c.traces.map((v,i)=>dyList('trace.'+i,v,dySignalMenu(u),'Pen '+(i+1))).join('')+
   help('Each unit has its own display and controls. Save them to the sandbox design using Save controls & exit.')+'</div>'
 }

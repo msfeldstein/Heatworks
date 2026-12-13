@@ -13,10 +13,10 @@ function dyGroup(sim,cold=false){
  return d
 }
 function dyReferences(d,sim){
- d.shared=sim.rows.reduce((m,r)=>m+(r.on?r.point.net:0),0)-sim.total.net;
+ 
  d.fixed=sim.total.fixed;d.price=sim.price;
  d.dependencies=(sim.cycle?.unitGroups||[]).map(set=>[...set]);
- d.sharedLoad=sim.ac?.load||0;
+
  for(const u of d.units){
   const r=sim.rows.find(t=>t.id===u.id);
   const next=r&&dyPoint(r,sim.cycle);
@@ -24,19 +24,22 @@ function dyReferences(d,sim){
   if(u.isolated){if(u.enabled)dyTrip(u,r?.point?.issue||'Station boundary unavailable')}
   else{u.ref=next;u.order=r.load}
  }
+ dyConnectSteam(d,sim.cycle);dyUtilities(d,sim);dyReadPorts(d)
 }
 function dyTotal(d,dt){
  const t={net:0,aux:0,heat:0,power:0,water:0,sale:0,online:0,alarms:0,run:0,sold:0};
- let gross=0,ref=0;
+ const s=d.services;
  for(const u of d.units){
   for(const k of ['net','aux','heat','power','water','sale'])t[k]+=u.read[k];
   t.online+=+u.breaker;
   t.alarms+=Object.values(u.alarms).filter(a=>a.on&&!a.ack).length;
   t.run+=u.ref.fuel*u.read.heat/u.ref.heat+u.ref.service*u.read.power/u.ref.gross;
   if(u.ref.heatMW>0)t.sold+=u.ref.heatSales*u.read.sale/u.ref.heatMW;
-  gross+=u.read.power;ref+=u.ref.gross
+  if(u.blackout){t.net+=u.read.aux;t.aux-=u.read.aux}
  }
- const load=d.sharedLoad+Math.max(0,d.shared-d.sharedLoad)*(ref?gross/ref:0);
+ const load=s.loss+s.load+s.transfer;
+ t.unserved=(s.ac?.offline||0)+d.units.reduce((v,u)=>v+(u.blackout?u.read.aux:0),0);
+ t.loss=s.loss;t.transfer=s.transfer;t.utility=s.load;
  t.net-=load;t.aux+=load;t.run+=d.fixed;
  t.margin=t.net*d.price+t.sold-t.run;t.eff=t.heat>0?100*t.net/t.heat:0;
  d.total=t;d.energy+=t.net*dt/3600;d.heatSold+=t.sale*dt/3600;d.makeup+=t.water*dt/3600;
@@ -45,15 +48,14 @@ function dyTotal(d,dt){
 }
 function dyStep(d){
  d.ticks++;d.elapsed=d.ticks*dyDt;
+ dyReadPorts(d,dyDt);
  for(const u of d.units){
   const prior=u.tripCount;
   dyStepUnit(u,d.weather);
   if(u.tripCount!==prior&&u.config.holdTrip)d.hold=true
  }
- for(const group of d.dependencies)if(group.length>1){
-  const members=d.units.filter(u=>group.includes(u.id));
-  if(members.some(u=>u.tripped||u.isolated))for(const u of members)if(u.enabled)dyTrip(u,'Shared process interruption')
- }
+ dyMixSteam(d);dyRejectShared(d);dyNetwork(d);dyCascade(d);
+ for(const u of d.units)if(u.samples.at(-1)?.time===u.time)Object.assign(u.samples.at(-1),u.read);
  const m=dyTotal(d,dyDt);
  if(d.ticks%4===0){
   d.log.push({time:d.elapsed,...m});

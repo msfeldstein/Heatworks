@@ -43,9 +43,9 @@ function netEdge(pipe,pressure,fluid,seed){
  // branch is linear, so do not extrapolate a turbulent square root there.
  for(let j=0;j<22;j++){
   v=netLoss(pipe,q,fluid);
-  const loss=v.drop+lift-v.pump;
+  const loss=v.drop+lift*(q/(pipe.ref||1))**2*(pipe.sag??.24);
   if(!target){q=0;break}
-  if(Math.abs(loss-target)<1e-10*Math.max(1,target))break;
+  if(Math.abs(loss-target)<1e-11*target)break;
   if(!(loss>0))return null;
   const ratio=target/loss;
   const q2=q*(v.re<=2000&&lift===0&&!(pipe.k||pipe.open<1)?ratio:Math.sqrt(ratio));
@@ -55,7 +55,7 @@ function netEdge(pipe,pressure,fluid,seed){
  v=netLoss(pipe,q,fluid);
  const step=Math.max(1e-5,q*.00002);
  const next=netLoss(pipe,q+step,fluid);
- const derivative=Math.max(1e-10,(next.drop-v.drop+v.pump-next.pump)/step);
+ const derivative=Math.max(1e-10,(next.drop-v.drop)/step+lift*(2*q+step)*(pipe.sag??.24)/(pipe.ref||1)**2);
  return {...v,m:Math.sign(dp)*q,slope:1/derivative,closed:false}
 }
 function netMix(nodes,edges,flows,external,fluid){

@@ -1,0 +1,34 @@
+clean();replace(northbank());choose('page','units');choose('pxEnter');choose('pxImport');enter('px.import',3);choose('pxImport');
+const mainC=model.processNet.nodes.find(t=>t.kind==='cond'&&t.unit===1),otherC=model.processNet.nodes.find(t=>t.kind==='cond'&&t.unit===3);
+enter('px.pick',mainC.id);enter('px.cond',otherC.id);choose('pxShareCond');choose('pxExit');
+const original=JSON.stringify(model);
+choose('stationStart');choose('dyOpen');choose('dyTab','utility');const hot=S.stationLive.dynamic;
+check(hot.sinks.length===1&&hot.units[2].passiveSink,'linked exhaust reading');
+enter('dy.unit',3);choose('dyTab','loop');enter('dy.loop','admit');choose('dyMode','manual');enter('dy.pid.value',72);
+for(let j=0;j<4;j++)choose('dyStep');
+check(near(hot.units[2].read.cond,hot.units[0].read.cond)&&hot.units[0].read.cond<8.29&&!hot.units[2].read.cw,'one live vacuum');
+choose('dyTab','utility');await shot(456);choose('dyExit');
+check(JSON.stringify(model)===original,'unchanged shared condenser');act('undo');
+choose('pxEnter');choose('pxJoin','steam');choose('pxJoin','water');choose('pxExit');
+choose('stationStart');choose('dyOpen');
+const sim=S.stationLive,d=sim.dynamic;
+enter('dy.unit',3);choose('dyTab','loop');enter('dy.loop','admit');choose('dyMode','manual');enter('dy.pid.value',72);
+for(let j=0;j<16;j++)choose('dyStep');
+const a=d.units[0],b=d.units[2];check(near(a.read.cross,-b.read.cross)&&near(a.read.liquidTie,b.read.cross)&&a.read.cross>13,'crossover transfer');
+choose('dyTab','utility');await shot(457);
+choose('dyTab','plant');choose('dyNew','cold');const cold=sim.dynamic;
+choose('dyStart');choose('dyDesk');await pause(400);
+check(projection.stationFx?.units.length===3,'three additional units');
+const shaft=slot=>{
+ const peer=projection.stationFx.units.find(it=>it.slot===slot);
+ for(let i=0;i<peer.rows.length;i+=6)if(peer.rows[i+5]===15)return peer.rows[i+2];
+ throw Error('missing shaft')
+};
+check(near(shaft(0),0),'stopped peer shaft');
+enter('dy.unit',1);choose('dyDesk');choose('dyStart');choose('dyDesk');enter('dy.unit',3);
+for(let i=0;i<960;i++)dyStep(cold);
+choose('dyStep');await pause(350);check(near(shaft(0),15)&&near(shaft(1),0),'peer starter propagation');
+choose('dyDesk');choose('dyTrip');for(let i=0;i<360;i++)dyStep(cold);choose('dyStep');
+check(shaft(0)>2&&shaft(0)<14&&near(shaft(1),0),'peer shaft coasts without mesh rebuild');
+choose('dyDesk');await shot(458);choose('dyExit');
+clean();log('DYNAMIC CROSSOVERS DONE');

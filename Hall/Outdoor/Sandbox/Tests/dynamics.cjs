@@ -98,6 +98,97 @@ let hunting,settled;
  const f=solvePlant(b),d=dyGroup(f);dyTrip(d.units.find(u=>u.id===1),'test');
  dyStep(d);check(d.total.online===2&&d.units.find(u=>u.id===3).tripped,'shared process trip')
 }
+{
+ const b=northbank();run(b);b.headers=utilityReady(b);b.stationGrid=acLayout(b);run(b);const f=fleetCreate(b);fleetRates(f);const d=dyGroup(f);
+ const original=JSON.stringify(b),grid=JSON.stringify(f.stationGrid);
+ const s=d.services;
+ near(d.total.net,f.total.net,.00001);near(d.total.net,s.ac.exported,.00001);
+ for(const share of [.0003,.001,.005,.01,.02,.05,.1,.35,.5,.8,1]){
+  const rows=f.rows.map(r=>({...r,point:{...r.point,loop:{...r.point.loop,flow:r.point.loop.flow*share}}}));
+  const n=headerReading(f.headers,rows);check(n.ok,'pump startup '+share+' '+n.error);
+  near(n.demand,f.network.demand*share);
+  const q=n.ports.filter(p=>p.kind==='tower').reduce((sum,t)=>sum+t.reading.external,0);
+  near(q/997,n.demand,1e-6);
+  near(n.pump,n.routes.reduce((m,e)=>m+Math.max(0,e.reading.pump)*Math.abs(e.reading.m)/997/e.eta/1000,0))
+ }
+ dyOperate(d,'breaker',8);
+ check(d.total.online===3&&d.total.unserved>5&&d.units[2].blackout,'local trip');
+ near(d.total.net,s.ac.exported,.00001);near(d.units[2].read.bus,0);
+ check(d.units[2].tripped&&!dyStart(d.units[2]),'dead island');
+ dyOperate(d,'breaker',8);sample(d,1);
+ check(!d.units[2].blackout&&d.units[2].tripped,'recovered auxiliary bus');
+ const c=dyGroup(f,true);
+ for(const u of c.units)dyStart(u);
+ sample(c,1);check(c.total.transfer>0&&c.total.net<0,'cooling pump startup from grid');
+ sample(c,400);check(c.total.online===4,'cold multistation');
+ const h=dyGroup(f),u=h.units[0],supply=h.services;
+ dyOperate(h,'line',11);sample(h,1);check(u.read.cwFlow===0&&u.read.cond>15&&u.breaker,'loss of flow before trip');
+ dyOperate(h,'line',11);sample(h,1);check(u.read.cwFlow>40&&u.breaker,'recover flow');sample(h,20);
+ check(h.total.online===4&&supply.cw.pump>0&&supply.cw.massError<1e-4,'recover capacity');
+ dyOperate(h,'breaker',13);check(h.total.transfer===0&&h.total.online===4,'motor interruption');
+ sample(h,10);check(h.units.every(p=>p.tripped&&p.reason==='Vacuum lost'),'condenser trip cascade');
+ check(JSON.stringify(f.stationGrid)===grid&&JSON.stringify(b)===original,'no design or reference changes')
+}
+{
+ const b=northbank();run(b);b.headers=utilityReady(b);b.stationGrid=acLayout(b);run(b);const f=fleetCreate(b);fleetRates(f);const d=dyGroup(f);
+ const u=d.units[0],t=u.config.ports[0];
+ Object.assign(t,{tag:'VT-303',source:3,signal:'bus',lo:0,hi:120});dyResetPort(d,u,0);
+ near(u.read.tx1,d.units[2].read.bus);
+ t.bias=-.5;t.scale=.99;t.lag=4;dyResetPort(d,u,0);const ref=u.read.tx1;
+ near(ref,(d.units[2].read.bus-.5)*.99);
+ u.ports[0].frozen=true;
+ dyOperate(d,'breaker',8);sample(d,1);near(u.read.tx1,ref);
+ u.ports[0].frozen=false;sample(d,4);near(u.read.tx1,ref*Math.exp(-1),1e-6);
+ t.lo=5;dyResetPort(d,u,0);near(u.read.tx1,5);
+ const loop=u.config.loops.feed;loop.signal='tx1';
+ t.source=999;dyResetPort(d,u,0);check(u.instrumentHold&&u.ports[0].bad,'missing peer unavailable');
+ const pos=u.loops.feed.pos;sample(d,2);near(u.loops.feed.pos,pos);
+ const legacy=dyScheme();delete legacy.ports;check(dyValid(legacy),'legacy channel settings');
+ const invalid=dyScheme();invalid.ports[0].signal='tx1';check(!dyValid(invalid),'no circular references');
+ invalid.ports[0].signal='level';invalid.ports[0].tag='<img>';check(!dyValid(invalid),'invalid tag')
+}
+{
+ const d=dyGroup(solvePlant(lakeshore())),u=d.units[0];
+ const rule={enabled:true,tag:'level',op:'gt',limit:45,reset:2,delay:2,action:'hold',value:100,join:'and',other:'cond',compare:'lt',threshold:10,latch:true};
+ u.config.rules=[rule];check(dyValid(u.config),'combined rule');sample(d,1);check(!u.logic[0].active,'time delay');
+ sample(d,1);check(u.logic[0].active&&u.logic[0].holding,'AND activates');
+ rule.threshold=1;sample(d,1);check(!u.logic[0].holding&&u.logic[0].active,'latched');
+ rule.latch=false;sample(d,1);check(!u.logic[0].active,'unlatch');
+ rule.join='or';sample(d,2);check(u.logic[0].active,'OR activates');
+ rule.compare='bad';check(!dyValid(u.config),'predicate bounds')
+}
+{
+ const b=northbank();run(b);b.processNet=pxPlan(b,1);b.processNet=pxPlan(b,3);
+const g=b.processNet;const one=g.nodes.find(t=>t.unit===1&&t.kind==='cond'),two=g.nodes.find(t=>t.unit===3&&t.kind==='cond');pxCondenserTie(g,one,two);
+ const f=solvePlant(b),d=dyGroup(f),x=d.units[0],y=d.units[2];
+ check(d.sinks.length===1&&y.passiveSink,'common condenser');
+ near(x.read.cond,y.read.cond);near(y.read.cw,0);
+ sample(d,100);near(f.total.net,d.total.net);near(f.cycle.reject,x.read.reject);
+ const before=x.read.cond;
+ y.config.loops.admit.manual=true;y.config.loops.admit.value=72;
+ sample(d,4);check(x.read.cond<before-.01,'remote load changed vacuum');
+ near(x.read.cond,y.read.cond);near(y.read.cwFlow,0);
+ x.banks.cool[0].units[0].trip=true;sample(d,12);
+ check(x.tripped&&y.tripped&&d.total.online===2,'shared vacuum failure')
+}
+for(const returns of [true,false]){
+ const b=northbank();run(b);b.processNet=pxPlan(b,1);b.processNet=pxPlan(b,3);
+const g=b.processNet;pxJoin(g,unitEntries(b),'steam');if(returns)pxJoin(g,unitEntries(b),'water');
+ const f=solvePlant(b),d=dyGroup(f),x=d.units[0],y=d.units[2];
+ check(d.steamLinks[0].liquid===returns,'return topology');
+ sample(d,60);near(d.total.net,f.total.net,.00001);
+ y.config.loops.admit.manual=true;y.config.loops.admit.value=72;
+ for(let j=0;j<36;j++){
+  sample(d,1);
+  near(x.read.cross+y.read.cross,0);
+  near(x.read.crossHeat+y.read.crossHeat,0);
+  near(x.read.liquidTie,returns?-x.read.cross:0);near(y.read.liquidTie,returns?-y.read.cross:0);
+  near(x.exchanged+y.exchanged,0);
+  near(x.totalMass+y.totalMass,[x,y].reduce((v,u)=>v+u.liquid+u.vapor+u.returning+u.well,0),1e-6)
+ }
+ check(x.read.cross>1&&y.read.cross< -1,'valve redistributes steam');
+ check(returns?x.exchanged===0:x.exchanged>1,'station mass accounting')
+}
 check(maxMass<1e-6&&maxEnergy<1e-6,'inventory balance '+maxMass+' '+maxEnergy);
 return {profiles,assertions,steps,maxMass,maxEnergy,maxWarm,maxLoad,hunting,settled}
 `);
