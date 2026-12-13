@@ -1,5 +1,5 @@
 {
-  "productionSHA256": "054df74ad1d0f4cd9b6cddc37d0b8e557b6d67350111d6988502c78d72d5ecda",
+  "productionSHA256": "a5e9cbae824fa6f1446aae0ccb21a14b4936a96e3f65ddca5ebd6ab1816765ef",
   "readOnlyDraft": false,
   "checks": {
     "test_navigation.cjs": {
@@ -47,14 +47,14 @@
     "test_process.cjs": {
       "exit": 0,
       "output": [
-        "Riverbend No. 1 11 symbols 15 lines 4 ms",
-        "Twin flow 14 symbols 20 lines 6 ms",
+        "Riverbend No. 1 11 symbols 15 lines 6 ms",
+        "Twin flow 14 symbols 20 lines 10 ms",
         "Nuclear steam 11 symbols 15 lines 1 ms",
         "Combined cycle 11 symbols 15 lines 1 ms",
         "Geothermal flash 9 symbols 12 lines 0 ms",
         "Riverbend No. 1 11 symbols 16 lines 1 ms",
-        "Large custom train layout 118 symbols 234 lines 28 ms",
-        "Large custom train layout 160 symbols 234 lines 22 ms",
+        "Large custom train layout 118 symbols 234 lines 44 ms",
+        "Large custom train layout 160 symbols 234 lines 34 ms",
         "Missing main pipe 11 symbols 14 lines 1 ms"
       ]
     },
@@ -116,6 +116,18 @@
         "  \"saturatedBoreMM\": 130.28091036930766,",
         "  \"superheatedBoreMM\": 114.70309959626903",
         "}"
+      ]
+    },
+    "Sandbox/Tests/balance.cjs": {
+      "exit": 0,
+      "output": [
+        "PASS pressure, elevation, valve sweep, isolated and reverse paths, parallel pumps, source mixing, 30 meshed circuits"
+      ]
+    },
+    "Sandbox/Tests/manifold.cjs": {
+      "exit": 0,
+      "output": [
+        "{\"count\":81,\"MW\":20.45078244989643,\"net\":1275.9780532465925,\"energyKW\":0.000030997143767308444,\"massKgS\":0.000002580147224762186}"
       ]
     },
     "Sandbox/Tests/driving.cjs": {

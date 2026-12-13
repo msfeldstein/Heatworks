@@ -12,6 +12,8 @@ In progress. [Controls and test evidence](PlantDesigner.md). The interactive CAD
 
 ## 0.3 · Connected Systems
 
+In progress. [Controls, assumptions and verification](ConnectedSystems.md). Active-unit P&ID editing and station cooling transfer are integrated.
+
 - [ ] Flow network. Multiple boilers and shared headers, cross-connected pumps, shared towers, condensers and feed systems, LP groups, selectable stage bleeds, series and parallel heaters, separate drains and condensate, isolation and bypass, process steam and district heating. Allow incomplete, failed and unconventional models. Conserve mass, energy and pressure across unit boundaries.
 - [ ] Electrical and editing. Shared buses and auxiliary loads. P&ID and 3D construction edit the same connections and parts. Keep identities stable through duplication, undo, saving and unit switching. Diagnose dead ends, conflicting boundaries and solution failures.
 

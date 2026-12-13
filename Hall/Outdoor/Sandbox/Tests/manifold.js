@@ -1,0 +1,22 @@
+clean();replace(northbank());choose('page','units');choose('cwPanel');choose('cwAuto');choose('campusFit');
+const full=JSON.stringify(model),r=stationReport(model);
+check(r.network.ok&&r.totals.ready===4&&near(r.totals.net+r.network.pump,1296.42884,.01),'shared transfer house demand');
+check(rig.children.some(t=>t.name==='Circulating water transfer'),'paired transfer geometry');
+layout('transfers');await shot(423);
+enter('cw.pick',11);choose('cwValve');const one=stationReport(model);
+check(one.totals.ready===3&&one.network.blocked.has(1),'isolate first condenser');
+layout('closed branch');await shot(424);
+choose('cwValve');enter('cw.head',25);check(model.headers.lines[1].head===25,'pump head edit');act('undo');check(JSON.stringify(model)===full,'header undo');
+enter('cw.pick',9);enter('cw.x',-302);enter('cw.z',145);choose('cwAim');S.layerDirty=true;await shot(425);
+check(model.headers.nodes.at(-1).x===-302,'relocate manifold');act('undo');act('undo');
+enter('cw.new','wye');choose('cwAdd');const id=S.tie;
+enter('cw.to',9);choose('cwLink');check(model.headers.lines.at(-1).a===id,'add branch');
+choose('cwRemove');enter('cw.pick',id);choose('cwRemove');
+check(model.headers.nodes.length===9&&model.headers.lines.length===8,'detach branch');
+choose('cwExit');choose('unitFocus',2);check(model.headers.lines.length===8&&validBay(model),'swap editing unit');
+const prior=JSON.stringify(model);
+choose('stationStart');await pause(460);
+const sim=S.stationLive;check(sim.total.online===4&&near(sim.total.net,r.totals.net),'trial includes shared cooling');await shot(426);
+choose('stationExit');check(JSON.stringify(model)===prior,'exit dispatch preserves station headers');
+choose('page','units');choose('cwPanel');choose('cwDelete');check(!model.headers,'remove headers');act('undo');check(JSON.stringify(model)===prior,'restore network');
+clean();log('MANIFOLD DONE')
