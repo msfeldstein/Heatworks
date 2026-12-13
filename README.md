@@ -28,6 +28,13 @@ Use a short checkout path. Install Unreal Engine 5.9, Visual Studio with the Gam
 2. Use **Play Outdoor.cmd** for subsequent launches. Rebuild after source changes.
 3. For standalone packaging, close the editor and run `python Hall/windows_release.py build`, followed by `python Hall/windows_release.py package`. Look under Releases for the staged game.
 
+## Build from source on macOS
+
+Requires macOS 13+ with Xcode Command Line Tools (`clang++`) and Python 3. Unreal Engine and Zig are not required (`Mac/build_wasm.py` uses `zig` if available, or falls back to Apple `clang++ --target=wasm32-unknown-unknown` with a built-in freestanding WASM linker).
+
+1. Run **Build Outdoor Mac.command** (or `bash Mac/build_mac.sh`) from the checkout root. It compiles the C++ solver to WebAssembly, bundles the local controls and builds the native Metal + WKWebView + AVAudioEngine host (`Heatworks.app`).
+2. Use **Play Outdoor Mac.command** (or `open Heatworks.app`) for subsequent launches. Rebuild after source changes.
+
 To run the model tests separately, install Node.js 24 and use the following in PowerShell from the checkout root. The suite uses bundled station examples and writes a new Checks.json.
 
 ```powershell

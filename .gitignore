@@ -44,3 +44,10 @@ __pycache__/
 /Hall/Content/Controls/*.html
 /Hall/Outdoor/Views/
 /Cycle Lab.html
+# macOS native build outputs
+/Heatworks.app/
+/Mac/.build/
+*.air
+*.metallib
+.DS_Store
+/Heatworks_Mac_Demo.mp4
