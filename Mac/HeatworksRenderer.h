@@ -14,6 +14,9 @@
 - (NSString*)surveyBase64;
 - (CGImageRef)copyLastMetalFrameCGImage;
 - (void)enableFrameCapture:(BOOL)enabled;
+- (void)enableBenchmark:(BOOL)enabled;
+- (void)printBenchmarkSummary:(NSString*)label;
+- (void)renderOffscreenIfIdle;
 - (void)shutdown;
 
 @end

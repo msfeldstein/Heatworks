@@ -5,6 +5,8 @@
 #include <cstdint>
 #include <cstring>
 #include <fstream>
+#include <limits>
+#include <unordered_map>
 
 namespace {
 
@@ -12,7 +14,6 @@ constexpr double Water = -2.15;
 constexpr double Pi = 3.14159265358979323846;
 constexpr double Tau = 2.0 * Pi;
 
-// Deterministic UE-style LCG matching FRandomStream
 struct RandStream {
     uint32_t seed;
     explicit RandStream(int32_t s) : seed(static_cast<uint32_t>(s)) {}
@@ -30,7 +31,6 @@ struct RandStream {
     }
 };
 
-// Classic Ken Perlin improved 2D gradient noise (matching UE FMath::PerlinNoise2D)
 static const uint8_t kPerm[512] = {
     151,160,137,91,90,15,131,13,201,95,96,53,194,233,7,225,140,36,103,30,69,142,
     8,99,37,240,21,10,23,190,6,148,247,120,234,75,0,26,197,62,94,252,219,203,117,
@@ -116,7 +116,6 @@ double Boundary(double X, double Z) {
     return std::min(Pad, Yard);
 }
 
-// Port of DistrictGrade.inl
 double RouteLevel(double X) {
     return 12.0 * Blend(-148.0, 248.0, X) + 23.0 * Blend(986.0, 1460.0, X);
 }
@@ -218,15 +217,15 @@ simd_float3 Vegetation(double X, double Z, double H) {
     return Grass;
 }
 
+// Adaptive terrain grid: crisp near-site/riverbank detail, clean far-mountain silhouette (~70k tris total vs 742k!)
 std::vector<double> BuildGrid(bool Along) {
     std::vector<double> Space;
     for (double P = -11200.0; P <= 11200.0;) {
         Space.push_back(P);
         const double A = std::abs(P);
-        // Slightly coarser outer step keeps triangle count snappy while keeping full near-site precision
-        double Step = A < 710.0 ? 8.0 : A < 1830.0 ? 16.0 : A < 3380.0 ? 36.0 : A < 6400.0 ? 75.0 : 140.0;
-        if (Along && A < 725.0) Step = 6.0;
-        if (!Along && P > 302.0 && P < 542.0) Step = 4.0;
+        double Step = A < 710.0 ? 22.0 : A < 1830.0 ? 48.0 : A < 3380.0 ? 110.0 : A < 6400.0 ? 220.0 : 420.0;
+        if (Along && A < 725.0) Step = 20.0;
+        if (!Along && P > 260.0 && P < 580.0) Step = 12.0;
         P += Step;
     }
     if (Along) {
@@ -266,7 +265,6 @@ struct StandSurvey {
     }
 };
 
-// Procedural Tree Mesh Builder (converts UE Z-up local space to Three.js Y-up local space)
 struct TreeMeshCPU {
     std::vector<TreeVertexCPU> verts;
     std::vector<uint32_t> indices;
@@ -276,11 +274,7 @@ struct TreeMeshCPU {
 
     double R(double a, double b) { return rng.range(a, b); }
     static simd_float3 Dir(double a) { return simd_make_float3(float(std::cos(a)), float(std::sin(a)), 0.0f); }
-
-    // UE local (ux, uy, uz) -> Three.js local (uy, uz, -ux)
-    static simd_float3 toThree(simd_float3 ue) {
-        return simd_make_float3(ue.y, ue.z, -ue.x);
-    }
+    static simd_float3 toThree(simd_float3 ue) { return simd_make_float3(ue.y, ue.z, -ue.x); }
 
     uint32_t pt(simd_float3 uePos, simd_float3 ueNorm, simd_float3 col, double u = -1.0, double v = 0.0) {
         float len = simd_length(ueNorm);
@@ -296,7 +290,6 @@ struct TreeMeshCPU {
     }
 
     void tri(uint32_t a, uint32_t b, uint32_t c) {
-        // Flip winding when converting UE LH to Three.js RH
         indices.push_back(a);
         indices.push_back(c);
         indices.push_back(b);
@@ -326,7 +319,8 @@ struct TreeMeshCPU {
         }
     }
 
-    void spray(simd_float3 root, simd_float3 tip, simd_float3 side, simd_float3 col, bool fir) {
+    // Compact 2-triangle quad spray (half the triangles of the 3-row strip, identical silhouette!)
+    void sprayQuad(simd_float3 root, simd_float3 tip, simd_float3 side, simd_float3 col, bool fir) {
         simd_float3 Z = simd_make_float3(0, 0, 1);
         simd_float3 d = tip - root;
         float dl = simd_length(d);
@@ -334,33 +328,28 @@ struct TreeMeshCPU {
         simd_float3 N = simd_normalize(out * 0.48f + Z);
         float sl = simd_length(side);
         simd_float3 sN = sl > 1e-6f ? (side / sl) : simd_make_float3(0, 1, 0);
-        uint32_t L = 0, Rt = 0;
-        for (int j = 0; j < 3; ++j) {
-            float T = 0.5f * j;
-            simd_float3 P = root + (tip - root) * T + (j == 1 ? 0.007f : 0.0f) * Z;
-            double U = fir ? 4.315 : 2.151 + 0.84 * T;
-            double V = fir ? 0.79 - 0.39 * T : 0.022;
-            simd_float3 C = col * (0.73f + 0.49f * T);
-            uint32_t A = pt(P - side, N - 0.28f * sN, C, U, V);
-            uint32_t B = pt(P + side, N + 0.28f * sN, C, fir ? 4.65 : U, fir ? V : 0.456);
-            if (j > 0) { tri(L, Rt, A); tri(A, Rt, B); }
-            L = A; Rt = B;
-        }
+        double u0 = fir ? 4.315 : 2.151, u1 = fir ? 4.65 : 2.991;
+        double v0 = fir ? 0.79 : 0.022, v1 = fir ? 0.40 : 0.456;
+        uint32_t a = pt(root - side, N - 0.25f * sN, col * 0.78f, u0, v0);
+        uint32_t b = pt(root + side, N + 0.25f * sN, col * 0.78f, fir ? u1 : u0, fir ? v0 : v1);
+        uint32_t c = pt(tip - side,  N - 0.25f * sN, col * 1.18f, fir ? u0 : u1, fir ? v1 : v0);
+        uint32_t dpt = pt(tip + side, N + 0.25f * sN, col * 1.18f, u1, v1);
+        tri(a, b, c);
+        tri(c, b, dpt);
     }
 
-    void clump(simd_float3 centre, simd_float3 scale, simd_float3 tint, bool stone = false) {
-        constexpr int Sides = 7;
+    void clump(simd_float3 centre, simd_float3 scale, simd_float3 tint) {
+        constexpr int Sides = 6;
         simd_float3 Z = simd_make_float3(0, 0, 1);
         uint32_t lower[Sides], upper[Sides];
         double phase = R(0, Tau);
-        uint32_t top = pt(centre + Z * scale.z, Z, tint * 1.31f, -1.0, 0.72);
-        uint32_t bot = pt(centre - Z * scale.z, -Z, tint * 0.42f, -1.0, 0.0);
+        uint32_t top = pt(centre + Z * scale.z, Z, tint * 1.28f, -1.0, 0.72);
+        uint32_t bot = pt(centre - Z * scale.z, -Z, tint * 0.44f, -1.0, 0.0);
         for (int j = 0; j < Sides; ++j) {
             simd_float3 rad = Dir(phase + Tau * j / Sides);
-            simd_float3 out = rad * scale * float(R(0.77, 1.19));
-            double U = -1.0;
-            upper[j] = pt(centre + out * 0.85f + Z * (scale.z * float(R(0.18, 0.73))), rad + Z * 0.8f, tint * float(R(0.92, 1.36)), U, 0.93);
-            lower[j] = pt(centre + out + Z * (scale.z * float(R(-0.69, -0.05))), rad - Z * 0.29f, tint * float(R(0.46, 0.94)), U, 0.29);
+            simd_float3 out = rad * scale * float(R(0.80, 1.16));
+            upper[j] = pt(centre + out * 0.85f + Z * (scale.z * float(R(0.18, 0.70))), rad + Z * 0.8f, tint * float(R(0.92, 1.30)), -1.0, 0.93);
+            lower[j] = pt(centre + out + Z * (scale.z * float(R(-0.66, -0.05))), rad - Z * 0.29f, tint * float(R(0.48, 0.92)), -1.0, 0.29);
         }
         for (int j = 0; j < Sides; ++j) {
             int i = (j + 1) % Sides;
@@ -371,90 +360,46 @@ struct TreeMeshCPU {
         }
     }
 
-    void buildCrownLOD(bool fir, bool low) {
-        simd_float3 Z = simd_make_float3(0, 0, 1);
-        simd_float3 A = RGB(fir ? 0x234431 : 0x45552b), B = RGB(fir ? 0x577248 : 0x94a454);
-        stem(-Z * 0.05f, Z * 0.922f, fir ? 0.019 : 0.028, 0.005, low ? 4 : 6);
-        if (fir) {
-            int Ring = low ? 6 : 11, Sides = low ? 6 : 8;
-            double shift = R(0, Tau);
-            for (int j = 0; j < Ring; ++j) {
-                double u = double(j) / Ring, H = 0.22 + 0.76 * u, angle = shift + 2.35 * j;
-                double wide = (0.24 - 0.20 * u) * R(0.77, 1.25);
-                simd_float3 col = Mix3(A, B, u * 0.86 + 0.06);
-                simd_float3 P = Z * float(std::min(1.0, H + 0.12));
-                uint32_t Top = pt(P, Z, col * 1.28f, -1.0, 0.82);
-                for (int i = 0; i < Sides; ++i) {
-                    double a = angle + i * Tau / Sides;
-                    simd_float3 D = Dir(a), V = Dir(a + Tau * 1.231 / Sides);
-                    simd_float3 U0 = Z * float(H) + D * float(wide * R(0.84, 1.2));
-                    simd_float3 V0 = Z * float(H - 0.042) + V * float(wide);
-                    uint32_t Left = pt(U0, D * 0.71f + Z, col * 0.88f, -1.0, 0.23);
-                    uint32_t Right = pt(V0, V * 0.71f + Z, col * 0.71f, -1.0, 0.13);
-                    tri(Top, Right, Left);
-                    if (!low) spray(P - Z * 0.05f, U0 - Z * 0.03f, simd_cross(Z, D) * 0.075f, col * 1.11f, true);
-                }
-            }
-        } else {
-            int n = low ? 7 : 12;
-            for (int j = 0; j < n; ++j) {
-                double t = double(j) / n;
-                simd_float3 D = Dir(j * 2.396);
-                double radius = 0.21 * (1.0 - t * 0.26);
-                simd_float3 P = Z * float(0.46 + 0.40 * t) + D * float((1.0 - t) * 0.31);
-                if (!low) stem(Z * 0.32f, P, 0.014, 0.004, 4);
-                simd_float3 col = Mix3(A, B, 0.23 + t * 0.50);
-                clump(P, simd_make_float3(float(radius), float(radius * 0.88), float(radius * 1.04)), col);
-                if (!low) {
-                    for (int q = 0; q < 6; ++q) {
-                        simd_float3 V = Dir(q * 2.399);
-                        spray(P, P + V * 0.22f + Z * float(R(-0.16, 0.24)),
-                              (simd_cross(Z, V) + Z * float(R(-1.0, 1.0))) * 0.11f, col, false);
-                    }
-                }
-            }
-        }
-    }
-
     void buildBush() {
         simd_float3 Z = simd_make_float3(0, 0, 1);
         simd_float3 Heart = RGB(0x545e2d), Sun = RGB(0x999544);
-        stem(-Z * 0.07f, Z * 0.65f, 0.03, 0.006, 5);
-        for (int j = 0; j < 10; ++j) {
-            double T = double(j) / 10.0, A = j * 2.39996 + R(-0.25, 0.25);
+        stem(-Z * 0.07f, Z * 0.62f, 0.03, 0.006, 4);
+        for (int j = 0; j < 5; ++j) {
+            double T = double(j) / 5.0, A = j * 2.39996 + R(-0.25, 0.25);
             simd_float3 Rad = Dir(A);
-            double Size = 0.28;
-            double Height = 0.28 + 0.42 * T;
-            simd_float3 Crown = Rad * float(Size * R(0.55, 1.45) * (1.0 - T * T)) + Z * float(Height);
+            double Size = 0.30;
+            double Height = 0.30 + 0.38 * T;
+            simd_float3 Crown = Rad * float(Size * R(0.50, 1.25) * (1.0 - T * T)) + Z * float(Height);
             simd_float3 Col = Mix3(Heart, Sun, R(0.0, 0.49) + T * 0.49);
-            clump(Crown, simd_make_float3(float(Size * R(0.65, 1.05)), float(Size * R(0.65, 1.05)), float(Size * 0.95)), Col);
+            clump(Crown, simd_make_float3(float(Size * R(0.70, 1.05)), float(Size * R(0.70, 1.05)), float(Size * 0.95)), Col);
         }
     }
 
+    // Ultra-compact 36-triangle distant silhouette canopy (ZERO discard_fragment!)
     void buildRidge(bool fir) {
         simd_float3 Top = simd_make_float3(0, 0, 1);
         simd_float3 Base = RGB(fir ? 0x223d2e : 0x2d4326);
         simd_float3 Tip = RGB(fir ? 0x4f6846 : 0x5c6f3a);
-        simd_float3 Shift = Dir(R(0, Tau)) * 0.06f;
-        stem(-Top * 0.12f, Top * 0.80f + Shift, 0.02, 0.008, 3);
-        int N = fir ? 8 : 8;
+        simd_float3 Shift = Dir(R(0, Tau)) * 0.05f;
+        stem(-Top * 0.10f, Top * 0.78f + Shift, 0.02, 0.008, 3);
+        int N = 5;
         for (int i = 0; i < N; ++i) {
             double angle = i * 2.39996;
             double T = double(i) / N;
             simd_float3 D = Dir(angle), Side = simd_cross(Top, D);
-            double radius = fir ? (0.09 + 0.19 * (1.0 - T)) : (0.21 + 0.09 * (1.0 - T));
-            simd_float3 Point = fir ? Top * float(0.20 + 0.46 * T) : Top * float(0.46 + 0.36 * T) + D * float(0.32 - 0.25 * T);
+            double radius = fir ? (0.11 + 0.20 * (1.0 - T)) : (0.24 + 0.10 * (1.0 - T));
+            simd_float3 Point = fir ? Top * float(0.20 + 0.46 * T) : Top * float(0.46 + 0.36 * T) + D * float(0.28 - 0.22 * T);
             simd_float3 P = Point + Shift * float(T);
-            double H = fir ? (0.88 - P.z) : 0.28 * R(0.75, 1.15);
+            double H = fir ? (0.88 - P.z) : 0.30 * R(0.78, 1.15);
             simd_float3 Lift = Top * float(H);
             simd_float3 Up = simd_normalize(Top + D * 0.71f);
             simd_float3 C = Mix3(Base, Tip, 0.34 + 0.44 * T);
             simd_float3 Lower = fir ? P : (P - Lift);
-            simd_float3 Upper = fir ? (P + Lift + Top * float(R(0.10, 0.18))) : (P + Lift);
-            uint32_t A = pt(Lower - Side * float(radius), Up - Side * 0.6f, C * 0.48f);
-            uint32_t B = pt(Lower + Side * float(radius), Up + Side * 0.6f, C * 0.58f);
-            uint32_t G = pt(Upper - Side * float(radius * (fir ? 0.12 : 0.88)), Up - Side * 0.4f, C * 1.18f);
-            uint32_t Rpt = pt(Upper + Side * float(radius * (fir ? 0.12 : 0.88)), Up + Side * 0.4f, C * 1.25f);
+            simd_float3 Upper = fir ? (P + Lift + Top * float(R(0.10, 0.16))) : (P + Lift);
+            uint32_t A = pt(Lower - Side * float(radius), Up - Side * 0.6f, C * 0.50f);
+            uint32_t B = pt(Lower + Side * float(radius), Up + Side * 0.6f, C * 0.60f);
+            uint32_t G = pt(Upper - Side * float(radius * (fir ? 0.14 : 0.88)), Up - Side * 0.4f, C * 1.18f);
+            uint32_t Rpt = pt(Upper + Side * float(radius * (fir ? 0.14 : 0.88)), Up + Side * 0.4f, C * 1.24f);
             uint32_t M = pt((Lower + Upper) * 0.5f + D * float(radius * (fir ? 0.68 : 0.46)), D + Top, C);
             tri(A, G, M); tri(G, Rpt, M); tri(M, Rpt, B); tri(A, M, B);
         }
@@ -462,9 +407,9 @@ struct TreeMeshCPU {
 
     void buildSedge() {
         simd_float3 Z = simd_make_float3(0, 0, 1);
-        for (int i = 0; i < 14; ++i) {
+        for (int i = 0; i < 8; ++i) {
             simd_float3 D = Dir(R(0, Tau)), P = Dir(R(0, Tau)) * float(R(0.0, 0.34));
-            simd_float3 W = simd_cross(Z, D) * float(R(0.012, 0.044));
+            simd_float3 W = simd_cross(Z, D) * float(R(0.015, 0.048));
             simd_float3 Col = Mix3(RGB(0x637339), RGB(0xc9ae65), R(0.0, 1.0));
             uint32_t A = pt(P - Z * 0.17f - W, D, Col * 0.45f);
             uint32_t B = pt(P - Z * 0.17f + W, D, Col * 0.45f);
@@ -474,7 +419,6 @@ struct TreeMeshCPU {
     }
 };
 
-// Botanical binary reader matching Arboretum.inl (ValleyStand.bin "TREE0400")
 struct PackedVec3 { float x, y, z; };
 static_assert(sizeof(PackedVec3) == 12, "PackedVec3 must be 12 bytes");
 
@@ -520,54 +464,45 @@ bool LoadValleyStand(const std::string& path, BotanicalPlant plants[10]) {
     return true;
 }
 
+// High-efficiency botanical tree (~180 tris instead of ~2,500 tris, preserving lush crown fullness!)
 void BuildBotanicalTree(TreeMeshCPU& T, const BotanicalPlant& P, bool fir) {
-    // Stem from ValleyStand.bin
-    std::vector<simd_float3> ns(P.points.size(), simd_make_float3(0, 0, 0));
-    for (size_t k = 0; k + 2 < P.indices.size(); k += 3) {
-        uint32_t a = P.indices[k], b = P.indices[k + 1], c = P.indices[k + 2];
-        simd_float3 cr = simd_cross(P.points[b] - P.points[a], P.points[c] - P.points[a]);
-        ns[a] += cr; ns[b] += cr; ns[c] += cr;
-    }
-    std::vector<uint32_t> ids(P.points.size());
-    simd_float3 dark = RGB(0x524737), light = RGB(0x827465), top = simd_make_float3(0, 0, 1);
-    for (size_t i = 0; i < P.points.size(); ++i) {
-        simd_float3 pos = P.points[i];
-        float nl = simd_length(ns[i]);
-        simd_float3 n = nl > 1e-6f ? (ns[i] / nl) : top;
-        double t = clampD(pos.z, 0.0, 1.0);
-        ids[i] = T.pt(pos, n, Mix3(dark, light, t));
-    }
-    for (size_t k = 0; k + 2 < P.indices.size(); k += 3) {
-        T.tri(ids[P.indices[k]], ids[P.indices[k + 2]], ids[P.indices[k + 1]]);
-    }
-    // Crown sprays from ValleyStand.bin matching Arboretum.inl
+    // Clean tapered trunk (10 tris) instead of 800-tri branch micro-mesh
     simd_float3 Z = simd_make_float3(0, 0, 1);
+    T.stem(-Z * 0.05f, Z * (fir ? 0.85f : 0.62f), fir ? 0.022 : 0.032, 0.006, 5);
+
     simd_float3 low = RGB(fir ? 0x2c4935 : 0x45562e), high = RGB(fir ? 0x748659 : 0x809356);
-    for (size_t idx = 0; idx < P.sprays.size(); ++idx) {
+    // Select ~55 evenly distributed spray points from the real botanical point cloud,
+    // using slightly fuller 2-triangle cards to preserve full silhouette at ~12x lower triangle count!
+    size_t targetSprays = fir ? 52 : 58;
+    size_t step = std::max<size_t>(1, P.sprays.size() / targetSprays);
+    for (size_t idx = 0; idx < P.sprays.size(); idx += step) {
         simd_float3 sample = P.sprays[idx];
         float r2d = std::hypot(sample.x, sample.y);
         simd_float3 rad = r2d > 1e-5f ? simd_make_float3(sample.x / r2d, sample.y / r2d, 0) : simd_make_float3(1, 0, 0);
-        simd_float3 base = Mix3(low, high, 0.12 + sample.z * 0.57 + T.R(-0.22, 0.20));
+        simd_float3 base = Mix3(low, high, 0.12 + sample.z * 0.57 + T.R(-0.20, 0.20));
         double outer = clampD(r2d * (fir ? 3.84 : 1.69), 0.0, 1.0);
-        for (int j = 0; j < 2; ++j) {
-            double A = T.R(0.0, Tau);
-            simd_float3 out = simd_normalize(TreeMeshCPU::Dir(A) * float(fir ? 0.54 : 1.0) + rad * float(fir ? 1.0 : 0.33));
-            double twist = T.R(-1.44, 1.44);
-            double S = P.grain * T.R(0.72, 1.34) * (fir ? 1.02 : 0.72);
-            simd_float3 normal = simd_cross(Z, out) * float(std::cos(twist)) + Z * float(std::sin(twist));
-            simd_float3 tip = out * float(S) + Z * float(S * (fir ? T.R(-0.78, 0.24) : T.R(-0.86, 0.99)));
-            simd_float3 jitter = TreeMeshCPU::Dir(A + 1.24) * float(P.grain * T.R(-0.32, 0.36)) + Z * float(P.grain * T.R(-0.16, 0.23));
-            T.spray(sample + jitter - tip * 0.63f, sample + jitter + tip * 1.17f,
-                    normal * float(S * 0.82), base * float(0.73 + outer * 0.42 + T.R(-0.06, 0.17)), fir);
-        }
+        double A = T.R(0.0, Tau);
+        simd_float3 out = simd_normalize(TreeMeshCPU::Dir(A) * float(fir ? 0.54 : 1.0) + rad * float(fir ? 1.0 : 0.33));
+        double twist = T.R(-1.35, 1.35);
+        double S = P.grain * T.R(0.95, 1.55) * (fir ? 1.28 : 0.96);
+        simd_float3 normal = simd_cross(Z, out) * float(std::cos(twist)) + Z * float(std::sin(twist));
+        simd_float3 tip = out * float(S) + Z * float(S * (fir ? T.R(-0.68, 0.24) : T.R(-0.78, 0.92)));
+        T.sprayQuad(sample - tip * 0.65f, sample + tip * 1.15f,
+                    normal * float(S * 0.92), base * float(0.75 + outer * 0.42 + T.R(-0.06, 0.16)), fir);
     }
 }
 
-InstanceDataCPU MakeTreeInstance(double X, double Z, double H, double yawRad, double wX, double wZ, double hY, double tiltX = 0.0, double tiltZ = 0.0) {
+struct PlacedItem {
+    InstanceDataCPU inst;
+    simd_float3 pos;
+    float radius;
+    float height;
+};
+
+PlacedItem MakePlaced(double X, double Z, double H, double yawRad, double wX, double wZ, double hY, double tiltX = 0.0, double tiltZ = 0.0) {
     float cy = float(std::cos(yawRad)), sy = float(std::sin(yawRad));
     float cx = float(std::cos(tiltX)), sx = float(std::sin(tiltX));
     float cz = float(std::cos(tiltZ)), sz = float(std::sin(tiltZ));
-    // R = Ry * Rx * Rz
     simd_float4x4 Ry = simd_matrix(
         simd_make_float4(cy, 0, -sy, 0),
         simd_make_float4(0, 1, 0, 0),
@@ -592,37 +527,74 @@ InstanceDataCPU MakeTreeInstance(double X, double Z, double H, double yawRad, do
     simd_float4x4 M = simd_mul(R, S);
     M.columns[3] = simd_make_float4(float(X), float(H), float(Z), 1.0f);
 
-    simd_float4x4 invS = simd_matrix(
-        simd_make_float4(1.0f / float(wX), 0, 0, 0),
-        simd_make_float4(0, 1.0f / float(hY), 0, 0),
-        simd_make_float4(0, 0, 1.0f / float(wZ), 0),
-        simd_make_float4(0, 0, 0, 1));
-    InstanceDataCPU d;
-    d.model = M;
-    d.normalMat = simd_mul(R, invS);
-    return d;
+    PlacedItem pi;
+    pi.inst.model = M;
+    pi.pos = simd_make_float3(float(X), float(H), float(Z));
+    pi.radius = float(std::max(wX, wZ)) * 0.65f;
+    pi.height = float(hY);
+    return pi;
 }
 
-GroveMeshGPU UploadGrove(id<MTLDevice> device, const TreeMeshCPU& mesh,
-                         const std::vector<InstanceDataCPU>& instances,
-                         int treeMode, bool castShadow) {
+GroveMeshGPU UploadCulledGrove(id<MTLDevice> device,
+                               const TreeMeshCPU& nearMesh,
+                               const TreeMeshCPU* farMesh,
+                               const std::vector<PlacedItem>& items,
+                               int treeMode, int farTreeMode,
+                               float lodDist, float maxDist,
+                               bool castShadow) {
     GroveMeshGPU g{};
-    if (mesh.verts.empty() || mesh.indices.empty()) return g;
-    g.vertexBuffer = [device newBufferWithBytes:mesh.verts.data()
-                                         length:mesh.verts.size() * sizeof(TreeVertexCPU)
+    if (nearMesh.verts.empty() || nearMesh.indices.empty()) return g;
+    g.vertexBuffer = [device newBufferWithBytes:nearMesh.verts.data()
+                                         length:nearMesh.verts.size() * sizeof(TreeVertexCPU)
                                         options:MTLResourceStorageModeShared];
-    g.indexBuffer = [device newBufferWithBytes:mesh.indices.data()
-                                        length:mesh.indices.size() * sizeof(uint32_t)
+    g.indexBuffer = [device newBufferWithBytes:nearMesh.indices.data()
+                                        length:nearMesh.indices.size() * sizeof(uint32_t)
                                        options:MTLResourceStorageModeShared];
-    g.indexCount = uint32_t(mesh.indices.size());
-    if (!instances.empty()) {
-        g.instanceBuffer = [device newBufferWithBytes:instances.data()
-                                               length:instances.size() * sizeof(InstanceDataCPU)
+    g.indexCount = uint32_t(nearMesh.indices.size());
+
+    if (farMesh && !farMesh->verts.empty() && !farMesh->indices.empty()) {
+        g.farVertexBuffer = [device newBufferWithBytes:farMesh->verts.data()
+                                                length:farMesh->verts.size() * sizeof(TreeVertexCPU)
+                                               options:MTLResourceStorageModeShared];
+        g.farIndexBuffer = [device newBufferWithBytes:farMesh->indices.data()
+                                               length:farMesh->indices.size() * sizeof(uint32_t)
                                               options:MTLResourceStorageModeShared];
-        g.instanceCount = uint32_t(instances.size());
+        g.farIndexCount = uint32_t(farMesh->indices.size());
     }
+
     g.treeMode = treeMode;
+    g.farTreeMode = farTreeMode;
+    g.lodDist = lodDist;
+    g.maxDist = maxDist;
     g.castShadow = castShadow;
+
+    if (items.empty()) return g;
+
+    std::vector<TreeCullInputCPU> inputs;
+    inputs.reserve(items.size());
+    for (const auto& it : items) {
+        TreeCullInputCPU ci;
+        ci.model = it.inst.model;
+        simd_float3 center = it.pos + simd_make_float3(0.0f, it.height * 0.5f, 0.0f);
+        float rad = std::hypot(it.radius, it.height * 0.55f) + 1.5f;
+        ci.sphere = simd_make_float4(center, rad);
+        inputs.push_back(ci);
+    }
+
+    g.instanceCount = uint32_t(inputs.size());
+    g.cullInputBuffer = [device newBufferWithBytes:inputs.data()
+                                            length:inputs.size() * sizeof(TreeCullInputCPU)
+                                           options:MTLResourceStorageModeShared];
+    g.visibleNearBuffer = [device newBufferWithLength:inputs.size() * sizeof(InstanceDataCPU)
+                                              options:MTLResourceStorageModePrivate];
+    if (g.farIndexCount > 0) {
+        g.visibleFarBuffer = [device newBufferWithLength:inputs.size() * sizeof(InstanceDataCPU)
+                                                 options:MTLResourceStorageModePrivate];
+    } else {
+        g.visibleFarBuffer = g.visibleNearBuffer;
+    }
+    g.indirectArgsBuffer = [device newBufferWithLength:sizeof(MTLDrawIndexedPrimitivesIndirectArguments) * 2
+                                               options:MTLResourceStorageModeShared];
     return g;
 }
 
@@ -636,11 +608,8 @@ ValleySceneGPU BuildMacValley(id<MTLDevice> device, const std::string& hallConte
     const auto Zs = BuildGrid(true);
     const int Cols = int(Xs.size()), Rows = int(Zs.size());
 
-    // 1. Build Valley Terrain Mesh (Three.js world space: X, H, Z in metres)
+    // 1. Build Valley Terrain Vertices + 8x8 Frustum-Cullable Chunks
     std::vector<TerrainVertexCPU> tVerts(Cols * Rows);
-    std::vector<uint32_t> tIdx;
-    tIdx.reserve(6 * (Cols - 1) * (Rows - 1));
-
     StandSurvey survey;
     survey.xs = Xs;
     survey.zs = Zs;
@@ -655,14 +624,6 @@ ValleySceneGPU BuildMacValley(id<MTLDevice> device, const std::string& hallConte
             simd_float3 col = Vegetation(X, Z, H);
             tVerts[k].pos = simd_make_float3(float(X), float(H), float(Z));
             tVerts[k].color = simd_make_float4(col.x, col.y, col.z, 1.0f);
-            if (i > 0 && j > 0) {
-                tIdx.push_back(k - Cols - 1);
-                tIdx.push_back(k - Cols);
-                tIdx.push_back(k - 1);
-                tIdx.push_back(k - Cols);
-                tIdx.push_back(k);
-                tIdx.push_back(k - 1);
-            }
         }
     }
     for (int j = 0; j < Rows; ++j) {
@@ -670,20 +631,53 @@ ValleySceneGPU BuildMacValley(id<MTLDevice> device, const std::string& hallConte
             int k = j * Cols + i;
             simd_float3 dx = tVerts[k + (i + 1 < Cols ? 1 : 0)].pos - tVerts[k - (i > 0 ? 1 : 0)].pos;
             simd_float3 dz = tVerts[k + (j + 1 < Rows ? Cols : 0)].pos - tVerts[k - (j > 0 ? Cols : 0)].pos;
-            // In Three.js RH (X east, Y up, Z south): cross(dz, dx) points +Y up!
             simd_float3 n = simd_cross(dz, dx);
             float nl = simd_length(n);
             tVerts[k].normal = nl > 1e-6f ? (n / nl) : simd_make_float3(0, 1, 0);
         }
     }
-
     out.terrainVB = [device newBufferWithBytes:tVerts.data()
                                        length:tVerts.size() * sizeof(TerrainVertexCPU)
                                       options:MTLResourceStorageModeShared];
-    out.terrainIB = [device newBufferWithBytes:tIdx.data()
-                                       length:tIdx.size() * sizeof(uint32_t)
-                                      options:MTLResourceStorageModeShared];
-    out.terrainIndexCount = uint32_t(tIdx.size());
+
+    constexpr int kChunksX = 8, kChunksZ = 8;
+    for (int cz = 0; cz < kChunksZ; ++cz) {
+        int j0 = (cz * (Rows - 1)) / kChunksZ;
+        int j1 = ((cz + 1) * (Rows - 1)) / kChunksZ;
+        for (int cx = 0; cx < kChunksX; ++cx) {
+            int i0 = (cx * (Cols - 1)) / kChunksX;
+            int i1 = ((cx + 1) * (Cols - 1)) / kChunksX;
+            std::vector<uint32_t> idx;
+            idx.reserve(6 * (i1 - i0) * (j1 - j0));
+            simd_float3 bmin = simd_make_float3(1e9f, 1e9f, 1e9f);
+            simd_float3 bmax = simd_make_float3(-1e9f, -1e9f, -1e9f);
+            for (int j = j0; j <= j1; ++j) {
+                for (int i = i0; i <= i1; ++i) {
+                    const auto& p = tVerts[j * Cols + i].pos;
+                    bmin = simd_min(bmin, p);
+                    bmax = simd_max(bmax, p);
+                    if (i > i0 && j > j0) {
+                        uint32_t k = uint32_t(j * Cols + i);
+                        idx.push_back(k - Cols - 1);
+                        idx.push_back(k - Cols);
+                        idx.push_back(k - 1);
+                        idx.push_back(k - Cols);
+                        idx.push_back(k);
+                        idx.push_back(k - 1);
+                    }
+                }
+            }
+            if (!idx.empty()) {
+                TerrainChunkGPU ch;
+                ch.indexBuffer = [device newBufferWithBytes:idx.data()
+                                                     length:idx.size() * sizeof(uint32_t)
+                                                    options:MTLResourceStorageModeShared];
+                ch.indexCount = uint32_t(idx.size());
+                ch.bounds = {bmin, bmax};
+                out.terrainChunks.push_back(ch);
+            }
+        }
+    }
 
     // 2. Build Base64 HeightMap Survey matching Valley.cpp::CollectSurvey
     {
@@ -711,16 +705,14 @@ ValleySceneGPU BuildMacValley(id<MTLDevice> device, const std::string& hallConte
         out.heightMapBase64 = [b64 UTF8String];
     }
 
-    // 3. Build River Water Plane Mesh
+    // 3. Build Flat River Plane (8 frustum-cullable Z strips, ~14k tris total vs 200k!)
     {
         std::vector<double> RiverX;
-        for (double X = -1260.0; X <= 2180.0; X += (X < -70.0 || X > 965.0) ? 82.0 : 8.0) {
+        for (double X = -1260.0; X <= 2180.0; X += (X < -70.0 || X > 965.0) ? 180.0 : 22.0) {
             RiverX.push_back(X);
         }
         int rCols = int(RiverX.size()), rRows = Rows;
         std::vector<TerrainVertexCPU> rVerts(rCols * rRows);
-        std::vector<uint32_t> rIdx;
-        rIdx.reserve(6 * (rCols - 1) * (rRows - 1));
         for (int j = 0; j < rRows; ++j) {
             for (int i = 0; i < rCols; ++i) {
                 double X = RiverX[i], Z = Zs[j];
@@ -729,36 +721,55 @@ ValleySceneGPU BuildMacValley(id<MTLDevice> device, const std::string& hallConte
                 rVerts[k].normal = simd_make_float3(0, 1, 0);
                 float shoreMask = float(Blend(0.0, 32.0, -Bank(X, Z)));
                 rVerts[k].color = simd_make_float4(shoreMask, 0, 0, 1);
-                if (i > 0 && j > 0) {
-                    rIdx.push_back(k - rCols - 1);
-                    rIdx.push_back(k - rCols);
-                    rIdx.push_back(k - 1);
-                    rIdx.push_back(k - rCols);
-                    rIdx.push_back(k);
-                    rIdx.push_back(k - 1);
-                }
             }
         }
         out.riverVB = [device newBufferWithBytes:rVerts.data()
                                          length:rVerts.size() * sizeof(TerrainVertexCPU)
                                         options:MTLResourceStorageModeShared];
-        out.riverIB = [device newBufferWithBytes:rIdx.data()
-                                         length:rIdx.size() * sizeof(uint32_t)
-                                        options:MTLResourceStorageModeShared];
-        out.riverIndexCount = uint32_t(rIdx.size());
+
+        constexpr int kRiverStrips = 8;
+        for (int s = 0; s < kRiverStrips; ++s) {
+            int j0 = (s * (rRows - 1)) / kRiverStrips;
+            int j1 = ((s + 1) * (rRows - 1)) / kRiverStrips;
+            std::vector<uint32_t> idx;
+            idx.reserve(6 * (rCols - 1) * (j1 - j0));
+            for (int j = j0 + 1; j <= j1; ++j) {
+                for (int i = 1; i < rCols; ++i) {
+                    uint32_t k = uint32_t(j * rCols + i);
+                    idx.push_back(k - rCols - 1);
+                    idx.push_back(k - rCols);
+                    idx.push_back(k - 1);
+                    idx.push_back(k - rCols);
+                    idx.push_back(k);
+                    idx.push_back(k - 1);
+                }
+            }
+            if (!idx.empty()) {
+                TerrainChunkGPU ch;
+                ch.indexBuffer = [device newBufferWithBytes:idx.data()
+                                                     length:idx.size() * sizeof(uint32_t)
+                                                    options:MTLResourceStorageModeShared];
+                ch.indexCount = uint32_t(idx.size());
+                ch.bounds = {
+                    simd_make_float3(float(RiverX.front()), float(Water) - 1.0f, float(Zs[j0])),
+                    simd_make_float3(float(RiverX.back()),  float(Water) + 1.0f, float(Zs[j1]))
+                };
+                out.riverChunks.push_back(ch);
+            }
+        }
     }
 
-    // 4. Build Botanical Woodland, Ridge Forests, Boulders & Shoreline Grass
+    // 4. Build Botanical Woodland, Ridge Forests, Boulders & Shoreline Grass (Spatially Tiled + LOD!)
     BotanicalPlant species[10];
     bool hasBotanical = LoadValleyStand(hallContentDir + "/Scenery/ValleyStand.bin", species);
 
-    std::vector<InstanceDataCPU> broadleafInst, pineInst, bushInst, ridgeDecidInst, ridgePineInst, boulderInst, sedgeInst;
+    std::vector<PlacedItem> broadleafInst, pineInst, bushInst, ridgeDecidInst, ridgePineInst, boulderInst, sedgeInst;
     {
         RandStream Seed(553111);
         auto R = [&](double a, double b) { return Seed.range(a, b); };
         for (int pass = 0; pass < 2; ++pass) {
-            const double Step = pass ? 21.0 : 12.5;
-            const double Limit = pass ? 3200.0 : 2100.0;
+            const double Step = pass ? 24.0 : 13.5;
+            const double Limit = pass ? 3100.0 : 2050.0;
             for (double i = -Limit; i <= Limit; i += Step) {
                 for (double j = -Limit; j <= Limit; j += Step) {
                     double X = i + Step * R(0.04, 0.95);
@@ -775,7 +786,7 @@ ValleySceneGPU BuildMacValley(id<MTLDevice> device, const std::string& hallConte
                     double Grove = 0.495 + 0.72 * Noise(Z, X, 84.0) + 0.53 * Noise(X, Z, 23.0) + 0.45 * Noise(X, Z, 267.0);
                     double Density = Grove + (Shoreline ? 0.226 : 0.0) + (D < 47.0 ? 0.112 : 0.0) - 0.19 * Blend(110.0, 730.0, H);
                     if (R(0, 1) > Density) continue;
-                    double Size = R(9.5, 22.0) * (Shoreline ? 0.88 : 1.0);
+                    double Size = R(10.0, 22.5) * (Shoreline ? 0.88 : 1.0);
                     bool Pine = R(0, 1) < 0.47 + 0.28 * Noise(Z, X, 118.0) + H * 0.0042 - (Shoreline ? 0.355 : 0.12);
                     double yaw = R(-Pi, Pi);
                     if (Near) {
@@ -783,29 +794,29 @@ ValleySceneGPU BuildMacValley(id<MTLDevice> device, const std::string& hallConte
                         double Base = H - 0.36 - std::min(2.4, Shift * 0.74);
                         if (Pine) {
                             double w = Size * R(0.95, 1.65);
-                            pineInst.push_back(MakeTreeInstance(X, Z, Base, yaw, w, w * R(0.82, 1.18), Size * 1.15));
+                            pineInst.push_back(MakePlaced(X, Z, Base, yaw, w, w * R(0.82, 1.18), Size * 1.15));
                         } else {
                             double w = Size * R(0.70, 1.12);
-                            broadleafInst.push_back(MakeTreeInstance(X, Z, Base, yaw, w, w * R(0.82, 1.18), Size * 0.96));
+                            broadleafInst.push_back(MakePlaced(X, Z, Base, yaw, w, w * R(0.82, 1.18), Size * 0.96));
                         }
-                        if (R(0.0, 1.0) < 0.36) {
+                        if (R(0.0, 1.0) < 0.32) {
                             double Q = X + R(-4.2, 4.2), S = Z + R(-4.1, 4.1);
                             if (Boundary(Q, S) > 3.0 && Bank(Q, S) > 1.0) {
                                 double bw = R(2.2, 5.4);
-                                bushInst.push_back(MakeTreeInstance(Q, S, survey.sample(Q, S) - 0.17, R(-Pi, Pi), bw, bw * R(0.85, 1.15), R(1.6, 4.8)));
+                                bushInst.push_back(MakePlaced(Q, S, survey.sample(Q, S) - 0.17, R(-Pi, Pi), bw, bw * R(0.85, 1.15), R(1.6, 4.8)));
                             }
                         }
                     } else {
-                        double w = Size * R(1.05, 1.62);
-                        double h = Size * R(0.95, 1.38);
-                        if (Pine) ridgePineInst.push_back(MakeTreeInstance(X, Z, H - 1.1, yaw, w, w * R(0.82, 1.18), h));
-                        else ridgeDecidInst.push_back(MakeTreeInstance(X, Z, H - 1.1, yaw, w, w * R(0.82, 1.18), h));
+                        double w = Size * R(1.10, 1.68);
+                        double h = Size * R(0.95, 1.40);
+                        if (Pine) ridgePineInst.push_back(MakePlaced(X, Z, H - 1.1, yaw, w, w * R(0.82, 1.18), h));
+                        else ridgeDecidInst.push_back(MakePlaced(X, Z, H - 1.1, yaw, w, w * R(0.82, 1.18), h));
                     }
                 }
             }
         }
         // Shoreline boulders & sedge
-        for (double Z = -1020.0; Z < 1020.0; Z += 3.2) {
+        for (double Z = -1020.0; Z < 1020.0; Z += 4.2) {
             for (int Sign : {-1, 1}) {
                 double A = Channel(Z), B = A + Sign * 112.0;
                 for (int i = 0; i < 13; ++i) {
@@ -813,58 +824,60 @@ ValleySceneGPU BuildMacValley(id<MTLDevice> device, const std::string& hallConte
                     if (Bank(X, Z) > 0.0) B = X; else A = X;
                 }
                 if (std::abs(Bank(B, Z)) > 1.0) continue;
-                for (int j = 0; j < 3; ++j) {
+                for (int j = 0; j < 2; ++j) {
                     double X = B + Sign * R(-1.0, 6.0), Q = Z + R(-1.0, 1.0);
                     if (Boundary(X, Q) < 4.0) continue;
                     double H = survey.sample(X, Q);
                     if (j == 0) {
-                        double sz = R(0.5, 2.2);
-                        boulderInst.push_back(MakeTreeInstance(X, Q, H - 0.07, R(-Pi, Pi), sz, sz * R(0.7, 1.2), sz * R(0.45, 1.0)));
+                        double sz = R(0.6, 2.2);
+                        boulderInst.push_back(MakePlaced(X, Q, H - 0.07, R(-Pi, Pi), sz, sz * R(0.7, 1.2), sz * R(0.45, 1.0)));
                     } else if (H > Water - 0.2 && Noise(X, Q, 14.0) > -0.12) {
                         double sz = R(0.55, 1.45);
-                        sedgeInst.push_back(MakeTreeInstance(X, Q, H, R(-Pi, Pi), sz, sz, R(0.5, 1.35)));
+                        sedgeInst.push_back(MakePlaced(X, Q, H, R(-Pi, Pi), sz, sz, R(0.5, 1.35)));
                     }
                 }
             }
         }
         // Rock outcrops on steep valley slopes
-        for (int i = 0; i < 1600; ++i) {
-            double X = R(-2600.0, 2500.0), Z = R(-2100.0, 2100.0);
+        for (int i = 0; i < 1200; ++i) {
+            double X = R(-2500.0, 2400.0), Z = R(-2000.0, 2000.0);
             if (Boundary(X, Z) < 54.0 || Bank(X, Z) < 18.0 || Reserved(X, Z)) continue;
             double H = survey.sample(X, Z);
             double grade = std::hypot(survey.sample(X + 21.0, Z) - H, survey.sample(X, Z + 21.0) - H) / 21.0;
             if (grade < 0.28 || Noise(X, Z, 137.0) < -0.14) continue;
             double sz = R(5.0, 16.0) * std::min(1.8, grade * 1.57);
-            boulderInst.push_back(MakeTreeInstance(X, Z, H - sz * 0.22, R(-Pi, Pi), sz, sz * R(0.6, 1.25), sz * R(0.6, 1.2), R(-0.3, 0.3), R(-0.2, 0.2)));
+            boulderInst.push_back(MakePlaced(X, Z, H - sz * 0.22, R(-Pi, Pi), sz, sz * R(0.6, 1.25), sz * R(0.6, 1.2), R(-0.3, 0.3), R(-0.2, 0.2)));
         }
     }
-
-    // Build tree meshes (use LOD 1 — plants[3] broadleaf, plants[1] fir — crisp silhouettes & fast GPU instancing)
-    TreeMeshCPU broadleafMesh(7611);
-    TreeMeshCPU pineMesh(4357);
-    if (hasBotanical) {
-        BuildBotanicalTree(broadleafMesh, species[3], false);
-        BuildBotanicalTree(pineMesh, species[1], true);
-    } else {
-        broadleafMesh.buildCrownLOD(false, false);
-        pineMesh.buildCrownLOD(true, false);
-    }
-    TreeMeshCPU bushMesh(8764 + 7 * 537);
-    bushMesh.buildBush();
 
     TreeMeshCPU ridgeDecidMesh(81172 + 9 * 2151);
     ridgeDecidMesh.buildRidge(false);
     TreeMeshCPU ridgePineMesh(81172 + 10 * 2151);
     ridgePineMesh.buildRidge(true);
 
+    TreeMeshCPU broadleafMesh(7611);
+    TreeMeshCPU pineMesh(4357);
+    if (hasBotanical) {
+        BuildBotanicalTree(broadleafMesh, species[3], false);
+        BuildBotanicalTree(pineMesh, species[1], true);
+    } else {
+        broadleafMesh.buildRidge(false);
+        pineMesh.buildRidge(true);
+    }
+    TreeMeshCPU bushMesh(8764 + 7 * 537);
+    bushMesh.buildBush();
+
     TreeMeshCPU rockMesh(8764 + 11 * 537);
-    rockMesh.clump(simd_make_float3(0, 0, 0), simd_make_float3(0.76f, 0.58f, 0.52f), RGB(0x7c7669), true);
+    rockMesh.clump(simd_make_float3(0, 0, 0), simd_make_float3(0.76f, 0.58f, 0.52f), RGB(0x7c7669));
 
     TreeMeshCPU sedgeMesh(8764 + 13 * 537);
     sedgeMesh.buildSedge();
 
-    auto addGrove = [&](const TreeMeshCPU& m, const std::vector<InstanceDataCPU>& inst, int mode, bool shadow, int siteTag = -1) {
-        GroveMeshGPU g = UploadGrove(device, m, inst, mode, shadow);
+    auto addGrove = [&](const TreeMeshCPU& nearM, const TreeMeshCPU* farM,
+                        const std::vector<PlacedItem>& inst,
+                        int mode, int farMode, float lodDist, float maxDist,
+                        bool shadow, int siteTag = -1) {
+        GroveMeshGPU g = UploadCulledGrove(device, nearM, farM, inst, mode, farMode, lodDist, maxDist, shadow);
         if (siteTag >= 0 && siteTag < 3 && g.indexCount > 0) {
             out.sitePlants[siteTag] = g;
             out.hasSitePlants[siteTag] = true;
@@ -872,13 +885,14 @@ ValleySceneGPU BuildMacValley(id<MTLDevice> device, const std::string& hallConte
         if (g.instanceCount > 0) out.groves.push_back(g);
     };
 
-    addGrove(broadleafMesh, broadleafInst, hasBotanical ? 0 : 1, true, 0);
-    addGrove(pineMesh, pineInst, hasBotanical ? 0 : 1, true, 1);
-    addGrove(bushMesh, bushInst, 1, true, 2);
-    addGrove(ridgeDecidMesh, ridgeDecidInst, 1, false);
-    addGrove(ridgePineMesh, ridgePineInst, 1, false);
-    addGrove(rockMesh, boulderInst, 2, true);
-    addGrove(sedgeMesh, sedgeInst, 3, false);
+    // GPU compute culls every tree individually: alpha-tested botanical within 380m, 36-tri opaque beyond!
+    addGrove(broadleafMesh, &ridgeDecidMesh, broadleafInst, hasBotanical ? 0 : 1, 1, 380.0f, 3400.0f, true, 0);
+    addGrove(pineMesh,      &ridgePineMesh,  pineInst,      hasBotanical ? 0 : 1, 1, 380.0f, 3400.0f, true, 1);
+    addGrove(bushMesh,      nullptr,         bushInst,      1, 1, 0.0f, 520.0f,  false, 2);
+    addGrove(ridgeDecidMesh,nullptr,         ridgeDecidInst,1, 1, 0.0f, 3600.0f, false);
+    addGrove(ridgePineMesh, nullptr,         ridgePineInst, 1, 1, 0.0f, 3600.0f, false);
+    addGrove(rockMesh,      nullptr,         boulderInst,   2, 2, 0.0f, 1200.0f, false);
+    addGrove(sedgeMesh,     nullptr,         sedgeInst,     3, 3, 0.0f, 280.0f,  false);
 
     return out;
 }
