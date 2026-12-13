@@ -1,0 +1,97 @@
+/* Dynamic operation. Keep the yard visible behind both layouts. */
+#bay9 #sxDispatch .sxLiveUnits{max-height:calc(100vh - 412px)}
+#bay9 #sxDispatch :is(.dyTop,.dyDesk,.dyDock){
+ position:absolute;left:14px;right:14px;display:flex;gap:12px;
+ background:#0b1b26f5;border:1px solid #47616d;border-radius:12px;
+ padding:14px;box-shadow:0 8px 32px #04101f60;color:#eaf5f8;box-sizing:border-box
+}
+#bay9 #sxDispatch .dyTop{top:12px;height:74px;align-items:center;justify-content:space-between;white-space:nowrap}
+#bay9 #sxDispatch .dyDesk{top:98px;bottom:14px;flex-direction:column}
+#bay9 #sxDispatch .dyDock{top:98px;bottom:auto;max-height:calc(100% - 112px);right:auto;width:clamp(302px,22vw,370px);overflow:auto;flex-direction:column;background:#0e2131eb}
+#bay9 #sxDispatch .dyBrand{border-left:3px solid #78e6c6;padding-left:12px;display:grid;gap:3px;min-width:100px}
+#bay9 #sxDispatch .dyBrand b{font-size:11px;letter-spacing:1.6px;color:#70e3c5}
+#bay9 #sxDispatch .dyBrand span{font-size:18px;line-height:1.25}
+#bay9 #sxDispatch .dyBox{display:flex;justify-content:space-around;flex:1;gap:8px}
+#bay9 #sxDispatch .dyMetric{display:grid;gap:3px}
+#bay9 #sxDispatch .dyMetric small{color:#9fbac9;font-size:12px}
+#bay9 #sxDispatch .dyMetric strong{font-size:clamp(15px,1.03vw,21px);font-weight:600}
+#bay9 #sxDispatch :is(.dyKeys,.dyTabs,.dyLegend,.dyPlotHead,.dyFooter,.dyState,.dyPair,.dyCard>div,.dyRecent>div:first-child){display:flex;align-items:center;gap:7px;justify-content:space-between}
+#bay9 #sxDispatch .dyGap{flex:1}
+#bay9 #sxDispatch .dyTabs button{padding-inline:18px}
+#bay9 #sxDispatch :is(.dyTop,.dyDesk,.dyDock) button.sdAccent{background:#7fe6c8;color:#132732;border-color:#8ce3d4}
+#bay9 #sxDispatch .dyDesk button.sdDanger{color:#ffad98;border-color:#91564f}
+#bay9 #sxDispatch .dyMain{display:grid;grid-template-columns:minmax(0,1fr) clamp(355px,29vw,510px);min-height:0;gap:14px;flex:1}
+#bay9 #sxDispatch .dyScope{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;gap:12px}
+#bay9 #sxDispatch .dyRack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#bay9 #sxDispatch :is(.dyCard,.dyRecent,.dySidebar,.dyPlot,.dyRule){background:#162d3b;border:1px solid #314c5d;border-radius:9px;padding:12px;min-width:0}
+#bay9 #sxDispatch .dyCard{display:grid;gap:6px}
+#bay9 #sxDispatch .dyCard small{font-size:13px;color:#d1e4ec;white-space:nowrap}
+#bay9 #sxDispatch .dyCard span{font-size:12px;color:#98b7c7}
+#bay9 #sxDispatch .dyCard strong{font-size:clamp(21px,1.74vw,34px);font-weight:550;line-height:1.1}
+#bay9 #sxDispatch .dyCard i{height:4px;border-radius:3px;overflow:hidden;background:#344e5d}
+#bay9 #sxDispatch .dyCard i b{display:block;height:100%;background:#7fdcc3}
+#bay9 #sxDispatch .dyPlot{display:flex;flex-direction:column;gap:10px;min-height:0;background:#0a1924}
+#bay9 #sxDispatch .dyPlotHead b{font-size:17px;font-weight:600}
+#bay9 #sxDispatch .dyPlotHead button{margin-left:4px}
+#bay9 #sxDispatch .dyLegend{justify-content:start;gap:3%}
+#bay9 #sxDispatch .dyLegend div{display:flex;align-items:baseline;gap:6px;color:var(--ink)}
+#bay9 #sxDispatch .dyLegend i{align-self:center;background:var(--ink);height:8px;width:8px;border-radius:8px}
+#bay9 #sxDispatch #dyChart{min-height:0;flex:1}
+#bay9 #sxDispatch #dyChart svg{width:100%;height:100%}
+#bay9 #sxDispatch .dyFooter{border-top:1px solid #294151;padding-top:8px;color:#aec8d8}
+#bay9 #sxDispatch .dyFooter strong{color:#d6e8f1}
+#bay9 #sxDispatch .dyRecent{height:clamp(124px,17vh,174px);overflow:auto}
+#bay9 #sxDispatch .dyEvent{display:flex;gap:12px;margin-top:4px;align-items:center;line-height:1.38}
+#bay9 #sxDispatch .dyEvent b{font-weight:500;flex:1}
+#bay9 #sxDispatch .dyEvent span{color:#94aeba}
+#bay9 #sxDispatch .dyEvent.warn{color:#f8c375}
+#bay9 #sxDispatch .dyEvent.trip,#bay9 #sxDispatch .dyWarn{color:#ff9d91}
+#bay9 #sxDispatch .dySidebar{display:grid;grid-template-rows:auto auto 1fr;gap:10px;min-height:0}
+#bay9 #sxDispatch .dyState{color:#8ceacc;padding-bottom:10px;border-bottom:1px solid #405969}
+#bay9 #sxDispatch .dyState span{color:#c1d6df}
+#bay9 #sxDispatch .dyState b{font-size:17px}
+#bay9 #sxDispatch .dyCtrl{display:flex;flex-direction:column;gap:10px;overflow-y:auto;padding-right:6px;min-width:0;min-height:0;scrollbar-width:thin}
+#bay9 #sxDispatch .dyCtrl>*{flex-shrink:0}
+#bay9 #sxDispatch .dyCtrl :is(.sdRow,.sdLabel,.sdHelp){margin:0}
+#bay9 #sxDispatch .dyCtrl .sdRow{display:flex;gap:6px;align-items:center}
+#bay9 #sxDispatch .dyCtrl .sdRow>*{min-width:0;flex:1}
+#bay9 #sxDispatch .dyCtrl button{white-space:normal;padding:7px}
+#bay9 #sxDispatch :is(.dyField label,.dyList){display:grid;gap:4px;color:#b7ced9;font-size:12px}
+#bay9 #sxDispatch .dyList span:empty{display:none}
+#bay9 #sxDispatch :is(.dyList select,.dyField input){font:14px "Segoe UI";width:100%;min-width:0;color:#eef8ff;background:#0b202d;border:1px solid #435f6f;border-radius:6px;padding:6px}
+#bay9 #sxDispatch .dyCtrl .sdLabel{letter-spacing:1px;color:#88decf;text-transform:uppercase;font-size:11px}
+#bay9 #sxDispatch .dyCtrl .sdHelp{color:#a5bfcc;line-height:1.5}
+#bay9 #sxDispatch .dyRule{background:#0f222f;display:grid;gap:8px}
+#bay9 #sxDispatch .dyPair{color:#b9cfd8}
+#bay9 #sxDispatch .dyPair strong{color:#e7f0f3}
+#bay9 #sxDispatch .dyPermit{padding:9px 12px;color:#a3e1d7;background:#0d2633;border-radius:6px}
+#bay9 #sxDispatch .dyDock .dyRack{grid-template-columns:repeat(2,minmax(0,1fr))}
+#bay9 #sxDispatch .dyDock .dyCard{padding:8px;gap:4px}
+#bay9 #sxDispatch .dyDock .dyCard strong{font-size:21px}
+#bay9 #sxDispatch .dyDock .dyCard small{font-size:12px}
+#bay9 #sxDispatch .dyDock .sdRow{display:flex;gap:6px;margin:0}
+#bay9 #sxDispatch .dyDock .sdRow button{flex:1}
+@media(max-height:810px),(max-width:1350px){
+ #bay9 #sxDispatch :is(.dyTop,.dyDesk,.dyDock,.dyPlot,.dyCard,.dyRecent){padding:8px;gap:6px}
+ #bay9 #sxDispatch .dyTop{height:60px}
+ #bay9 #sxDispatch .dyDesk,#bay9 #sxDispatch .dyDock{top:82px}
+ #bay9 #sxDispatch .dyRecent{height:98px}
+ #bay9 #sxDispatch .dyScope{gap:6px}
+ #bay9 #sxDispatch .dyDock .dyCard{padding:6px}
+ #bay9 #sxDispatch .dyTabs button,#bay9 #sxDispatch .dyKeys button{padding-inline:8px}
+}
+@media(max-width:1170px){
+ #bay9 #sxDispatch .dyMetric:nth-child(4),#bay9 #sxDispatch .dyMetric:nth-child(3){display:none}
+ #bay9 #sxDispatch .dyLegend{font-size:11px}
+ #bay9 #sxDispatch .dyBrand{display:none}
+}
+
+#bay9 #sxDispatch .dyLegend strong,#bay9 #sxDispatch .dyFooter strong{font:600 14px "Segoe UI"}
+#bay9 #sxDispatch .dyCtrl strong{font-size:14px}
+#bay9 #sxDispatch .dyCtrl .sdRow>span{font-size:12px}
+#bay9 #sxDispatch .dyCard small{font:600 12px "Segoe UI";letter-spacing:.3px}
+#bay9 #sxDispatch .dyDock .dyCard small{font-size:11px;letter-spacing:0}
+#bay9 #sxDispatch .dyPlot svg{display:block}
+#bay9 #sxDispatch .dyRecent button{padding:5px 10px}
+#bay9 #sxDispatch .dyCtrl .sdRow .dyField{align-self:flex-end}
+#bay9 #sxDispatch .dyMain{grid-template-rows:minmax(0,1fr)}

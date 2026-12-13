@@ -19,7 +19,7 @@ In progress. [Controls, assumptions and verification](ConnectedSystems.md). Loca
 
 ## 0.4 · Living Power Station
 
-[Dynamic operation plan and test cases](LivingPowerStation.md).
+In progress. [Operating guide, simplifications and test evidence](LivingPowerStation.md). A warm or cold dynamic trial, operator desk, controls and trends are integrated. DynSuite passed all 25 automated groups. Remaining work includes additional shared-network transients, instrumentation, control logic and the full end-to-end run.
 
 - [ ] Instant and dynamic modes. Inventories and levels, inertia, pressure, heat transfer, speed and coastdown, vacuum, startup, warmup, cooldown, synchronizing, load response and changing weather. Test time stepping and return to equilibrium.
 - [ ] Control room. Editable instruments, valves, actuators, PID loops, variable speed drives, pump sequencing, logic, permissives, alarms, trend history and custom displays. Diagnose and stabilize an oscillating feedwater loop.

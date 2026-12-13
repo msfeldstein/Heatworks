@@ -1,0 +1,34 @@
+clean();replace(lakeshore());choose('page','units');
+const before=JSON.stringify(model);
+choose('stationStart');await pause(150);choose('dyOpen');await pause(250);
+const sim=S.stationLive,host=$('sxDispatch'),d=sim.dynamic,u=d.units[0];
+const fit=()=>{for(const el of host.querySelectorAll('.dyTop,.dyMain,.dyCtrl,.dyDesk,.dySidebar,.dyDock')){
+ check(el.scrollWidth-el.clientWidth<5,'operator overflow '+el.className+' '+(el.scrollWidth-el.clientWidth))
+}};
+check(near(d.total.net,1059.9435,.001)&&d.paused,'warm reference');fit();
+choose('dyStep');check(d.ticks===4,'single step');enter('dy.weather',5);
+choose('dyTab','loop');enter('dy.pid.kp',3);check(u.config.loops.feed.kp===3,'gain entry');
+choose('dyHunt');await pause(430);
+check(d.ticks>4&&!d.paused,'running clock');choose('dyPause');
+while(d.elapsed<178)dyStep(d);
+choose('dySpan',180);fit();log('DYNAMIC HUNT',dyRange(u,'level'));await shot(441);
+choose('dyDefault');while(d.elapsed<390)dyStep(d);
+check(dyRange(u,'level')<.5,'settled level');
+choose('dyTab','logic');choose('dyRule');enter('dy.rule.0.limit',55);choose('dyStep');choose('dyStep');
+check(u.logic[0].active&&d.total.alarms,'delay alarm');fit();
+choose('dyTab','alarms');choose('dyAck');check(!d.total.alarms,'ack');fit();
+choose('dyTab','layout');enter('dy.meter.1','ambient');enter('dy.trace.2','cond');fit();
+choose('dyTab','pumps');fit();choose('dyPump','feed.0.0');check(u.banks.feed[0].units[0].trip,'failed pump');choose('dyPump','feed.0.0');
+choose('dyTab','logic');choose('dyDrop',0);choose('dyTab','plant');choose('dyNew','cold');
+const c=sim.dynamic,r=c.units[0];choose('dyStart');choose('dyStep');check(c.total.net<0,'external power');
+while(c.elapsed<350)dyStep(c);check(r.breaker&&c.total.net>800,'auto sync');
+enter('dy.load',75);check(r.order===75,'part load');
+while(c.elapsed<550)dyStep(c);choose('dyDesk');fit();choose('dyView','unit');center.set(-27,33,-15);range=326;angle=.46;elevation=.33;applyCamera();await pause(480);await shot(442);
+choose('dyView','cut');range*=.96;angle=.56;applyCamera();await pause(450);await shot(443);
+for(let i=0;i<3;i++)choose('dyView','cut');range*=.9;applyCamera();await pause(440);await shot(445);choose('dyDesk');choose('dyTrip');check(r.tripped&&!r.breaker&&c.total.net<0,'trip');
+choose('dyTab','alarms');await shot(444);
+choose('dySteady');choose('stationExit');check(JSON.stringify(model)===before,'unchanged on return');
+choose('stationStart');choose('dyOpen');choose('dyTab','loop');enter('dy.pid.td',1.25);choose('dySave');
+check(model.operations?.loops.feed.td===1.25&&validBay(model),'save scheme');
+act('undo');check(JSON.stringify(model)===before,'undo operation settings');
+log('DYNAMICS DONE');

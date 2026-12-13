@@ -1,5 +1,5 @@
 {
-  "productionSHA256": "15919d39c6762d64653d3b21e88ec20c104c7d24a8d93dd58cac58772bd510c2",
+  "productionSHA256": "112adfaea0d3d48e693edca73c12402103829dff40068fbc562c9855960dad06",
   "readOnlyDraft": false,
   "checks": {
     "test_navigation.cjs": {
@@ -47,14 +47,14 @@
     "test_process.cjs": {
       "exit": 0,
       "output": [
-        "Riverbend No. 1 11 symbols 15 lines 4 ms",
+        "Riverbend No. 1 11 symbols 15 lines 5 ms",
         "Twin flow 14 symbols 20 lines 6 ms",
         "Nuclear steam 11 symbols 15 lines 1 ms",
         "Combined cycle 11 symbols 15 lines 1 ms",
         "Geothermal flash 9 symbols 12 lines 1 ms",
-        "Riverbend No. 1 11 symbols 16 lines 2 ms",
-        "Large custom train layout 118 symbols 234 lines 35 ms",
-        "Large custom train layout 160 symbols 234 lines 29 ms",
+        "Riverbend No. 1 11 symbols 16 lines 1 ms",
+        "Large custom train layout 118 symbols 234 lines 38 ms",
+        "Large custom train layout 160 symbols 234 lines 27 ms",
         "Missing main pipe 11 symbols 14 lines 1 ms"
       ]
     },
@@ -152,6 +152,12 @@
       "exit": 0,
       "output": [
         "PASS independent steam network, 12 HEOS heat and load cases. Maximum relative errors [6.982875888974392e-05, 0.00032500660286774685, 2.0553458246752855e-05, 0.00013721173427591767, 1.2876892780480144e-05, 5.421495344498129e-05, 5.7250185066141525e-06]"
+      ]
+    },
+    "Sandbox/Tests/dynamics.cjs": {
+      "exit": 0,
+      "output": [
+        "{\"profiles\":[[\"Riverbend No. 1\",225.75],[\"Lakeshore · triple LP\",229.5],[\"Summit · supercritical\",228],[\"Canyon · combined cycle\",231.5],[\"Cascades · flash steam\",226.5],[\"Solstice · Salt tower\",226],[\"Estuary · ABWR\",230.75],[\"Twin flow\",228.75]],\"assertions\":147,\"steps\":198780,\"maxMass\":1.4861143426969647e-9,\"maxEnergy\":7.275957614183426e-12,\"maxWarm\":2.2737367544323206e-13,\"maxLoad\":0.011691094353647458,\"hunting\":6.933052118828776,\"settled\":0.029262226844188888}"
       ]
     },
     "Sandbox/Tests/driving.cjs": {

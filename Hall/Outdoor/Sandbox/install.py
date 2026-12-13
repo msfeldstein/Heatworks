@@ -811,3 +811,6 @@ function workspaceCommand(k,v){
 
     from .Designer.install import designer
     designer(name,rep,splice,asset,css)
+
+    from .Dynamics.install import install_dynamics
+    install_dynamics(name,rep,asset,css)
