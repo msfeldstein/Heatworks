@@ -1,5 +1,5 @@
 {
-  "productionSHA256": "a5e9cbae824fa6f1446aae0ccb21a14b4936a96e3f65ddca5ebd6ab1816765ef",
+  "productionSHA256": "0a22b1f72b3f3b6d7ff78d02b7bcc5058a37caaca7215454dd9d7e6c0f32ef44",
   "readOnlyDraft": false,
   "checks": {
     "test_navigation.cjs": {
@@ -47,14 +47,14 @@
     "test_process.cjs": {
       "exit": 0,
       "output": [
-        "Riverbend No. 1 11 symbols 15 lines 6 ms",
-        "Twin flow 14 symbols 20 lines 10 ms",
+        "Riverbend No. 1 11 symbols 15 lines 5 ms",
+        "Twin flow 14 symbols 20 lines 7 ms",
         "Nuclear steam 11 symbols 15 lines 1 ms",
         "Combined cycle 11 symbols 15 lines 1 ms",
         "Geothermal flash 9 symbols 12 lines 0 ms",
         "Riverbend No. 1 11 symbols 16 lines 1 ms",
-        "Large custom train layout 118 symbols 234 lines 44 ms",
-        "Large custom train layout 160 symbols 234 lines 34 ms",
+        "Large custom train layout 118 symbols 234 lines 33 ms",
+        "Large custom train layout 160 symbols 234 lines 27 ms",
         "Missing main pipe 11 symbols 14 lines 1 ms"
       ]
     },
@@ -128,6 +128,18 @@
       "exit": 0,
       "output": [
         "{\"count\":81,\"MW\":20.45078244989643,\"net\":1275.9780532465925,\"energyKW\":0.000030997143767308444,\"massKgS\":0.000002580147224762186}"
+      ]
+    },
+    "Sandbox/Tests/switchyard.cjs": {
+      "exit": 0,
+      "output": [
+        "{\"count\":80,\"exportMW\":1275.6057991330745,\"lossMW\":0.3722541133337136,\"residual\":2.2805519972468602e-10,\"restrictedMW\":949.9612100272568}"
+      ]
+    },
+    "Sandbox/Tests/verify_ac.py": {
+      "exit": 0,
+      "output": [
+        "PASS 42 independent AC cases, including taps, parallel circuits and multiple grid ties, largest absolute difference 2.68e-08"
       ]
     },
     "Sandbox/Tests/driving.cjs": {

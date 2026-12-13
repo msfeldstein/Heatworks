@@ -30,24 +30,24 @@ function openProcess(event=null){
 #processY .hwPd [role=status]{color:#ffc876}
 /* Assembly studio.''')
     if name=='assembly-model.js':
-        rep('function validBay(b){',read('balance.js')+'\n'+read('cooling.js')+'\nfunction validBay(b){')
-        rep('if(!validBasin(b.cfg.basin)', 'if(!validHeader(b.headers)||!validBasin(b.cfg.basin)')
-        rep('const {district,...single}=b;', 'const {headers,district,...single}=b;')
-        rep('function stationAssembly(name,rows,id,serial){','function stationAssembly(name,rows,id,serial,headers){')
-        rep('return {...active.unit,name,district:', 'return {...active.unit,...(headers?{headers}:{}),name,district:')
-        rep('x.unit.district!==undefined||!validBay', 'x.unit.district!==undefined||x.unit.headers!==undefined||!validBay')
-        rep('stationAssembly(current.name,rows,serial,serial+1)', 'stationAssembly(current.name,rows,serial,serial+1,current.headers)')
-        rep('stationAssembly(b.name,rows,active,b.district?.serial||2)', 'stationAssembly(b.name,rows,active,b.district?.serial||2,b.headers)')
+        rep('function validBay(b){',read('balance.js')+'\n'+read('cooling.js')+'\n'+read('ac_flow.js')+'\n'+read('station_grid.js')+'\nfunction validBay(b){')
+        rep('if(!validBasin(b.cfg.basin)', 'if(!validAC(b.stationGrid)||!validHeader(b.headers)||!validBasin(b.cfg.basin)')
+        rep('const {district,...single}=b;', 'const {stationGrid,headers,district,...single}=b;')
+        rep('function stationAssembly(name,rows,id,serial){','function stationAssembly(name,rows,id,serial,headers,stationGrid){')
+        rep('return {...active.unit,name,district:', 'return {...active.unit,...(stationGrid?{stationGrid}:{}),...(headers?{headers}:{}),name,district:')
+        rep('x.unit.district!==undefined||!validBay', 'x.unit.district!==undefined||x.unit.stationGrid!==undefined||x.unit.headers!==undefined||!validBay')
+        rep('stationAssembly(current.name,rows,serial,serial+1)', 'stationAssembly(current.name,rows,serial,serial+1,current.headers,current.stationGrid)')
+        rep('stationAssembly(b.name,rows,active,b.district?.serial||2)', 'stationAssembly(b.name,rows,active,b.district?.serial||2,b.headers,b.stationGrid)')
         rep('row.value=m;', 'row.value=m; m.loop=loopPoint(solution);')
         rep('if(priced&&(!row.include||!m.ready))totals.cost+=m.installed*annualRecovery+game.dispatchFixedOM()/1e6;', '''row.meter={priced,hours:s(49),fixed:game.dispatchFixedOM()/1e6,production:s(10)+s(11),price:s(50),cooling:s(41)+s(40)}
   }
-  const network=b.headers?headerReading(b.headers,rows):null;
+  const servicesAtSite=stationServices(b,rows);
+  const {network,ac,trip}=servicesAtSite;
+  if(ac){totals.capital+=ac.cost/1e6;totals.cost+=ac.cost*(annualRecovery+.012)/1e6}
   if(network){totals.capital+=network.cost/1e6;totals.cost+=network.cost*(annualRecovery+.015)/1e6}
   for(const row of rows){
    const {priced,hours,fixed,production,price,cooling}=row.meter,m=row.value;
-   if(network?.blocked.has(row.id)&&m.ready){
-    m.ready=false;m.issue=network.ports.find(p=>p.unit===row.id&&p.kind==='return')?.issue||network.error
-   }
+   if(trip.has(row.id)&&m.ready){m.ready=false;m.issue=trip.get(row.id)}
    if(priced&&(!row.include||!m.ready))totals.cost+=m.installed*annualRecovery+fixed;''')
         rep('totals.energy+=m.net*s(49);totals.cost+=s(10)+s(11)+m.installed*annualRecovery;', 'totals.energy+=m.net*hours;totals.cost+=production+m.installed*annualRecovery;')
         rep('totals.sales+=s(50)*m.net*s(49)/1e6;totals.cooling+=s(41)+s(40)', '''totals.sales+=price*m.net*hours/1e6;totals.cooling+=cooling;
@@ -63,33 +63,40 @@ function openProcess(event=null){
     totals.energy-=mwh;totals.sales-=mwh*(rows[0].meter.price||0)/1e6
    }
   }
-  totals.eff=totals.heat>0?''')
-        rep('return {rows,totals,conflicts}', 'return {rows,totals,conflicts,network}')
-        rep('return {rows,weather:-1','return {rows,headers:design.headers,weather:-1')
-        rep('const data={...m,fuel,service,','const data={...m,loop:loopPoint(solution),fuel,service,')
-        rep('total.eff=total.heat>0?', '''if(sim.headers){
-   const network=sim.network=headerReading(sim.headers,sim.rows);
-   total.fixed+=network.cost*.015/8760;
-   total.aux+=network.pump;total.net-=network.pump;
-   total.capacity=Math.max(0,total.capacity-network.pump);
-   for(const r of sim.rows)if(network.blocked.has(r.id)){
-    const cap=fleetPoint(r,sim.weather,100);
-    if(!r.out&&cap.ready)total.capacity=Math.max(0,total.capacity-cap.net);
-    if(r.on){
-     r.on=false;total.online--;total.blocked++;
-     r.point={...r.point,ready:false,issue:network.ports.find(p=>p.kind==='return'&&p.unit===r.id)?.issue||network.error};
-     for(const k of ['gross','net','aux','heat','cost','fuel','service','makeup'])total[k]-=r.point[k]
-    }
-   }
+  if(ac){
+   const active=rows.filter(r=>r.include&&r.value.ready&&ac.gridIds.has(r.id));
+   const mw=active.reduce((v,r)=>v+r.value.net,0);
+   const weighted=key=>mw?active.reduce((v,r)=>v+r.value.net*r.meter[key],0)/mw:0;
+   const mwh=ac.load*8760+ac.loss*(mw?weighted("hours"):8760);
+   totals.net-=ac.loss+ac.load;totals.aux+=ac.loss+ac.load;
+   totals.energy-=mwh;totals.sales-=mwh*(mw?weighted("price"):(rows[0]?.meter.price||0))/1e6
   }
+  totals.eff=totals.heat>0?''')
+        rep('return {rows,totals,conflicts}', 'return {rows,totals,conflicts,network,ac,servicesAtSite}')
+        rep('return {rows,weather:-1','return {rows,headers:design.headers,stationGrid:design.stationGrid?clone(design.stationGrid):undefined,weather:-1')
+        rep('const data={...m,fuel,service,','const data={...m,loop:loopPoint(solution),fuel,service,')
+        rep('   total.fixed+=r.fixed;', '''  }
+  const result=sim.servicesAtSite=stationServices(sim,sim.rows);
+  const network=sim.network=result.network,ac=sim.ac=result.ac;
+  total.fixed+=((network?.cost||0)*.015+(ac?.cost||0)*.012)/8760;
+  for(const r of sim.rows){
+   if(result.trip.has(r.id)){
+    r.on=false;r.point={...r.point,ready:false,issue:result.trip.get(r.id)}
+   }
+   const point=r.point;
+   total.fixed+=r.fixed;''')
+        rep('if(cap.ready)total.capacity+=cap.net', 'if(cap.ready&&!result.trip.has(r.id))total.capacity+=cap.net')
+        rep('total.eff=total.heat>0?', '''const stationLoad=(network?.pump||0)+(ac?.load||0)+(ac?.loss||0);
+  total.aux+=stationLoad;total.net-=stationLoad;
+  total.capacity=Math.max(0,total.capacity-stationLoad);
   total.eff=total.heat>0?''')
         rep('sim.plan=plan;\n return fleetRates(sim)', '''sim.plan=plan;
  const actual=fleetRates(sim);
- if(sim.headers)Object.assign(plan,{net:actual.net,cost:actual.cost,heat:actual.heat,makeup:actual.makeup,feasible:actual.net>=sim.demand-1e-8&&actual.makeup<=(sim.waterCap??Infinity)+1e-8,max:actual.capacity});
+ if(sim.headers||sim.stationGrid)Object.assign(plan,{net:actual.net,cost:actual.cost,heat:actual.heat,makeup:actual.makeup,feasible:actual.net>=sim.demand-1e-8&&actual.makeup<=(sim.waterCap??Infinity)+1e-8,max:actual.capacity});
  return actual''')
     if name=='assembly.js':
-        rep('stationAssembly(keep.name,sim.rows,row.id,keep.district.serial):row.unit','stationAssembly(keep.name,sim.rows,row.id,keep.district.serial,keep.headers):{...row.unit,...(keep.headers?{headers:keep.headers}:{})}')
-        rep('const match=fleetMatch(options,sim.demand,sim.measure,1950,sim.waterCap);','const match=sim.headers?utilityMatch(sim,options):fleetMatch(options,sim.demand,sim.measure,1950,sim.waterCap);')
+        rep('stationAssembly(keep.name,sim.rows,row.id,keep.district.serial):row.unit','stationAssembly(keep.name,sim.rows,row.id,keep.district.serial,keep.headers,sim.stationGrid):{...row.unit,...(sim.stationGrid?{stationGrid:sim.stationGrid}:{}),...(keep.headers?{headers:keep.headers}:{})}')
+        rep('const match=fleetMatch(options,sim.demand,sim.measure,1950,sim.waterCap);','const match=sim.headers||sim.stationGrid?utilityMatch(sim,options):fleetMatch(options,sim.demand,sim.measure,1950,sim.waterCap);')
         rep('function workspaceCommand(k,v){',read('ui.js')+'\nfunction workspaceCommand(k,v){\n if(inSandbox()&&headerCommand(k,v))return true;')
         rep("if(k==='layerParent')return;", "if(k.startsWith('cw.')){headerField(k.slice(3),v);return}if(k==='layerParent')return;")
         rep("const marks=[],used=[];\n for(const r of unitEntries(model)){","if(S.cwPage&&model.headers)return utilityTrace();\n const marks=[],used=[];\n for(const r of unitEntries(model)){")
@@ -105,4 +112,29 @@ function openProcess(event=null){
         rep('/* Assembly studio.', '''#bay9 #sdPage .cwField{min-width:0;flex:1}#bay9 #sdPage .cwField label{display:flex;flex-direction:column;align-items:stretch;font-size:11px;white-space:nowrap}#bay9 #sdPage .cwField input{font:13px var(--sdMono);padding:6px 3px;min-width:0;width:100%}
 .cwLayout{background:#0b1d28;border:1px solid #254653;border-radius:7px;margin:7px 0;max-height:222px;overflow:auto}
 .cwLayout svg{display:block;width:100%}.cwLayout [data-sd]{cursor:pointer}.cwLayout [data-sd]:hover{filter:brightness(1.5)}
+/* Assembly studio.''')
+    if name=='assembly.js':
+        rep("function workspaceCommand(k,v){",read('grid_ui.js')+"\nfunction workspaceCommand(k,v){\n if(inSandbox()&&acCommand(k,v))return true;")
+        rep("if(k.startsWith('cw.'))", "if(k.startsWith('ac.')){acField(k.slice(3),v);return}if(k.startsWith('cw.'))")
+        rep("if(S.cwPage&&model.headers)return utilityTrace();","if(S.acPage&&model.stationGrid)return acTrace();\n if(S.cwPage&&model.headers)return utilityTrace();")
+        rep("if(S.cwPage)return headerPanel();","if(S.acPage)return acPanel();\n if(S.cwPage)return headerPanel();")
+        rep("return btn('cwPanel',model.headers?", "return btn('acPanel',model.stationGrid?'Electrical · '+(stationForecast().ac.ok?fmt(stationForecast().ac.loss,3)+' MW loss':'Check buses'):'Station electrical','','sdFull')+btn('cwPanel',model.headers?")
+        rep("if(page!=='units')S.cwPage=false;", "if(page!=='units'){S.cwPage=false;S.acPage=false}")
+        rep("case 'stationMatch':searchStation();return true;", """case 'stationBreaker':{
+   const feeder=sim.stationGrid?.edges.find(e=>e.id===+v);
+   if(!feeder)return true;
+   feeder.closed=!feeder.closed;break
+  }
+  case 'stationMatch':searchStation();return true;""")
+        rep("sim.weather=-1;sim.waterCap=null;sim.measure='cost';", "sim.stationGrid=sim.design.stationGrid?clone(sim.design.stationGrid):undefined;\n  sim.weather=-1;sim.waterCap=null;sim.measure='cost';")
+        rep("controls+table+notes+result+footer","controls+table+acDispatch(sim)+notes+result+footer")
+        rep("No shared hydraulics, startup delay, ramp limits or storage dispatch.", "Linked services and feeder losses reduce export. No startup delay, ramp limits or storage dispatch.")
+        rep("w.point.issue:sim.network?.error||", "w.point.issue:sim.ac?.error||sim.network?.error||(sim.ac?'Switchyard · '+fmt(sim.ac.loss,3)+' MW loss':'')||")
+        rep("Station totals include shared cooling transfer power, capital and service when connected.", "Station totals include connected cooling, electrical losses, auxiliary loads, capital and service.")
+        rep("function drawPlant(){",read('grid_art.js')+'\nfunction drawPlant(){')
+        rep("objects.clear();glints=[];", "objects.clear();glints=[];if(!inspection&&!cutShell&&!avWork&&!studio.S.job&&model.stationGrid)acYardArt(rig,model);")
+    if name=='hall.css' and css:
+        rep('/* Assembly studio.', '''.acBreakers{display:grid;gap:6px;border:1px solid #355263;background:#122531;padding:9px;border-radius:6px}
+.acBreakers>div{display:flex;flex-wrap:wrap;gap:6px}.acBreakers>div:last-child{max-height:85px;overflow:auto}
+#bay9 .acBreakers button.sdDanger{color:#ffb999;border-color:#a4553c}.acDiagram{max-height:242px}
 /* Assembly studio.''')

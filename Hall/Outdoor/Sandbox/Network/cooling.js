@@ -192,7 +192,7 @@ function loopPoint(result){
 // Recover the transfer load by re-solving at feasible dispatch points.
 // If a header trips, also evaluate the healthy substation on its own.
 function utilityMatch(sim,options){
- let target=sim.demand,best=null,visited=0,groups=options;
+ let failed=false,target=sim.demand,best=null,visited=0,groups=options;
  const trial={...sim,rows:sim.rows.map(r=>({...r})),series:[]};
  const score=(a,b)=>{
   if(!b)return true;
@@ -208,8 +208,9 @@ function utilityMatch(sim,options){
   const forecast=plan.net;
   const t=fleetApply(trial,plan);
   if(score(plan,best))best=plan;
-  const blocked=trial.network.blocked;
+  const blocked=trial.servicesAtSite.trip;
   if(blocked.size){
+   failed=true;
    const next=groups.map((opts,i)=>blocked.has(sim.rows[i].id)&&opts.includes(fleetZero)?[fleetZero]:opts);
    if(!next.some((o,i)=>o.length!==groups[i].length))break;
    groups=next;target=sim.demand;continue
@@ -217,5 +218,60 @@ function utilityMatch(sim,options){
   if(plan.feasible||forecast<target-1e-7)break;
   target=forecast+Math.max(.001,sim.demand-t.net)
  }
+ if(failed&&best&&!best.feasible){
+  const recovered=utilityRestore(sim,options,best,score);
+  best=recovered.best;visited+=recovered.visited
+ }
  return {...best,visited,bandEnd:sim.demand+Math.max(.5,sim.demand*.005),reduced:true}
+}
+// Discrete restoration search after a network trip. Use the exact cached
+// unit points and re-solve the connected circuits for each proposal.
+function utilityRestore(sim,options,best,score){
+ const order=options.map((a,i)=>[i,Math.max(...a.map(p=>p.net))]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ const rows=sim.rows.map(r=>({...r})),seen=new Set();
+ const budget=Math.max(90,Math.min(1100,14000/Math.max(1,sim.stationGrid?.nodes.length||0,sim.headers?.nodes.length||0)));
+ let visited=0;
+ const evaluate=picks=>{
+  const key=picks.map(p=>p.pct).join('/');
+  if(visited>=budget||seen.has(key))return;
+  seen.add(key);
+  const m={net:0,cost:0,heat:0,makeup:0,levels:picks.map(p=>p.pct)};
+  for(const [i,p] of picks.entries()){
+   const row=rows[i];row.point=p.net?p:row.cache.get((sim.weather>=0?sim.weather:row.unit.cfg.weather)*1000+100)||p;
+   row.on=!!(p.net&&!row.out);
+   for(const k of ['net','cost','heat','makeup'])m[k]+=p[k]
+  }
+  if(m.makeup>(sim.waterCap??Infinity)+1e-8)return;
+  visited++;
+  const {network,ac,trip}=stationServices(sim,rows);
+  if(trip.size||ac?.offline)return;
+  m.net-=(network?.pump||0)+(ac?.loss||0)+(ac?.load||0);
+  m.feasible=m.net>=sim.demand-1e-8;
+  if(score(m,best))best=m
+ };
+ const pick=()=>options.map((opts,i)=>opts.find(p=>p.pct===best.levels[i])||opts[0]);
+ evaluate(options.map(opts=>opts[0]));
+ for(let j=0;j<2;j++){
+  const before=best;
+  for(const i of order){
+   const choices=pick();
+   for(const p of options[i]){choices[i]=p;evaluate(choices)}
+  }
+  if(best===before||visited>=budget)break
+ }
+ // Shift load between two blocks. This can meet a cap inside the gap
+ // between a stopped machine and its lowest operating point.
+ for(const i of order)for(const k of order)if(k!==i&&visited<budget){
+  const picks=pick(),total=picks[i].net+picks[k].net;
+  const target=total+(sim.demand-best.net);
+  for(const p of options[i]){
+   if(visited>=budget)break;
+   picks[i]=p;
+   for(const aim of [target,total]){
+    const n=options[k].findIndex(v=>v.net+p.net>=aim);
+    for(const index of n<0?[options[k].length-1]:[n,n-1])if(index>=0){picks[k]=options[k][index];evaluate(picks)}
+   }
+  }
+ }
+ return {best,visited}
 }

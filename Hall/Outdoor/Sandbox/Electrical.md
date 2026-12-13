@@ -1,6 +1,6 @@
 # Electrical sandbox • from shaft to grid
 
-**Plans → Electrical one-line** opens a model of the active unit. Add a switchyard to a running reference design, or open an example. Changing an example is a normal undoable edit. The network is independent of the career and each neighboring unit.
+**Plans → Electrical one-line** opens a model of the active unit. Add a switchyard to a running reference design, or open an example. Changing an example is a normal undoable edit. For shared delivery buses and services see [Station electrical](ConnectedSystems.md#station-electrical). These tools are separate from the career.
 
 - **Junction** starts with a 230 kV export bay, three 120 MVA step-up transformers sharing a load and 50 MW of four-hour storage. Open one transformer, change radiator stages and examine losses. Select the bay and **Route to grid**. A straight route hits a wet tower. Try a turn at X 189, Z −28 or use **Find clear route**. Click a numbered mast on the 3D trace for a closer look.
 - **Crossroads** splits the drive and electrical paths between two generators, two banks and two different grid ties. Rewire one generator onto the other's transformer. An unused bank or a bank above its MVA rating is reported. Remove redundant hardware or reconnect the lines. Each generator has a destination selector and a power factor.

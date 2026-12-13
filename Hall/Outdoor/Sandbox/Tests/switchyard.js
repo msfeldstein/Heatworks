@@ -1,0 +1,27 @@
+clean();replace(northbank());choose('page','units');choose('cwPanel');choose('cwAuto');choose('cwExit');
+const baseline=JSON.stringify(model);choose('acPanel');choose('acAuto');choose('campusFit');
+const original=JSON.stringify(model),report=stationReport(model);
+check(report.ac.ok&&report.totals.ready===4&&near(report.totals.net,1275.6058,.01),'shared AC service');
+check(rig.children.some(t=>t.name==='Station switchyard'),'switchyard geometry');
+layout('station one-line');await shot(428);
+enter('ac.pick',4);choose('acTrip');check(S.report.totals.ready===3&&S.report.network.pump<5,'breaker isolates one generator');
+choose('acTrip');enter('ac.amps',2000);check(S.report.ac.error?.includes('overloaded'),'cable overload');
+act('undo');check(JSON.stringify(model)===original,'rating undo');
+enter('ac.pick',1);choose('acLocate');await shot(429);
+enter('ac.kind','load');choose('acAdd');const id=S.acPick;
+enter('ac.z',245);enter('ac.mw',35);enter('ac.to',1);choose('acLink');
+check(S.report.ac.ok&&S.report.ac.load===35&&near(S.report.totals.net+S.report.ac.loss+35,report.totals.net+report.ac.loss,.00001),'service energized');
+enter('ac.pick',id);enter('ac.kv',13.8);check(S.report.ac.error?.includes('mismatch'),'cross voltage interlock');
+enter('ac.pick',model.stationGrid.edges.at(-1).id);choose('acType');check(S.report.ac.ok,'transformed service');
+choose('acRemove');enter('ac.pick',id);choose('acRemove');
+check(validBay(model)&&S.report.totals.ready===4,'branch retired');choose('acExit');
+choose('unitFocus',2);check(model.stationGrid?.edges.length===6&&validBay(JSON.parse(JSON.stringify(model))),'unit change retains buses');
+const prior=JSON.stringify(model);choose('stationStart');await pause(440);const sim=S.stationLive;
+choose('stationTable');layout('AC board');await shot(430);
+choose('stationBreaker',4);check(sim.total.online===3&&sim.network.pump<5,'running breaker isolation');await shot(431);
+choose('stationBreaker',4);check(sim.total.online===4&&near(sim.total.net,report.totals.net),'live restore');
+choose('stationBreaker',13);check(sim.total.online===0&&sim.servicesAtSite.motorLost&&sim.total.net===0,'loss of shared cooling motor service');
+choose('stationReset');check(sim.total.online===4&&near(sim.total.net,report.totals.net),'reset original topology');
+choose('stationBreaker',6);choose('stationBack');choose('stationExit');check(JSON.stringify(model)===prior,'trial cannot edit design');
+choose('page','units');choose('acPanel');choose('acDelete');check(!model.stationGrid&&model.headers,'remove station electrical');act('undo');check(JSON.stringify(model)===prior,'undo removal');
+clean();log('SWITCHYARD DONE')
