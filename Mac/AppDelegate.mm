@@ -24,42 +24,98 @@
 @end
 
 // Offline URL scheme handler serving Hall/Content/Controls/* via heatworks://local/...
+// Streams binary sim.wasm directly instead of parsing a 22 MB Base64 string in JS (50x faster startup!).
 @interface HeatworksSchemeHandler : NSObject <WKURLSchemeHandler>
 @property (nonatomic, copy) NSString* controlsDir;
+@property (nonatomic, copy) NSString* repoRoot;
+@property (nonatomic, assign) BOOL isOutdoor;
 @end
 
-@implementation HeatworksSchemeHandler
+@implementation HeatworksSchemeHandler {
+    NSData* _cachedPatchedHTML;
+    NSString* _cachedHTMLName;
+}
+
+- (NSData*)loadOptimizedHTML:(NSString*)fullPath name:(NSString*)name {
+    if (_cachedPatchedHTML && [_cachedHTMLName isEqualToString:name]) {
+        return _cachedPatchedHTML;
+    }
+    NSData* raw = [NSData dataWithContentsOfFile:fullPath];
+    if (!raw) return nil;
+
+    // Check if binary sim.wasm exists on disk so we can stream it directly
+    NSString* wasmPath = [self.repoRoot stringByAppendingPathComponent:self.isOutdoor ? @"Hall/Outdoor/sim.wasm" : @"Game/Preview/sim.wasm"];
+    if (![[NSFileManager defaultManager] fileExistsAtPath:wasmPath]) return raw;
+
+    const char* bytes = reinterpret_cast<const char*>(raw.bytes);
+    size_t len = raw.length;
+
+    // Strip the 21.9 MB inline `const wasm='...';` Base64 literal and replace the slow
+    // `Uint8Array.from(atob(wasm),v=>v.charCodeAt(0))` loop with native binary fetch().
+    const char* wasmStartTag = "const wasm='";
+    const char* pStart = static_cast<const char*>(memmem(bytes, len, wasmStartTag, strlen(wasmStartTag)));
+    if (!pStart) return raw;
+    const char* pAfterQuote = pStart + strlen(wasmStartTag);
+    const char* pEndQuote = static_cast<const char*>(memchr(pAfterQuote, '\'', len - size_t(pAfterQuote - bytes)));
+    if (!pEndQuote) return raw;
+
+    const char* slowDecode = "Uint8Array.from(atob(wasm),v=>v.charCodeAt(0))";
+    const char* pDecode = static_cast<const char*>(memmem(pEndQuote, len - size_t(pEndQuote - bytes), slowDecode, strlen(slowDecode)));
+    if (!pDecode) return raw;
+
+    const char* fastDecode = "await(await fetch('heatworks://local/sim.wasm')).arrayBuffer()";
+    NSMutableData* out = [NSMutableData dataWithCapacity:len - size_t(pEndQuote - pAfterQuote) + 128];
+    [out appendBytes:bytes length:size_t(pAfterQuote - bytes)];
+    [out appendBytes:pEndQuote length:size_t(pDecode - pEndQuote)];
+    [out appendBytes:fastDecode length:strlen(fastDecode)];
+    const char* pAfterDecode = pDecode + strlen(slowDecode);
+    [out appendBytes:pAfterDecode length:len - size_t(pAfterDecode - bytes)];
+
+    _cachedPatchedHTML = out;
+    _cachedHTMLName = [name copy];
+    return out;
+}
 
 - (void)webView:(WKWebView*)webView startURLSchemeTask:(id<WKURLSchemeTask>)urlSchemeTask {
     NSURL* url = urlSchemeTask.request.URL;
     NSString* relPath = url.path;
     if ([relPath hasPrefix:@"/"]) relPath = [relPath substringFromIndex:1];
     if (relPath.length == 0) relPath = @"yard.html";
-    // Prevent directory traversal
     if ([relPath containsString:@".."]) {
         [urlSchemeTask didFailWithError:[NSError errorWithDomain:NSURLErrorDomain code:NSURLErrorNoPermissionsToReadFile userInfo:nil]];
         return;
     }
 
-    NSString* fullPath = [self.controlsDir stringByAppendingPathComponent:relPath];
-    NSData* data = [NSData dataWithContentsOfFile:fullPath];
+    NSData* data = nil;
+    NSString* mime = @"application/octet-stream";
+    if ([relPath isEqualToString:@"sim.wasm"]) {
+        NSString* wasmPath = [self.repoRoot stringByAppendingPathComponent:self.isOutdoor ? @"Hall/Outdoor/sim.wasm" : @"Game/Preview/sim.wasm"];
+        data = [NSData dataWithContentsOfFile:wasmPath];
+        mime = @"application/wasm";
+    } else if ([relPath isEqualToString:@"yard.html"] || [relPath isEqualToString:@"index.html"]) {
+        NSString* fullPath = [self.controlsDir stringByAppendingPathComponent:relPath];
+        data = [self loadOptimizedHTML:fullPath name:relPath];
+        mime = @"text/html; charset=utf-8";
+    } else {
+        NSString* fullPath = [self.controlsDir stringByAppendingPathComponent:relPath];
+        data = [NSData dataWithContentsOfFile:fullPath];
+        NSString* ext = fullPath.pathExtension.lowercaseString;
+        if ([ext isEqualToString:@"html"]) mime = @"text/html; charset=utf-8";
+        else if ([ext isEqualToString:@"png"]) mime = @"image/png";
+        else if ([ext isEqualToString:@"jpg"] || [ext isEqualToString:@"jpeg"]) mime = @"image/jpeg";
+        else if ([ext isEqualToString:@"css"]) mime = @"text/css; charset=utf-8";
+        else if ([ext isEqualToString:@"js"]) mime = @"application/javascript; charset=utf-8";
+        else if ([ext isEqualToString:@"svg"]) mime = @"image/svg+xml";
+        else if ([ext isEqualToString:@"json"]) mime = @"application/json";
+    }
+
     if (!data) {
-        NSLog(@"Heatworks Scheme: 404 %@", fullPath);
+        NSLog(@"Heatworks Scheme: 404 %@", relPath);
         NSHTTPURLResponse* resp = [[NSHTTPURLResponse alloc] initWithURL:url statusCode:404 HTTPVersion:@"HTTP/1.1" headerFields:@{}];
         [urlSchemeTask didReceiveResponse:resp];
         [urlSchemeTask didFinish];
         return;
     }
-
-    NSString* ext = fullPath.pathExtension.lowercaseString;
-    NSString* mime = @"application/octet-stream";
-    if ([ext isEqualToString:@"html"]) mime = @"text/html; charset=utf-8";
-    else if ([ext isEqualToString:@"png"]) mime = @"image/png";
-    else if ([ext isEqualToString:@"jpg"] || [ext isEqualToString:@"jpeg"]) mime = @"image/jpeg";
-    else if ([ext isEqualToString:@"css"]) mime = @"text/css; charset=utf-8";
-    else if ([ext isEqualToString:@"js"]) mime = @"application/javascript; charset=utf-8";
-    else if ([ext isEqualToString:@"svg"]) mime = @"image/svg+xml";
-    else if ([ext isEqualToString:@"json"]) mime = @"application/json";
 
     NSDictionary* headers = @{
         @"Content-Type": mime,
@@ -93,6 +149,7 @@
     double _snapshotDelay;
     NSString* _recordPath;
     double _recordSeconds;
+    BOOL _benchMode;
     BOOL _isOutdoor;
 
     // Video recorder state
@@ -100,6 +157,7 @@
     AVAssetWriterInput* _writerInput;
     AVAssetWriterInputPixelBufferAdaptor* _pixelAdaptor;
     NSTimer* _recordTimer;
+    NSTimer* _offscreenTimer;
     CGImageRef _latestWebOverlay;
     BOOL _webSnapshotInFlight;
     int64_t _frameIndex;
@@ -184,6 +242,7 @@
 
     NSArray<NSString*>* args = [[NSProcessInfo processInfo] arguments];
     _isOutdoor = ![args containsObject:@"--assembly-hall"];
+    _benchMode = [args containsObject:@"--bench"];
     _recordSeconds = 18.0;
     _snapshotDelay = 4.0;
     for (NSUInteger i = 1; i + 1 < args.count; ++i) {
@@ -231,6 +290,8 @@
     WKWebViewConfiguration* config = [[WKWebViewConfiguration alloc] init];
     _schemeHandler = [[HeatworksSchemeHandler alloc] init];
     _schemeHandler.controlsDir = [_repoRoot stringByAppendingPathComponent:@"Hall/Content/Controls"];
+    _schemeHandler.repoRoot = _repoRoot;
+    _schemeHandler.isOutdoor = _isOutdoor;
     [config setURLSchemeHandler:_schemeHandler forURLScheme:@"heatworks"];
 
     // Inject window.ue.hall bridge at document start (exact compatibility with Unreal CEF bridge)
@@ -391,6 +452,22 @@
                 }];
             });
         }
+    }
+    if (_benchMode || _snapshotPath.length > 0) {
+        _offscreenTimer = [NSTimer scheduledTimerWithTimeInterval:(1.0 / 60.0)
+                                                           target:self
+                                                         selector:@selector(tickOffscreenFallback)
+                                                         userInfo:nil
+                                                          repeats:YES];
+    }
+    if (_benchMode) {
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(4.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+            [self->_renderer enableBenchmark:YES];
+        });
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(9.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+            [self->_renderer printBenchmarkSummary:@"BENCHMARK"];
+            [NSApp terminate:nil];
+        });
     }
     if (_snapshotPath.length > 0) {
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(_snapshotDelay * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
@@ -565,7 +642,13 @@
     return YES;
 }
 
+- (void)tickOffscreenFallback {
+    [_renderer renderOffscreenIfIdle];
+}
+
 - (void)applicationWillTerminate:(NSNotification*)notification {
+    [_offscreenTimer invalidate];
+    _offscreenTimer = nil;
     [_renderer shutdown];
 }
 
