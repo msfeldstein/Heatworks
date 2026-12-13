@@ -4,7 +4,7 @@ Active development in the Unreal project. Career, saved designs and the public p
 
 ## 0.2 · Plant Designer
 
-In progress. [Controls and test evidence](PlantDesigner.md). The interactive CAD, terrain, hall and routing additions are integrated. Remaining work includes pipe fabrication and general junctions, detailed cross-system checks and the end-to-end run.
+In progress. [Controls and test evidence](PlantDesigner.md). The interactive CAD, terrain, hall and routing additions are integrated. Fabrication, grading, access checks and route comparisons have dedicated test evidence. Remaining work includes general junctions, detailed cross-system checks and the end-to-end run.
 
 - [ ] CAD editing. Existing translation grips, coordinates, parallel views, snapping and selection sets. Add rotation grips, fine increments, driving dimensions and constraints, simultaneous views, arbitrary clipping, transparent and exploded views, nested assembly tree, layers, mirrored and linked instances, structural grid and foundation snapping.
 - [ ] Piping. Connect tees, wyes, reducers, manifolds, editable spools, flanges and welds. Material, schedule, insulation and jacket choices. Slopes, underground runs, sleeves, expansion loops and joints, supports, anchors and hangers. Rack routing with price, pressure, distance and access objectives.
@@ -26,12 +26,16 @@ In progress. [Operating guide, simplifications and test evidence](LivingPowerSta
 
 ## 0.5 · Industrial Realism
 
+In progress. [Equipment notebook](IndustrialRealism.md). The water-cooled condenser has an optional physical bundle editor with adjustable geometry, hydraulic and thermal response, air extraction, hotwell storage and a cutaway. Other equipment, environments, presentation and end-to-end testing remain open.
+
 - [ ] Equipment sizing drives dimensions, routing, access and costs. Turbine casing, split flow, blades, diaphragms, rotor, bearings, exhaust, seals, turning gear, moisture separation, reheat and last stage. Condenser bundles, tube design, waterboxes, passes, shells, pressure zones, hotwell, air removal, fouling and plugging.
 - [ ] Steam generators, deaerators, heater zones, pump stages, impellers, motors, generators, compressor and gas turbines, multi-pressure HRSG, tower fill and fans, water treatment, switchgear and motor controls. Inspect and configure each family.
 - [ ] Environment. Larger terrains and diverse playing conditions in river valley, Great Lakes, desert, mountain, coastal harbor, volcanic and boreal locations. Geology, vegetation, wetland, shores, water, reflections, settlements and distant infrastructure. Sun, clouds, haze, rain, storms, snow, fog, seasons and engineering consequences.
 - [ ] Presentation. First-person inspection, local machinery audio and vibration. Concrete, metal, fasteners, joints, identification bands, equipment tags, cladding, weathering, signs, cables and lighting. Check detail and rendering cost at eye level and from across a station.
 
 ## 0.6 · Engineering Lab
+
+In progress. The [condenser validation](IndustrialRealism.md) and [dynamic network trials](LivingPowerStation.md) cover portions of the physics and failures. Full reference checks, studies, output formats and optimization remain open.
 
 - [ ] Independent benchmarks. Off-design maps, pressure vs flow, two-phase and leakage, physical exchangers and condenser vacuum, hydraulic balance, terminal temperature differences and drain approaches, blowdown and makeup, cooling psychrometrics, degradation, transformer and generator performance and auxiliary demand.
 - [ ] Interactive study tools. T–s and h–s, Sankey and exergy, composite curves, pump vs system curves, heat balances, maps, scenario copies, comparison and reports.

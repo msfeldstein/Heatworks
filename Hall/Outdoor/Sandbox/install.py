@@ -814,3 +814,6 @@ function workspaceCommand(k,v){
 
     from .Dynamics.install import install_dynamics
     install_dynamics(name,rep,asset,css)
+
+    from .Industrial.install import industrial
+    industrial(name,rep,asset,css)
