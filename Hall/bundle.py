@@ -81,6 +81,18 @@ page=page.replace('in this browser','on this computer').replace('Browser storage
 target=out/('yard.html' if outdoor else 'index.html')
 if outdoor:
     page=page.replace('PREPARING ASSEMBLY HALL','PREPARING OUTDOOR SITE')
+def check_module(html):
+    # Validate the assembled JS too. Template substitutions can break a
+    # syntactically valid fragment. Keep the last working UI on failure.
+    import shutil, subprocess
+    node=shutil.which('node')
+    if not node:return
+    js=html.split('<script type="module">')[-1].split('</script>')[0]
+    run=subprocess.run([node,'--input-type=module','--check'],input=js.encode('utf8'),capture_output=True)
+    if run.returncode:
+        err=run.stderr.decode('utf8','replace').splitlines()
+        raise ValueError('Invalid assembled JavaScript\n'+'\n'.join(x[:240] for x in err[:10]))
+if outdoor:check_module(page)
 target.write_text(page,encoding='utf8')
 if '--test' in sys.argv and outdoor:
     hook=' return {enter:enter9,render:render9,'
@@ -148,6 +160,7 @@ if '--test' in sys.argv and outdoor:
         test=change(test,'/*VALLEY_SHOTS*/',text('valley_shots.js',here/'Outdoor'))
     if '--water-shots' in sys.argv:
         test=change(test,'/*WATER_SHOTS*/',text('water_shots.js',here/'Outdoor'))
+    check_module(test)
     (out/'yard-test.html').write_text(test,encoding='utf8')
 elif '--test' in sys.argv:
     # Keep every regression run isolated from real projects, including site and library.

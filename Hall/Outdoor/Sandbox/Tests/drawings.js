@@ -1,0 +1,24 @@
+clean();replace(lakeshore());choose('page','layout');sdSelect([4,5,12]);choose('focusSelection');choose('cadToggle');
+await pause(300);
+const panes=[...$('hwViews').querySelectorAll('svg[data-plane]')];
+check(panes.length===3&&panes.every(o=>o.clientHeight>35&&o.querySelector('[data-machine]')),'three technical panes');
+const one=panes[0].querySelector('[data-machine="5"] rect');
+fire(one,'pointerdown',0,0);fire(one,'pointerup',0,0);
+check(sel===5&&S.ids.length===1,'drawing selects LP2');
+choose('cadFit');await pause(150);
+const prev=panes[1].innerHTML,stable=panes[0].innerHTML;
+const r=panes[1].getBoundingClientRect();
+panes[1].dispatchEvent(new WheelEvent('wheel',{bubbles:true,cancelable:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2,deltaY:-150}));
+await pause(170);check(prev!==panes[1].innerHTML&&stable===panes[0].innerHTML,'drawing zoom independent');
+sdSelect([4,5,12]);choose('cadFit');await pause(180);
+layout('multiview');await shot(403);
+const ring=root.querySelector('[data-grip="part:yaw"] circle'),box=ring.getBoundingClientRect(),px=box.left+box.width/2,py=box.top+box.height/2;
+check(document.elementFromPoint(px,py)?.closest('[data-grip]')?.dataset.grip==='part:yaw','ring reachable');
+const original=JSON.stringify(model);
+fire(ring,'pointerdown',px,py);fire(root,'pointermove',px-17,py+97);
+check(S.drag?.move?.turn===1&&S.drag.move.inside&&JSON.stringify(model)===original,'turn preview');
+await shot(404);
+fire(root,'pointerup',px-17,py+97);check(find(5).r===1&&near(find(5).z,20),'quarter turn');
+act('undo');check(JSON.stringify(model)===original,'undo turn');
+choose('cadToggle');await pause(100);check($('hwViews').hidden,'drawings close');
+clean();log('DRAWINGS DONE')

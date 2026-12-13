@@ -1,0 +1,23 @@
+clean();replace(lakeshore());choose('page','tree');sdSelect([2,4,5,10,12]);const before=JSON.stringify(model);
+choose('layerNew');$('hwLayerName').value='Power train';choose('layerSubmit');
+check(model.layers.length===1&&model.layers[0].ids.length===5,'first layer');
+sdSelect([4,5,12]);choose('layerNew');$('hwLayerName').value='LP deck';enter('layerParent',1);choose('layerSubmit');
+check(validBay(model)&&model.layers[0].ids.length===2&&model.layers[1].parent===1,'nested assembly');
+choose('layerPick',1);check(S.ids.length===5,'nested selection');
+choose('layerMask',2);check(!objects.has(4)&&objects.has(2)&&solution.solved,'hide child geometry');
+choose('layerMask',1);check(!objects.has(2)&&objects.has(3),'hide assembly');
+choose('layerMask',1);check(objects.has(4)&&objects.has(2),'show assembly');
+choose('layerPick',2);choose('treeFrameAll');layout('tree layers');await shot(405);
+choose('treeArrange');choose('cadLinked');
+choose('stampMirror','x');check(S.stamp.mx&&S.stamp.plan.parts[0].r===2,'mirror');
+for(const t of root.querySelectorAll('[data-coordinate="plan"]'))t.value=({x:-180,y:27,z:50})[t.dataset.dim];
+choose('stampMove');choose('stampFocus');await shot(406);choose('stampCommit');
+check(model.patterns?.length===3&&model.layers.length===4&&validBay(model),'linked copies');
+const other=S.ids[0];check(find(other).x===-180&&find(other).r===2,'new anchor');
+edit(()=>find(4).eta=86,'Re-rate');
+check(find(other).eta===86&&find(other).x===-180&&find(other).r===2,'linked adjustment');
+sdSelect([other]);choose('page','layout');choose('cadDetach');
+edit(()=>find(4).eta=84,'Independent');check(find(other).eta===86,'detach');
+for(let i=0;i<6;i++)act('undo');
+check(JSON.stringify(model)===before,'assembly undo');
+clean();log('ORGANIZATION DONE')

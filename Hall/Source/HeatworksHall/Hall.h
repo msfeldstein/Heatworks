@@ -68,6 +68,18 @@ private:
     UPROPERTY() TMap<int64,TObjectPtr<UInstancedStaticMeshComponent>> Groups;
     TSharedPtr<SWebBrowser> Controls;
     UStaticMesh* Turn(const TArray<FVector2D>& Profile,int Sides=48,bool TowerUV=false,double SweepFraction=1.);
+    UPROPERTY() TObjectPtr<UMaterialInterface> DesignSection;
+    UPROPERTY() TObjectPtr<UMaterialInterface> DesignGhost;
+    UPROPERTY() TMap<int64,TObjectPtr<UMaterialInterface>> OriginalMaterials;
+    UPROPERTY() TMap<int32,TObjectPtr<UMaterialInstanceDynamic>> DesignMaterials;
+    TMap<int32,uint32> DesignStamps;
+    TArray<int32> DesignPipes;
+    int32 DesignMode=0;
+    uint32 DesignRevision=1;
+    FLinearColor DesignAxis=FLinearColor(0,0,1,1);
+    float DesignOffset=0.f,DesignFade=.15f;
+    void DesignView(const float* Data);
+    UMaterialInterface* DesignFinish(uint32 Tint,UMaterialInterface* Original);
     void Scene(int32 Layer,const float* Input,int32 N);
     void Sweep(const float* Data,int32 Count,bool Trace=false);
     // A drive can span several machines on a shared shaft. The meshes

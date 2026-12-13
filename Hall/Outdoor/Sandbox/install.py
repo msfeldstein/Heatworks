@@ -808,3 +808,6 @@ function workspaceCommand(k,v){
    };return
   }
 """)
+
+    from .Designer.install import designer
+    designer(name,rep,splice,asset,css)

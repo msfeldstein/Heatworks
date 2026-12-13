@@ -114,6 +114,7 @@ static TArray<double> Grid(bool Along){
     }
     if(Along)Space.Append({-714.,-700.,-679.,-608.,608.,653.,683.,750.,767.,777.,787.,803.});
     else Space.Append({-1590.,-1570.,-1510.,-750.,-742.,264.,270.,287.,548.,564.,570.,671.,691.});
+    if(Along)Space.Append({-600.,600.});else Space.Append({-1500.,300.});
     Space.Sort();
     for(int i=Space.Num()-1;i>0;--i)if(Space[i]-Space[i-1]<.041)Space.RemoveAt(i);
     return Space;
@@ -157,6 +158,7 @@ static void CollectSurvey(const TArray<double>& Xs,const TArray<double>& Zs,cons
     HeightMap=FBase64::Encode(reinterpret_cast<const uint8*>(Data.GetData()),Data.Num()*4);
     UE_LOG(LogTemp,Display,TEXT("Valley survey %d x %d"),Bx-Ax+1,Bz-Az+1);
 }
+#include "PadMesh.inl"
 static void Surface(AActor* Owner,UMaterialInterface* M,const TArray<double>& Xs,const TArray<double>& Zs,int Kind){
     const int Cols=Xs.Num(),Rows=Zs.Num();
     TArray<FVector> V,N;TArray<FVector2D> UV;
@@ -169,6 +171,9 @@ static void Surface(AActor* Owner,UMaterialInterface* M,const TArray<double>& Xs
         const FLinearColor C=Kind==0?Vegetation(X,Z,H):Kind==1?FLinearColor(float(Blend(0.,32.,-Bank(X,Z))),0,0):FLinearColor::White;
         Pigments.Add(C.ToFColor(false));
         if(i>0&&j>0){
+            // Remove the level plot from the immutable ground and river.
+            // The editable surface replaces it. Never reveal water under the plant.
+            if(Kind<2&&Xs[i-1]>=-1500.&&X<=300.&&Zs[j-1]>=-600.&&Z<=600.)continue;
             const int k=j*Cols+i;
             Faces.Append({k-Cols-1,k-1,k-Cols,k-Cols,k-1,k});
         }
@@ -475,8 +480,14 @@ AActor* BuildHeatworksValley(UWorld* World, UMaterialInterface* Fallback){
     auto* Owner=World->SpawnActor<AActor>();
     const auto Xs=Grid(false),Zs=Grid(true);
     Surface(Owner,Material(TEXT("Terrace"),Fallback),Xs,Zs,0);
+    auto* Pad=Make<UProceduralMeshComponent>(Owner);
+    Pad->ComponentTags.Add(TEXT("CivilPad"));
+    Pad->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    Pad->SetMaterial(0,Material(TEXT("Terrace"),Fallback));
+    PadMesh(Pad,nullptr,0);Pad->RegisterComponent();
     TArray<double> River;
     for(double X=-1260.;X<=2180.;X+=X< -70.||X>965.?82.:4.)River.Add(X);
+    River.AddUnique(300.);River.Sort();
     Surface(Owner,Material(TEXT("Riffle"),Fallback),River,Zs,1);
     const TArray<double> Sky={-64000.,64000.};
     Surface(Owner,Material(TEXT("Cirrus"),Fallback),Sky,Sky,2);
@@ -502,4 +513,12 @@ UStaticMesh* SitePlantMesh(AActor* Owner, int Key){
     return nullptr;
 }
 
+void EditYardTerrain(AActor* Owner,const float* Cuts,int Count){
+    if(!Owner||Count<0||Count>512||Count%4!=0)return;
+    TInlineComponentArray<UProceduralMeshComponent*> Meshes;
+    Owner->GetComponents(Meshes);
+    for(auto* Mesh:Meshes)if(Mesh&&Mesh->ComponentHasTag(TEXT("CivilPad"))){
+        HeatworksValley::PadMesh(Mesh,Cuts,Count);return;
+    }
+}
 FString YardSurvey(){return HeatworksValley::HeightMap;}

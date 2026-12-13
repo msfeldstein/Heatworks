@@ -183,6 +183,8 @@ void AHallHUD::BeginPlay(){
         }
         UE_LOG(LogTemp,Display,TEXT("Yard finishes spool %d precast %d lamp %d sky %d"),int(!!SpoolFinish),int(!!Precast),int(!!Fixture),int(!!SkyDome));
         SetYardLight(0);
+        DesignSection=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Heatworks/M_CadSection.M_CadSection"));
+        DesignGhost=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Heatworks/M_CadGhost.M_CadGhost"));
         EquipmentFinish=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Heatworks/M_EquipmentFinish.M_EquipmentFinish"));
         UE_LOG(LogTemp,Display,TEXT("Equipment finish loaded: %s"),EquipmentFinish?TEXT("yes"):TEXT("fallback"));
     }
@@ -248,6 +250,8 @@ void AHallHUD::Receive(const FString& Layer,const FString& Packet){
         return;
     }
 #endif
+    if(Layer==TEXT("earth")&&IsPlantYard()){EditYardTerrain(Valley.Get(),F,Num);return;}
+    if(Layer==TEXT("designer")&&IsPlantYard()&&Num==6){DesignView(F);return;}
     if(Layer==TEXT("capture")&&IsPlantYard()&&IsHallQA()&&Num==1){
         const int32 Pose=FMath::Clamp(int32(F[0]),1,990);
         FScreenshotRequest::RequestScreenshot(FString::Printf(TEXT("Outdoor%d.png"),Pose),Pose>=41,false);
@@ -399,6 +403,8 @@ void AHallHUD::Tick(float DeltaSeconds){
     Scene(3,RotorScene.GetData(),RotorScene.Num());
 }
 
+#include "DesignView.inl"
+
 void AHallHUD::Scene(int32 Layer,const float* F,int32 N){
     const double StartedAt=FPlatformTime::Seconds();
     TArray<FVector> Lamps;
@@ -472,7 +478,11 @@ void AHallHUD::Scene(int32 Layer,const float* F,int32 N){
                 M->SetVectorParameterValue(TEXT("Color"),FLinearColor(.32f,.361f,.366f,1.f));
                 M->SetScalarParameterValue(TEXT("Plate"),Tint==0x70adbb?1.f:0.f);
             }
-            if(!Foliage)Ptr->SetMaterial(0,M);
+            if(!Foliage){
+                const bool Target=IsPlantYard()&&(Layer==1||Layer==3||Layer==4||Layer==5);
+                if(Target)OriginalMaterials.Add(Key,M);
+                Ptr->SetMaterial(0,Target?DesignFinish(Tint,M):M);
+            }
             if(Layer>=6)Ptr->SetVisibility(Explore);
             Ptr->RegisterComponent();
         }
@@ -587,6 +597,7 @@ void AHallHUD::Sweep(const float* Data,int32 Count,bool Trace){
         return;
     }
     Pipework->ClearAllMeshSections();
+    DesignPipes.Reset();
     int Section=0;
     for(auto& Pair:Tubes){
         auto& B=Pair.Value;
@@ -612,7 +623,8 @@ void AHallHUD::Sweep(const float* Data,int32 Count,bool Trace){
             M->SetVectorParameterValue(TEXT("Color"),FLinearColor::FromSRGBColor(FColor((C>>16)&255,(C>>8)&255,C&255)));
             Finish=M;
         }
-        Pipework->SetMaterial(Section++,Finish);
+        DesignPipes.Add(Pair.Key);
+        Pipework->SetMaterial(Section++,DesignFinish(C,Finish.Get()));
     }
 }
 
