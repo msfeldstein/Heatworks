@@ -74,7 +74,7 @@ static constexpr SourceData Sources[]={
 #include "Network.inl"
 static int Dist(int a,int b){return a>b?a-b:b-a;}
 void Station::Reset(int preset){
-    OutdoorSupply=0;GridLossMW=-1;GridCapital=GridService=0;CellDutyMW=CellDriveMW=CellInstalled=0;
+    OutdoorSupply=0;SiteExtensionMW=0;GridLossMW=-1;GridCapital=GridService=0;CellDutyMW=CellDriveMW=CellInstalled=0;
     CondenserLimit=CondenserDelta=0;Concentration=4;
     for(auto& route:Legs)route=RouteDuty{};
     Blueprint=TrainSpec{};Trace=TrainTrace{};FailedTrain=0;ExistingPlant=0;AssemblyMetres=-1;OutdoorPipeCost=-1;RiverCrossing=0;NaturalDraft=false;OutdoorFanFactor=1;DispatchFraction=1;AssemblyEfficiency=.985;CirculatorEfficiency=CirculatorRating=0;AssemblyOverload=false;
@@ -419,6 +419,7 @@ void Station::Solve(){
         const double referenceFans=cells?CellDriveMW:(bp||river||(outdoor&&NaturalDraft&&mode==Wet))?0:mode==Wet?wetFan:mode==Dry?rejected*.1575/16:hybridMW-referencePump;
         const double fans=referenceFans*(outdoor?OutdoorFanFactor:1.);
         if(outdoor&&GridLossMW>=0)losses=GridLossMW;
+        if(outdoor)site+=SiteExtensionMW; // Player-installed hall ventilation beyond baseline services.
         const double aux=handling+draft+cleanup+site+losses+cycle+circulation+fans+pipeLoad;
         const double net=gross-aux;
         const double consumed=rejected*(mode==Wet?1.65:mode==Hybrid?.63:0);

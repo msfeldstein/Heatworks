@@ -119,7 +119,8 @@ API(yardGrid) int yardGrid(double losses,double capital,double service){
     return 1;
 }
 API(yardPiping) void yardPiping(int metres,double cost,int natural,double crossing,int supply,
-    double heat,double steam,double fuel,double cap,double hours,double aux,double cells,double drive,double costCells){
+    double heat,double steam,double fuel,double cap,double hours,double aux,double cells,double drive,double costCells,double siteMW){
+    run.SiteExtensionMW=siteMW>=0&&siteMW<=100?siteMW:0;
     run.BasinUse=run.BasinDraw=run.BasinRise=run.BasinOut=run.BasinIn=run.BasinRate=-1;
     run.CellDutyMW=cells>0&&cells<5000?cells:0;
     run.CellDriveMW=drive>=0&&drive<100?drive:0;

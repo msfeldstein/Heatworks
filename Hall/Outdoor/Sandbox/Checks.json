@@ -1,6 +1,6 @@
 {
-  "productionSHA256": "6cf7b90905d0e1324150525a20c7a3c0c8cb4bb87c71a7a883ac41f8c89b7a12",
-  "readOnlyDraft": true,
+  "productionSHA256": "fb1c8548fb469d6d564c6056eaf2eb0e1a6030b7b7e2b49cd2e10413a08df7c7",
+  "readOnlyDraft": false,
   "checks": {
     "test_navigation.cjs": {
       "exit": 0,
@@ -48,12 +48,12 @@
       "exit": 0,
       "output": [
         "Riverbend No. 1 11 symbols 15 lines 4 ms",
-        "Twin flow 14 symbols 20 lines 4 ms",
+        "Twin flow 14 symbols 20 lines 8 ms",
         "Nuclear steam 11 symbols 15 lines 1 ms",
         "Combined cycle 11 symbols 15 lines 1 ms",
-        "Geothermal flash 9 symbols 12 lines 0 ms",
+        "Geothermal flash 9 symbols 12 lines 1 ms",
         "Riverbend No. 1 11 symbols 16 lines 1 ms",
-        "Large custom train layout 118 symbols 234 lines 31 ms",
+        "Large custom train layout 118 symbols 234 lines 33 ms",
         "Large custom train layout 160 symbols 234 lines 23 ms",
         "Missing main pipe 11 symbols 14 lines 1 ms"
       ]
@@ -67,7 +67,7 @@
     "Studio/checks.cjs": {
       "exit": 0,
       "output": [
-        "PASS 10 plants 180 duty points 54 expected lockouts 124 pinned runs max imbalance 1.6004975122996257e-12 MW and legacy draft"
+        "PASS 10 plants 180 duty points 54 expected lockouts 124 pinned runs max imbalance 1.6004975122996257e-12 MW"
       ]
     },
     "Studio/panels.cjs": {
@@ -116,6 +116,31 @@
         "  \"saturatedBoreMM\": 130.28091036930766,",
         "  \"superheatedBoreMM\": 114.70309959626903",
         "}"
+      ]
+    },
+    "Sandbox/Tests/driving.cjs": {
+      "exit": 0,
+      "output": [
+        "PASS driving dimensions: chains, rotation, arrays, reverse, locks, ranges, roundtrip and pruning"
+      ]
+    },
+    "Sandbox/Tests/organization.cjs": {
+      "exit": 0,
+      "output": [
+        "PASS layer membership, invalid trees, linked arrays, conflicts, reflection and persistence"
+      ]
+    },
+    "Sandbox/Tests/earth.cjs": {
+      "exit": 0,
+      "output": [
+        "Lakeshore net before/after MW 1059.9434976293473 1059.8762181215977 cut m³ 4252.5 estimate 402746.4",
+        "PASS pit roundtrip, boundaries, lock, slab, cut and fill, cost, paving partition and plan transforms"
+      ]
+    },
+    "Sandbox/Tests/framing.cjs": {
+      "exit": 0,
+      "output": [
+        "PASS 17 ventilation load points, 5 frame spacings, hatch sweep, grid, lifts, 4 rotations, retaining wall and extension"
       ]
     },
     "Sandbox/Tests/grid_balance.cjs": {

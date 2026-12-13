@@ -9,7 +9,7 @@ check(civilCost(model)>price&&solution.solved&&!solution.faults.length&&Math.abs
 check(travelHeight(-5,0,true)===-7&&travelHeight(-28,0,true)>=0,'walk datum');
 check(JSON.stringify(model)!==original,'earth revision');
 sdSelect([6]);choose('page','tree');choose('treeIsolate');choose('treeFrameAll');await shot(411);
-choose('treeShow');choose('page','site');choose('soilEdit',0);choose('soilRemove');
+choose('treeShow');choose('page','parts');choose('page','site');choose('soilEdit',0);choose('soilRemove');
 check(!model.grades&&find(6).y===0,'reverse grade');
 act('undo');check(find(6).y===-7&&validBay(model),'undo grade');
 act('undo');check(JSON.stringify(model)===original&&near(s(0),power),'restore duty');

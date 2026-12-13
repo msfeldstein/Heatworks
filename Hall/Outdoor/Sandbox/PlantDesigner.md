@@ -20,3 +20,21 @@ Select a group in Layout. Open **Section & exploded view** to move a cut plane t
 - `Tests/organization.cjs` checks hierarchy membership, invalid parents, cycle rejection, layer and equipment ID remapping, linked updates and conflicts, and mirror transforms.
 - Unreal runs **DesignerDriving** and **DesignerDrawing** exercised the Lakeshore LP chain, all drawing panes and a viewport rotation with undo at 1536 × 900. **DesignerOrganization** covered the nested tree, visibility, linked mirror placement, independent editing and existing plan tests at 1280 × 720.
 - **DesignerSection4** exercised those tools together with section, transparency and assembly spread at 1280 × 720. Returning to the solid view preserved original positions and power. Earlier tests found an undo visibility regression and a generated script syntax error. The bundle compiler now validates the full assembled module with Node when available.
+
+## Civil design and inspection
+
+Use **Site → Earthworks**. Select a condenser, then choose **Fit base**. Change finished elevation, width, depth, slab thickness and the two unit rates before applying. **Seat** places the selection on the finished surface. **Draw pit** starts from a free rectangle. The renderer cuts the editable terrain and apron instead of hiding buried equipment. Retaining walls and the working floor follow the same footprint as the earthwork quantity estimate. Deck, pump and pipe elevations feed the existing plant model. Buried bases cannot leave the excavation. The tool screens simple rectangular retained cuts and raised slabs. Earthmoving and concrete rates are editable game assumptions. It does not simulate soils or groundwater.
+
+**Site → Maintenance clearances** checks a casing lift or an axial withdrawal volume. Pick a machine and an end. Highlighted conflicts include nearby equipment, unrelated lines in the active unit, retaining walls and turbine halls. Extend a pit using the proposed change and check the result before accepting. Handling volumes are approximations. Individual steel members, personnel space, load capacity and rigging need separate review.
+
+**Site → Enclose train → Build out interior** adds a configurable steel grid, floor, lift, laydown strip, removable roof bay, conduit, cable trays and ventilation. Under Layout, **Snap XZ** finds a nearby grid or foundation point. **Seat XYZ** includes level. Choose **Walk to lift** and press **G** near a landing to travel. The floor has openings at equipment and pipe intersections. Each additional ventilation bank adds an assumed 15 kW to online site services. Structural quantities and allowances are exploratory estimates.
+
+## Routing
+
+On a line, open **Pipes → Find path → Compare corridors**. Switch the objective among length, installed cost, pressure drop and service access. A proposal is solved on a copy. Filtered duplicates share the same path. Clear routes rank before routes with conflicts. Choose an option for a full preview, then apply or cancel. This ranks sampled corridors and makes no claim to a global optimum.
+
+## Further verification
+
+- **DesignerEarth2** tested a 7 m cut below Lakeshore’s condenser, checked the walk surface, restoration, pricing, pipe changes, history and the CAD suite in Unreal at 1440 × 900. Separate numerical tests cover soil volumes, paving, support, offsets and rotated copies. A 30 × 21 m slab at −6 m with 0.75 m slab thickness gives 4,252.5 m³ excavation and 683.76 m³ concrete. At the initial game rates the allowance is $402,746.40.
+- **DesignerService** and **DesignerFrame** passed the obstruction, extension, hall, lift and original elevated-access tests across the two sessions. A 27 m lift traveled both ways. Seven ventilation banks reduced export by 105 kW. The automated load sweep tested 0 through 16 banks and the full model suite passed 17 checks before the route comparison tools were added.
+- **DesignerRoutes** verified choice, pressure vs cost, installation and undo plus existing route and station conflict tests. On Lakeshore’s L02, the lower steelwork proposal was 55.91 m, $5.65M and 5.81 kPa loss. The direct search returned 58.26 m, $6.01M and 4.55 kPa loss. These are simulation results at the test design point.

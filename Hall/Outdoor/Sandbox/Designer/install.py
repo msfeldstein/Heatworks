@@ -160,7 +160,7 @@ def designer(name,rep,splice,asset,css):
         rep('JSON.stringify([config,pad,cover,','JSON.stringify([config,pad,cover,model.grades,')
         rep('for(const [j,p] of config.runs.entries())lanePainter','for(const g of model.grades||[])retainedGrade(deck,g);\n for(const [j,p] of config.runs.entries())lanePainter')
         rep("if(sectionOpen){rotorDisplay(p,g);return}", """if(sectionOpen){rotorDisplay(p,g);return}
- if(studio.S.reviewCAD&&studio.inspectionCAD.ids.includes(p.id)&&studio.inspectionCAD.ids.length<=24)rotorDisplay(p,g,true);""")
+ if(typeof studio!=='undefined'&&studio.S.reviewCAD&&studio.inspectionCAD.ids.includes(p.id)&&studio.inspectionCAD.ids.length<=24)rotorDisplay(p,g,true);""")
         rep("function rotorDisplay(p,g){","function rotorDisplay(p,g,internal=false){")
         rep("// Lower casing as open longitudinal staves with a machined split joint.","if(!internal){ // Upper cover is still fitted for an arbitrary section.")
         rep("if(gen){\n  shaft(spin('machineCan'", "}\n if(gen){\n  shaft(spin('machineCan'")
@@ -198,3 +198,95 @@ def designer(name,rep,splice,asset,css):
   if(grade)return grade.y
  }
  let y=Math.max(surveyGrid.water,fieldHeight(x,z));""")
+
+    if name=='assembly-model.js':
+        rep('function validLayout(b){',read('handling.js')+'\nfunction validLayout(b){\n if(b.parts.some(p=>p.pullSide!==undefined&&p.pullSide!==-1&&p.pullSide!==1))return false;')
+        rep("'id','k','x','y','z','r','alias','fixed','electrical'", "'id','k','x','y','z','r','alias','fixed','pullSide','electrical'")
+        rep("function tubeClearance(p){","""function tubeClearance(p){
+ if(model.grades?.length||p.pullSide||shopEntries(model).length){
+  const issues=serviceStudy(model,p,solution?.paths).obstructions;
+  return issues.length?'<p class="warn12">Tube removal · '+issues.map(o=>txt(o.note)).join(', ')+'. See Site → Maintenance clearances.</p>':pair('Tube removal axis','Clear')
+ }""")
+    if name=='assembly.js':
+        rep('function workspaceCommand(k,v){',read('handling_ui.js')+'\nfunction workspaceCommand(k,v){\n if(serviceCommands(k,v))return true;')
+        rep('return gradeTools()+coverControls()', 'return maintenancePanel()+gradeTools()+coverControls()')
+        rep("if(k==='layerParent')return;","if(k==='layerParent')return;\\n if(k==='servicePick'){serviceCommands('serviceItem',v);return}".replace('\\n','\n'))
+        rep('innerHTML=svg+spanOverlay()', 'innerHTML=svg+serviceOverlay()+spanOverlay()')
+        rep("if(page!=='site'){S.exc=null;", "if(page!=='site'){S.maintenance=null;S.exc=null;")
+        rep("function leaveMasks(){S.exc=null;", "function leaveMasks(){S.maintenance=null;S.exc=null;")
+        rep("function leaveMasks(){S.maintenance=null;", "function leaveMasks(){clearTimeout(S.timer);$('sdStatus').hidden=true;S.maintenance=null;")
+
+    if name=='assembly-model.js':
+        rep("function houseInfo(run){",read("framing.js")+"\nfunction houseInfo(run){")
+        rep('const valid=run.length===12&&run.every(Number.isInteger)',"""const fit=run.length===22?hallSpec(run):null;
+ const valid=(run.length===12||!!fit?.valid)&&run.every(Number.isInteger)""")
+        rep('const columns=Math.max(2,Math.round(len/10.6)),pitch=len/columns;', 'const columns=fit?.bays||Math.max(2,Math.round(len/10.6)),pitch=fit?.grid||len/columns;')
+        rep('area,cost,valid,h,r,style,crane,door,cover,travel,span,len,columns,pitch,cross','area,cost:cost+(fit?.allowance||0),valid,h,r,style,crane,door,cover,travel,span,len,columns,pitch,cross,fit')
+        rep('a[0]===6?a.length===12:accessKind','a[0]===6?[12,22].includes(a.length):accessKind')
+        rep('...cellArgs(cool));','...cellArgs(cool),hallVentKW(model)/1000);')
+    if name=='assembly-world.js':
+        rep('function shopBuilding(scene,v,paths,number=1,quick=false){',read('framing_art.js')+'\nfunction shopBuilding(scene,v,paths,number=1,quick=false){')
+        rep('const step=v.pitch;', '''const step=v.pitch;
+ const hatch=v.fit?.open?hallHatch(v):null;
+ workSteel(root,v,paths,sparse);''')
+        rep('const holes=cuts.roof.map(o=>[o.x-o.r,o.z-o.r,o.x+o.r,o.z+o.r]);','''const holes=cuts.roof.map(o=>[o.x-o.r,o.z-o.r,o.x+o.r,o.z+o.r]);
+  if(hatch)holes.push(hatch);''')
+        rep('for(let i=1;i<length/2;i++)b(zinc,i*2-W', 'for(let i=1;i<length/2;i++)if(!hatch||i*2-W<hatch[0]||i*2-W>hatch[2])b(zinc,i*2-W')
+        rep('const x=((j+.5)/fans-.5)*length;','const x=((j+.5)/fans-.5)*length;\n   if(hatch&&x>hatch[0]-3.5&&x<hatch[2]+3.5)continue;')
+    if name=='assembly.js':
+        rep('function workspaceCommand(k,v){',read('framing_ui.js')+'\nfunction workspaceCommand(k,v){\n if(frameKitCommand(k,v))return true;')
+        rep('return {S,terrainRevision,','return {S,moveLift,terrainRevision,')
+        rep("if(k==='layerParent')return;", """if(k==='layerParent')return;
+ if(k.startsWith('kit.')){workField(+k.slice(4),Math.round(+v*10));return}""")
+        rep('run[j]=+value;\\n if(run[0]===6'.replace('\\n','\n'),"""run[j]=+value;
+ if(run[0]===6&&run.length===22){
+  if(!run[14]){run[15]=0;run[20]=0}
+  if(!run[18])run[19]=0;
+  run[18]=Math.min(run[18],hallSpec(run).bays)
+ }
+ if(run[0]===6""")
+        rep('inner+=row(...houseCovers.map','inner+=frameKitFields(run,v)+row(...houseCovers.map')
+        rep('innerHTML=svg+serviceOverlay()', 'innerHTML=svg+structureOverlay()+serviceOverlay()')
+        rep("if(k==='escape'&&S.exc)", """if(walking&&k==='g'&&!e.repeat&&useLift())return true;
+ if(k==='escape'&&S.exc)""")
+        rep("if(studio.inSandbox()&&surveyGrid){terrainStep(time);return}", """if(studio.S.lift&&studio.moveLift())return;
+ if(studio.inSandbox()&&surveyGrid){terrainStep(time);return}""")
+        rep('function footClearance(){', 'function footClearance(){\n if(studio.S.lift)return;')
+        rep('walking=on;walkKeys.clear();','walking=on;studio.S.lift=null;walkKeys.clear();')
+        rep('const works=raisedWorks(model);\n if(!works.length)return grade;', '''const built=floorAt(model,x,z,from);
+ if(built!==null)return built;
+ const works=raisedWorks(model);
+ if(!works.length)return grade;''')
+        rep("const snapOptions=(inSandbox()?cadControls():'')+", """const snapOptions=(inSandbox()?cadControls()+(n&&(model.grades?.length||shopEntries().some(({v})=>v.fit))?
+ row(btn('kitSnap','Snap XZ','2d'),btn('kitSnap','Seat XYZ','3d')):''):'')+""")
+
+    if name=='assembly-model.js':
+        rep('function corridorTrace(i,rule={}){',read('paths.js')+'\nfunction corridorTrace(i,rule={}){')
+        rep('const obstacles=corridorObstacles(i,margin);','''const obstacles=corridorObstacles(i,margin);
+ if(rule.goal==='service')for(const t of model.parts){
+  if(!serviceTypes.includes(t.k)||t.id===l[0]||t.id===l[2])continue;
+  const box=handlingSpace(t).box.expandByScalar(D*.5+margin);
+  if(!box.containsPoint(x)&&!box.containsPoint(z))obstacles.push({box,type:0})
+ }''')
+        rep('const penalty=bend?Math.max(1.6,D*1.65)+short*9:0;', '''const charge=rule.goal==='dp'?Math.max(4,D*run.bend.K/.017):rule.goal==='length'?.01:rule.goal==='price'?D*3.4:Math.max(1.6,D*1.65);
+   const penalty=bend?charge+short*9:0;''')
+        rep("const weight=1+detour+(rise&&find(l[2]).k==='pump'?6:0);", """const support=rule.goal==='price'&&j!==1?Math.max(0,h.y-1)*.037:rule.goal==='service'&&h.y>3?.22:0;
+   const weight=1+support+detour+(rise&&find(l[2]).k==='pump'?6:0);""")
+    if name=='assembly.js':
+        rep('function benchPanel(){',read('paths_ui.js')+'\nfunction benchPanel(){')
+        rep('if(!batch)return tools+rule+', 'if(!batch)return tools+pathPanel(d)+rule+')
+        rep("if(k==='benchTrace'){if(d)", """if(k==='comparePaths'){compareAlternatives(d);return true}
+ if(k==='candidatePath'&&d){pickAlternative(d,+v);return true}
+ if(k==='benchTrace'){if(d)""")
+        rep("function invalidateBench(d){","function invalidateBench(d){\n d.alternatives=null;d.chosenPath=null;d.testing='';")
+        rep("d[k]=['turn','rule'].includes(k)?v:Number(v);", """if(k==='objective'){
+  d.objective=v;
+  if(d.alternatives?.length){d.alternatives=bestPaths(d.alternatives,v);pickAlternative(d,0)}
+  else syncUI();
+  return
+ }
+ d[k]=['turn','rule'].includes(k)?v:Number(v);""")
+    if name=='hall.css' and css:
+        rep('/* Assembly studio.', '''#sdPage .hwOption{display:flex;align-items:flex-start;flex-direction:column;gap:3px;white-space:normal;padding:8px}
+#sdPage .hwOption small{font:11px var(--sdMono)}
+/* Assembly studio.''')

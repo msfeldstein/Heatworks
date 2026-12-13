@@ -47,7 +47,7 @@ struct Station
     double OutdoorFanFactor=1;
     double CellDutyMW=0, CellDriveMW=0, CellInstalled=0;
     // Optional explicit export network, recomputed at each operating point.
-    double GridLossMW=-1,GridCapital=0,GridService=0;
+    double GridLossMW=-1,GridCapital=0,GridService=0,SiteExtensionMW=0;
     double FieldHeatMW=0, FieldSteamMW=0, FieldFuel=0, FieldCapital=0, FieldHours=8760, FieldAux=0;
     int OutdoorSupply=0; // Nonzero only in the open construction yard.
     // A positive minimum is supplied by the outdoor heat-exchanger iteration.

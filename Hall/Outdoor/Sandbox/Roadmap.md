@@ -4,6 +4,8 @@ Active development in the Unreal project. Career, saved designs and the public p
 
 ## 0.2 · Plant Designer
 
+In progress. [Controls and test evidence](PlantDesigner.md). The interactive CAD, terrain, hall and routing additions are integrated. Remaining work includes pipe fabrication and general junctions, detailed cross-system checks and the end-to-end run.
+
 - [ ] CAD editing. Existing translation grips, coordinates, parallel views, snapping and selection sets. Add rotation grips, fine increments, driving dimensions and constraints, simultaneous views, arbitrary clipping, transparent and exploded views, nested assembly tree, layers, mirrored and linked instances, structural grid and foundation snapping.
 - [ ] Piping. Connect tees, wyes, reducers, manifolds, editable spools, flanges and welds. Material, schedule, insulation and jacket choices. Slopes, underground runs, sleeves, expansion loops and joints, supports, anchors and hangers. Rack routing with price, pressure, distance and access objectives.
 - [ ] Civil. Excavation, grading and condenser pits. Foundations, pedestals, structural grids, steel, elevated floors, grating, stairs, lifts, cranes, removable roof bays, laydown and pull space, trays, conduits, ventilation and finishes. Fit, generate and then edit a turbine hall. Check access, removal paths and penetrations.
