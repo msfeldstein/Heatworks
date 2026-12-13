@@ -1,5 +1,5 @@
 {
-  "productionSHA256": "0a22b1f72b3f3b6d7ff78d02b7bcc5058a37caaca7215454dd9d7e6c0f32ef44",
+  "productionSHA256": "57eb64b070283601a41c2f80bffd0efdc5a120e2415ecc1e5ed1dde5251211d3",
   "readOnlyDraft": false,
   "checks": {
     "test_navigation.cjs": {
@@ -47,14 +47,14 @@
     "test_process.cjs": {
       "exit": 0,
       "output": [
-        "Riverbend No. 1 11 symbols 15 lines 5 ms",
-        "Twin flow 14 symbols 20 lines 7 ms",
+        "Riverbend No. 1 11 symbols 15 lines 7 ms",
+        "Twin flow 14 symbols 20 lines 8 ms",
         "Nuclear steam 11 symbols 15 lines 1 ms",
         "Combined cycle 11 symbols 15 lines 1 ms",
-        "Geothermal flash 9 symbols 12 lines 0 ms",
-        "Riverbend No. 1 11 symbols 16 lines 1 ms",
-        "Large custom train layout 118 symbols 234 lines 33 ms",
-        "Large custom train layout 160 symbols 234 lines 27 ms",
+        "Geothermal flash 9 symbols 12 lines 1 ms",
+        "Riverbend No. 1 11 symbols 16 lines 2 ms",
+        "Large custom train layout 118 symbols 234 lines 50 ms",
+        "Large custom train layout 160 symbols 234 lines 38 ms",
         "Missing main pipe 11 symbols 14 lines 1 ms"
       ]
     },
@@ -133,13 +133,25 @@
     "Sandbox/Tests/switchyard.cjs": {
       "exit": 0,
       "output": [
-        "{\"count\":80,\"exportMW\":1275.6057991330745,\"lossMW\":0.3722541133337136,\"residual\":2.2805519972468602e-10,\"restrictedMW\":949.9612100272568}"
+        "{\"count\":82,\"exportMW\":1275.6057991330745,\"lossMW\":0.3722541133337136,\"residual\":2.2805519972468602e-10,\"restrictedMW\":949.9612100272568}"
       ]
     },
     "Sandbox/Tests/verify_ac.py": {
       "exit": 0,
       "output": [
         "PASS 42 independent AC cases, including taps, parallel circuits and multiple grid ties, largest absolute difference 2.68e-08"
+      ]
+    },
+    "Sandbox/Tests/process_net.cjs": {
+      "exit": 0,
+      "output": [
+        "{\"count\":980,\"profiles\":42,\"worstMW\":0.00003923213464673836}"
+      ]
+    },
+    "Sandbox/Tests/verify_process.py": {
+      "exit": 0,
+      "output": [
+        "PASS independent steam network, 12 HEOS heat and load cases. Maximum relative errors [6.982875888974392e-05, 0.00032500660286774685, 2.0553458246752855e-05, 0.00013721173427591767, 1.2876892780480144e-05, 5.421495344498129e-05, 5.7250185066141525e-06]"
       ]
     },
     "Sandbox/Tests/driving.cjs": {
@@ -224,6 +236,8 @@
         "  blocked: 0,",
         "  unpriced: 0,",
         "  capacity: 1296.428835696489,",
+        "  heatMW: 0,",
+        "  heatSales: 0,",
         "  eff: 31.277762152831297,",
         "  delta: 1296.428835696489,",
         "  margin: 51034.575209705785,",

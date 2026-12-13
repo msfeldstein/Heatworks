@@ -138,3 +138,71 @@ function openProcess(event=null){
 .acBreakers>div{display:flex;flex-wrap:wrap;gap:6px}.acBreakers>div:last-child{max-height:85px;overflow:auto}
 #bay9 .acBreakers button.sdDanger{color:#ffb999;border-color:#a4553c}.acDiagram{max-height:242px}
 /* Assembly studio.''')
+    if name=='assembly-model.js':
+        rep('function validBay(b){',read('circuit.js')+'\n'+read('states.js')+'\n'+read('rates.js')+'\n'+read('service.js')+'\nfunction validBay(b){')
+        rep("row.value=m; m.loop=loopPoint(solution);","row.value=m; m.loop=loopPoint(solution);if(b.processNet)m.basis=pxCapture(u,solution);")
+        rep("if(!validAC(b.stationGrid)", "if(!pxValid(b.processNet)||!validAC(b.stationGrid)")
+        rep("const {stationGrid,headers,district","const {processNet,stationGrid,headers,district")
+        rep("stationAssembly(name,rows,id,serial,headers,stationGrid)", "stationAssembly(name,rows,id,serial,headers,stationGrid,processNet)")
+        rep("return {...active.unit,...(stationGrid?", "return {...active.unit,...(processNet?{processNet}:{}),...(stationGrid?")
+        rep("x.unit.stationGrid!==undefined||", "x.unit.processNet!==undefined||x.unit.stationGrid!==undefined||")
+        rep("serial+1,current.headers,current.stationGrid)", "serial+1,current.headers,current.stationGrid,current.processNet)")
+        rep("serial||2,b.headers,b.stationGrid)", "serial||2,b.headers,b.stationGrid,b.processNet)")
+        rep("const trip=new Map(),alarms=new Set(),attempts=[];", "const trip=new Map(),alarms=new Set(),attempts=[],cycle=pxPrepare(design,rows,view);")
+        rep("network=design.headers?headerReading", "pxTrips(cycle,view,hold);\n  network=design.headers?headerReading")
+        rep("return {network,ac,trip,alarms:", "return {network,ac,trip,cycle,alarms:")
+        rep("const {network,ac,trip}=servicesAtSite;", """const {network,ac,trip,cycle}=servicesAtSite;
+  totals.heatSales=0;totals.heatMW=0;
+  if(cycle){
+   totals.capital+=cycle.cost/1e6;totals.cost+=cycle.cost*(annualRecovery+.015)/1e6;
+   for(const r of rows)if(cycle.metrics.has(r.id))r.value=cycle.metrics.get(r.id)
+  }""")
+        rep("totals.ready++;totals.net+=m.net;", """totals.heatSales+=(m.heatSales||0)*hours/1e6;totals.heatMW+=m.heatMW||0;
+   totals.ready++;totals.net+=m.net;""")
+        rep("totals.eff=totals.heat>0?", "totals.sales+=totals.heatSales;totals.eff=totals.heat>0?")
+        rep("return {rows,totals,conflicts,network,ac,servicesAtSite}", "return {rows,totals,conflicts,network,ac,cycle,servicesAtSite}")
+        rep("return {rows,headers:design.headers,", "return {rows,processNet:design.processNet?clone(design.processNet):undefined,headers:design.headers,")
+        rep("rows=unitEntries(design).map((r,slot)=>({...r,slot,", "rows=unitEntries(design).map((r,slot)=>({...r,processLinked:!!design.processNet,slot,")
+        rep("const data={...m,loop:loopPoint(solution),fuel,", "const data={...m,basis:r.processLinked?pxCapture(r.unit,solution):null,loop:loopPoint(solution),fuel,")
+        rep("const network=sim.network=result.network,ac=sim.ac=result.ac;", """const network=sim.network=result.network,ac=sim.ac=result.ac,cycle=sim.cycle=result.cycle;
+  total.heatMW=0;total.heatSales=0;total.fixed+=(cycle?.cost||0)*.015/8760;
+  for(const r of sim.rows)if(cycle?.metrics.has(r.id))r.point=cycle.metrics.get(r.id);""")
+        rep("total.online++;for(const k of ['gross'", "total.heatMW+=point.heatMW||0;total.heatSales+=point.heatSales||0;total.online++;for(const k of ['gross'")
+        rep("total.margin=total.net*sim.price-total.cost-total.fixed;", "total.margin=total.net*sim.price+total.heatSales-total.cost-total.fixed;")
+        rep("if(sim.headers||sim.stationGrid)Object.assign", "if(sim.headers||sim.stationGrid||sim.processNet)Object.assign")
+        rep("if(failed&&best&&!best.feasible)", "if(!sim.processNet&&failed&&best&&!best.feasible)")
+    if name=='assembly.js':
+        rep("keep.district.serial,keep.headers,sim.stationGrid):{...row.unit,", "keep.district.serial,keep.headers,sim.stationGrid,sim.processNet):{...row.unit,...(sim.processNet?{processNet:sim.processNet}:{}),")
+        rep("const match=sim.headers||sim.stationGrid?", "const match=sim.headers||sim.stationGrid||sim.processNet?")
+        rep("sim.stationGrid=sim.design.stationGrid?", "sim.processNet=sim.design.processNet?clone(sim.design.processNet):undefined;sim.stationGrid=sim.design.stationGrid?")
+        rep("function openProcess(event=null){","function openProcess(event=null){\n if(studio.S.pxPage&&model.processNet&&!pdDialog.open&&studio.inSandbox()){studio.command('pxDrawing','');return}")
+        rep("function workspaceCommand(k,v){",read('process_ui.js')+"\nfunction workspaceCommand(k,v){\n if(inSandbox()&&pxCommand(k,v))return true;")
+        rep("if(k.startsWith('ac.'))", "if(k.startsWith('px.')){pxField(k.slice(3),v);return}if(k.startsWith('ac.'))")
+        rep("if(S.acPage&&model.stationGrid)return acTrace();","if(S.pxPage&&model.processNet)return pxTrace();\n if(S.acPage&&model.stationGrid)return acTrace();")
+        rep("if(S.acPage)return acPanel();","if(S.pxPage)return pxPanel();\n if(S.acPage)return acPanel();")
+        rep("return btn('acPanel',model.stationGrid?", "return btn('pxEnter',model.processNet?'Process · '+(stationForecast().cycle.ok?fmt(t.heatMW,1)+' MWt':'Check lines'):'Steam and feedwater','','sdFull')+btn('acPanel',model.stationGrid?")
+        rep("if(page!=='units'){S.cwPage=false;S.acPage=false}", "if(page!=='units'){S.cwPage=false;S.acPage=false;if(S.pxPage){S.pxPage=false;drawPlant()}}")
+        rep("case 'stationBreaker':{", """case 'stationValve':{
+   const e=sim.processNet?.edges.find(t=>t.id===+v);if(!e)return true;
+   e.open=e.open?0:1;break
+  }
+  case 'stationBreaker':{""")
+        rep("controls+table+acDispatch(sim)+notes", "controls+table+pxDispatch(sim)+acDispatch(sim)+notes")
+        rep("w.point.issue:sim.ac?.error||", "w.point.issue:sim.cycle?.error||sim.ac?.error||(sim.cycle?'Heat sold · '+fmt(sim.total.heatMW,2)+' MWt':'')||")
+        rep("function drawPlant(){",read('process_art.js')+'\nfunction drawPlant(){')
+        rep("objects.clear();glints=[];", "objects.clear();glints=[];if(pxShown()&&model.processNet)pxArt(rig,model);")
+        rep("if(studio.inspectionCAD.poses.size||studio.mutedLine(l)||", "if(pxHidden(model.processNet,model.district?.focus||1,l)||studio.inspectionCAD.poses.size||studio.mutedLine(l)||")
+        rep("function peerMeshes(unit,op){", "function peerMeshes(unit,op,processNet,unitId){")
+        rep("unit.links.forEach((l,i)=>{\n  const r=solution.paths?", "unit.links.forEach((l,i)=>{\n  if(pxHidden(processNet,unitId,l))return;\n  const r=solution.paths?")
+        rep("const stamp=r=>{const a=signal(r);return a?[a.slot,a.on,a.load,sim.weather]:null};", "const stamp=r=>{const a=signal(r);return [a?[a.slot,a.on,a.load,sim.weather]:null,pxShown()?model.processNet:null]};")
+        rep("batch:peerMeshes(model,op)", "batch:peerMeshes(model,op,current.processNet,r.id)")
+        rep("const stamp=r=>{const a=signal(r);return [a?", "const stationNet=model.processNet;\n const stamp=r=>{const a=signal(r);return [a?")
+        rep("pxShown()?model.processNet:null", "pxShown()?stationNet:null")
+        rep("const k=n.k;\n const draw=(path,fill=", """const k=n.k;
+ if(k==='steam'||k==='water')return '<rect x="-33" y="-11" width="66" height="22" rx="6" fill="#193146" stroke="'+(k==='steam'?'#ffc268':'#6eb5e2')+'" stroke-width="3"/><path d="M-20 11v9M0 11v9M20 11v9" stroke="#adc4cc" stroke-width="3"/>';
+ if(k==='valve')return '<path d="M-26 -17L26 17V-17L-26 17Z M0 0V-24H14H-14" fill="#173849" stroke="#c8dfe7" stroke-width="3"/>';
+ const draw=(path,fill=""")
+    if name=='hall.css' and css:
+        rep('/* Assembly studio.', '''.pxEdit{display:grid;gap:7px}
+#bay9 #sdPage .sdRow select[data-sdfield^="px."]{width:45%;flex:1;min-width:0}
+/* Assembly studio.''')

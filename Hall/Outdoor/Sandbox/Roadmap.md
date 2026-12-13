@@ -12,7 +12,7 @@ In progress. [Controls and test evidence](PlantDesigner.md). The interactive CAD
 
 ## 0.3 · Connected Systems
 
-In progress. [Controls, assumptions and verification](ConnectedSystems.md). Active-unit P&ID editing, shared cooling and station electrical networks are integrated.
+In progress. [Controls, assumptions and verification](ConnectedSystems.md). Local and station P&ID editing, shared cooling, AC networks, steam, condensate, heaters, bypasses and district heat are integrated. SteamSuite passed all 24 groups. Remaining work includes commissioning circuits without a standalone local rating, tying individual live readouts and flow effects to the station solution, expanded geometry and full end-to-end testing.
 
 - [ ] Flow network. Multiple boilers and shared headers, cross-connected pumps, shared towers, condensers and feed systems, LP groups, selectable stage bleeds, series and parallel heaters, separate drains and condensate, isolation and bypass, process steam and district heating. Allow incomplete, failed and unconventional models. Conserve mass, energy and pressure across unit boundaries.
 - [ ] Electrical and editing. Shared buses and auxiliary loads. P&ID and 3D construction edit the same connections and parts. Keep identities stable through duplication, undo, saving and unit switching. Diagnose dead ends, conflicting boundaries and solution failures.
