@@ -42,13 +42,14 @@ function pxStation(g,rows){
    if(n.kind==='process'||n.kind==='district'){heatMW+=n.mw;heatSales+=n.mw*n.price}
   }
   if(!(duty>=0)||!linked.size)fault(id,'Unit '+id+' · missing process equipment.');
-  aux+=pumping;
+  const idleCooling=duty>0?0:basis.circulation+basis.fan;
+  aux+=pumping-idleCooling;
   const net=gross-aux;
   if(!(Number.isFinite(net)&&net>0))fault(id,'Unit '+id+' cannot supply its local auxiliaries.');
   const makeup=basis.reject>0?basis.makeup*duty/basis.reject:basis.makeup;
-  const loop=point.loop?{...point.loop,duty}:null;
+  const loop=point.loop?{...point.loop,duty,flow:duty>0?point.loop.flow:0}:null;
   const delta=point.net/net;
-  metrics.set(id,{...point,gross,net,aux,heatMW,heatSales,loop,makeup,pumping,duty,eff:100*net/point.heat,
+  metrics.set(id,{...point,gross,net,aux,heatMW,heatSales,loop,makeup,pumping,duty,idleCooling,eff:100*net/point.heat,
    useful:100*(net+heatMW)/point.heat,lcoe:point.lcoe*delta})
  }
  for(const group of groups){
@@ -108,4 +109,23 @@ function pxJoin(g,rows,kind){
   for(const e of g.edges)if(e.a===common.id)e.mode='split'
  }
  return hub
+}
+
+// Divert the exhaust, all drain returns and the corresponding hotwell
+// connection together. Original legs remain identified and isolated.
+function pxCondenserTie(g,receiver,other){
+ if(receiver?.kind!=='cond'||!other||other.kind!=='cond'||receiver===other)throw Error('Choose two different condensers.');
+ const old=g.edges.filter(e=>e.open&&(e.a===other.id||e.b===other.id));
+ if(!old.some(e=>e.a===other.id)||!old.some(e=>e.b===other.id))throw Error('That condenser is already isolated or disconnected.');
+ for(const e of old){
+  const from=e.a===other.id?receiver:g.nodes.find(t=>t.id===e.a),to=e.b===other.id?receiver:g.nodes.find(t=>t.id===e.b);
+  if(from.id===to.id)throw Error('Check the existing crossover lines.');
+  const q=pxEdge(g,from,to,e.port,e.side);
+  q.mode=e.mode;q.ratio=e.ratio;q.open=e.open;e.open=0;
+  if(to.id===receiver.id&&e.port==='main'){
+   q.mm=Math.max(3400,e.mm);q.count=Math.max(6,e.count);q.u=0;q.level=9
+  }else{
+   q.mm=Math.max(600,e.mm);q.count=Math.max(2,e.count);q.level=-4
+  }
+ }
 }

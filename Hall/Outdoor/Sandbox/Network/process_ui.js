@@ -38,6 +38,9 @@ function pxPanel(){
        row(f('secondary','Pump kPa',0,5000),f('maxFlow','Limit kg/s',1,50000))+
        (!n.issue&&!n.parked?mk('District water',fmt(n.secondaryMass,1)+' kg/s')+mk('Pump load',fmt(n.drive*1000,1)+' kW'):''):''):'')
    ):'')+
+   (n.kind==='cond'&&!n.parked&&g.nodes.some(x=>x.kind==='cond'&&x.id!==n.id)?section('Condense another unit here',
+     list('px.cond',0,g.nodes.filter(x=>x.kind==='cond'&&x.id!==n.id).map(x=>[x.id,pxText(x)]))+
+     btn('pxShareCond','Divert exhaust and hotwell','','sdFull')+help('Closes both ends of the other condenser and transfers its duties here. Ctrl + Z restores the previous routes.')):'')+
    (['expand','reheat','boiler','steam'].includes(n.kind)?section('New extraction',btn('pxBypass','Bypass to condenser','','sdFull')+row(btn('pxTake','District heat','district'),btn('pxTake','Process','process'))+
     help('Starts at 20 MWt and returns condensate to this unit. Edit demand and return temperature on the customer.')):'')+
    section('Connect from N'+n.id,list('px.dest',S.pxDest,g.nodes.filter(t=>t.id!==n.id).map(t=>[t.id,pxText(t)]))+
@@ -116,6 +119,7 @@ function pxCommand(k,v){
    if(['expand','valve'].includes(kind))a.auto=false;
    S.pxId=a.id;break
   }
+  case 'pxShareCond':pxCondenserTie(g,n,g.nodes.find(a=>a.id===+select('cond')));break;
   case 'pxBypass':{
    const dest=g.nodes.find(t=>t.kind==='cond'&&t.unit===n.unit);
    if(!dest)throw Error('No local condenser.');

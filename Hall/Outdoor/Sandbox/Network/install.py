@@ -157,6 +157,7 @@ function openProcess(event=null){
    totals.capital+=cycle.cost/1e6;totals.cost+=cycle.cost*(annualRecovery+.015)/1e6;
    for(const r of rows)if(cycle.metrics.has(r.id))r.value=cycle.metrics.get(r.id)
   }""")
+        rep('totals.cooling+=cooling;', 'totals.cooling+=cooling-(m.idleCooling||0);')
         rep("totals.ready++;totals.net+=m.net;", """totals.heatSales+=(m.heatSales||0)*hours/1e6;totals.heatMW+=m.heatMW||0;
    totals.ready++;totals.net+=m.net;""")
         rep("totals.eff=totals.heat>0?", "totals.sales+=totals.heatSales;totals.eff=totals.heat>0?")
@@ -206,3 +207,17 @@ function openProcess(event=null){
         rep('/* Assembly studio.', '''.pxEdit{display:grid;gap:7px}
 #bay9 #sdPage .sdRow select[data-sdfield^="px."]{width:45%;flex:1;min-width:0}
 /* Assembly studio.''')
+    if name=='assembly-world.js':
+        rep("function cycleStreams(external=null){", read('process_fx.js')+"\nfunction cycleStreams(external=null,processUnit=null){")
+        rep("const {section,links,trains}=cycleLedger(),packet=[];", """const sim=studio.S.stationLive,uid=processUnit??sim?.watch;
+ const {section,links,trains}=pxStreamLedger(sim,uid,cycleLedger()),packet=[];""")
+        rep("for(const group of external||pipes.children){", "pxStationStreams(sim,uid,add);\n  for(const group of external||pipes.children){")
+    if name=='assembly.js':
+        rep("sweeps,cycleStreams(groups)", "sweeps,cycleStreams(groups,unitId)")
+        rep("const stationNet=model.processNet;", """const stationNet=model.processNet;
+ const serviceChanges=sim&&(sim.processNet||sim.headers)?[sim.watch,sim.rows.map(r=>[r.id,r.load,r.on,r.out]),sim.weather,sim.headers]:null;""")
+        rep("pxShown()?stationNet:null", "pxShown()?stationNet:null,serviceChanges")
+        rep("host.innerHTML='<div class=\"sxLiveStrip\">'+", """const cut=inspection&&w.on&&sim.cycle?.nodes.find(n=>n.unit===w.id&&n.part===inspection.id);
+ const instrument=cut&&!cut.issue&&!cut.parked?'<p class="pxInstrument">'+fmt(cut.flow,2)+' kg/s · '+fmt(cut.output.p,3)+' bar · '+fmt(cut.output.t,1)+' °C'+(cut.shaft?' · '+fmt(cut.shaft,2)+' MW shaft':'')+'</p>':'';
+ host.innerHTML='<div class="sxLiveStrip">'+""")
+        rep("(issue?'<p>'+txt(issue)+'</p>':'')+", "instrument+(issue?'<p>'+txt(issue)+'</p>':'')+")

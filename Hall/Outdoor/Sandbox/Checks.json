@@ -1,5 +1,5 @@
 {
-  "productionSHA256": "57eb64b070283601a41c2f80bffd0efdc5a120e2415ecc1e5ed1dde5251211d3",
+  "productionSHA256": "15919d39c6762d64653d3b21e88ec20c104c7d24a8d93dd58cac58772bd510c2",
   "readOnlyDraft": false,
   "checks": {
     "test_navigation.cjs": {
@@ -47,14 +47,14 @@
     "test_process.cjs": {
       "exit": 0,
       "output": [
-        "Riverbend No. 1 11 symbols 15 lines 7 ms",
-        "Twin flow 14 symbols 20 lines 8 ms",
+        "Riverbend No. 1 11 symbols 15 lines 4 ms",
+        "Twin flow 14 symbols 20 lines 6 ms",
         "Nuclear steam 11 symbols 15 lines 1 ms",
         "Combined cycle 11 symbols 15 lines 1 ms",
         "Geothermal flash 9 symbols 12 lines 1 ms",
         "Riverbend No. 1 11 symbols 16 lines 2 ms",
-        "Large custom train layout 118 symbols 234 lines 50 ms",
-        "Large custom train layout 160 symbols 234 lines 38 ms",
+        "Large custom train layout 118 symbols 234 lines 35 ms",
+        "Large custom train layout 160 symbols 234 lines 29 ms",
         "Missing main pipe 11 symbols 14 lines 1 ms"
       ]
     },
@@ -145,7 +145,7 @@
     "Sandbox/Tests/process_net.cjs": {
       "exit": 0,
       "output": [
-        "{\"count\":980,\"profiles\":42,\"worstMW\":0.00003923213464673836}"
+        "{\"count\":1012,\"profiles\":42,\"worstMW\":0.00003923213464673836}"
       ]
     },
     "Sandbox/Tests/verify_process.py": {

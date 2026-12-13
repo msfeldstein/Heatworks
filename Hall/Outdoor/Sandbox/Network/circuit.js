@@ -56,7 +56,7 @@ function pxCapture(b,r){
  for(const [id,bank]of r.banks)if(bank.liftEfficiency){eta[id]=bank.liftEfficiency;if(b.parts.find(q=>q.id===id)?.bank)banks[id]={d:bank.d,b:bank.b}}
  for(const q of r.machines)for(const p of q.drives)generator[p.id]={id:q.generator.id,eta:q.generator.eta*.01,rating:q.generator.rating||1e5};
 
- return {geo:b.parts.some(p=>p.k==='geo'),p:s(60),temp:s(61),pc:s(15)*.01,steam:s(58),main:s(4),pump:s(42),reject:s(5),gross:s(3),aux:s(14),top:s(59),genLoss:s(47),
+ return {geo:b.parts.some(p=>p.k==='geo'),p:s(60),temp:s(61),pc:s(15)*.01,steam:s(58),main:s(4),pump:s(42),reject:s(5),gross:s(3),aux:s(14),top:s(59),genLoss:s(47),circulation:s(40),fan:s(41),
    heatUse:s(78),makeup:s(51),hours:s(49),price:s(50),lines,eta,generator,banks,capacity:r.shell?.epsilon*r.shell?.C||0,
    inlet:r.shell?.entering??0,sink:r.shell?.wetPart??0}
 }

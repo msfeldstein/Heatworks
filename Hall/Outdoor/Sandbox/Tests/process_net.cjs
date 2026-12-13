@@ -76,6 +76,17 @@ for(const fn of [demo,lakeshore,twin9,summit,canyon,cascades,intertie,doubleNetw
  const t=fleetRates(sim);check(t.online===2&&sim.servicesAtSite.trip.has(3),'coupled trip');
  sim.stationGrid.edges[0].closed=true;close(fleetRates(sim).net,r.totals.net);
 }
+{
+ const b=northbank();run(b);b.processNet=pxPlan(b,1);b.processNet=pxPlan(b,3);
+ const g=b.processNet,one=g.nodes.find(t=>t.unit===1&&t.kind==='cond'),two=g.nodes.find(t=>t.unit===3&&t.kind==='cond');
+ const base=stationReport(b);pxCondenserTie(g,one,two);
+ const t=stationReport(b);balance(t.cycle);
+ check(t.totals.ready===4&&t.cycle.index.get(two.id).parked,'share condenser');
+ check(t.cycle.index.get(one.id).press>base.cycle.index.get(one.id).press,'condenser response');
+ close(t.cycle.index.get(one.id).mw,t.cycle.reject);
+ const ref=t.rows.find(r=>r.id===3).value;check(ref.idleCooling>0&&ref.makeup===0&&ref.loop.flow===0,'parked cooling debit');
+ const sim=fleetCreate(b);close(fleetRates(sim).net,t.totals.net);
+}
 return {count,profiles,worstMW:worst}
 `);
 console.log(JSON.stringify(data));

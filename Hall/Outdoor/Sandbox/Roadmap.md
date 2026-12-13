@@ -12,12 +12,14 @@ In progress. [Controls and test evidence](PlantDesigner.md). The interactive CAD
 
 ## 0.3 · Connected Systems
 
-In progress. [Controls, assumptions and verification](ConnectedSystems.md). Local and station P&ID editing, shared cooling, AC networks, steam, condensate, heaters, bypasses and district heat are integrated. SteamSuite passed all 24 groups. Remaining work includes commissioning circuits without a standalone local rating, tying individual live readouts and flow effects to the station solution, expanded geometry and full end-to-end testing.
+In progress. [Controls, assumptions and verification](ConnectedSystems.md). Local and station P&ID editing, shared cooling, AC networks, steam, condensate, heaters, bypasses and district heat are integrated. SteamSuite passed all 24 groups. Remaining work includes commissioning circuits without a standalone local rating, testing additional shared-condenser and isolated-island arrangements, expanded geometry and full end-to-end testing.
 
 - [ ] Flow network. Multiple boilers and shared headers, cross-connected pumps, shared towers, condensers and feed systems, LP groups, selectable stage bleeds, series and parallel heaters, separate drains and condensate, isolation and bypass, process steam and district heating. Allow incomplete, failed and unconventional models. Conserve mass, energy and pressure across unit boundaries.
 - [ ] Electrical and editing. Shared buses and auxiliary loads. P&ID and 3D construction edit the same connections and parts. Keep identities stable through duplication, undo, saving and unit switching. Diagnose dead ends, conflicting boundaries and solution failures.
 
 ## 0.4 · Living Power Station
+
+[Dynamic operation plan and test cases](LivingPowerStation.md).
 
 - [ ] Instant and dynamic modes. Inventories and levels, inertia, pressure, heat transfer, speed and coastdown, vacuum, startup, warmup, cooldown, synchronizing, load response and changing weather. Test time stepping and return to equilibrium.
 - [ ] Control room. Editable instruments, valves, actuators, PID loops, variable speed drives, pump sequencing, logic, permissives, alarms, trend history and custom displays. Diagnose and stabilize an oscillating feedwater loop.
