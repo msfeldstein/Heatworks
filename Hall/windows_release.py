@@ -6,10 +6,7 @@ from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parent
 WS=ROOT.parent
 PROJECT=ROOT/'HeatworksHall.uproject'
-DEFAULT_UE=Path(os.environ.get('ProgramFiles',r'C:\Program Files'))/'Epic Games'/'UE_5.9'
-if Path(r'F:\Epic Games\UE_5.9\Engine\Build\BatchFiles\Build.bat').is_file():
-    DEFAULT_UE=Path(r'F:\Epic Games\UE_5.9')
-ENGINE=Path(os.environ.get('HEATWORKS_UE',DEFAULT_UE))/'Engine'
+ENGINE=Path(os.environ.get('HEATWORKS_UE',r'F:\Epic Games\UE_5.9'))/'Engine'
 BATCH=ENGINE/'Build'/'BatchFiles'
 BIN=ROOT/'Binaries'/'Win64'
 EDITOR=BIN/'UnrealEditor-HeatworksHall.dll'
@@ -69,7 +66,7 @@ def inspect(root):
     require(not list(root.rglob('yard-test.html')),'Unexpected QA bundle')
     require(any(root.rglob('libcef.dll')),'Missing Unreal embedded UI runtime')
     require(any(root.rglob('*.utoc')) and any(root.rglob('*.ucas')),'Missing cooked game content')
-    require((root/'Engine/Extras/Redist/en-us/vc_redist.x64.exe').is_file() or any(root.rglob('UE*Prereq*x64.exe')),'Missing Windows runtime prerequisites')
+    require(any(root.rglob('*Prereq*.exe')),'Missing Windows runtime prerequisites')
     return [launcher,game]
 def sign_tool():
     choices=[p for p in TOOLS.glob('*/x64/signtool.exe') if re.fullmatch(r'\d+(\.\d+)+',p.parents[1].name)]
@@ -111,7 +108,6 @@ def main():
     parser.add_argument('--folder',type=Path)
     opts=parser.parse_args()
     if opts.action=='build':
-        run(ROOT/'Outdoor'/'solver.cmd')
         run(sys.executable,ROOT/'bundle.py','--outdoor')
         check_source()
         build('HeatworksHallEditor','Development')

@@ -2,9 +2,7 @@
 
 [Guide](Guide.md) · [Station engineering](Dispatch.md) · [Model checks](Checks.json) · [Native runs](Native.json)
 
-## Scope of the earlier editor tests
-
-See the [Windows preview](https://github.com/sambisu85/Heatworks/releases) for the subsequent standalone build. The current Checks.json comes from the source checkout without personal drafts.
+## Scope
 
 This cycle used the existing Unreal Engine 5.9 project, the Win64 Development editor in game mode, the embedded local controls and the C++ calculation engine compiled to WebAssembly. The 3D world renders in Unreal. Tests sent simulated pointer, wheel, key and button events through the live interface. Offscreen tests used the isolated OutdoorQA folder. The current sandbox was checked as a read-only copy, and the startup draft and nine utility source files were compared to their initial hashes. No utility campaign was started for testing.
 

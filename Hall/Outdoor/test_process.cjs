@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const read=p=>fs.readFileSync(path.join(__dirname,p),'utf8');
 const {arrangeProcess,pipeDrawing}=new Function(read('process-layout.js')+';return {arrangeProcess,pipeDrawing}')();
-const samples=JSON.parse(read('Sandbox/Tests/Trains.json'));
+const samples=JSON.parse(read('../Saved/OutdoorQA/Trains.json'));
 function verify(d){
  const start=performance.now();
  const pos=arrangeProcess(d),lines=pipeDrawing(d,pos);

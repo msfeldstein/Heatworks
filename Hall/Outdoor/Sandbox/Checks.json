@@ -1,6 +1,6 @@
 {
-  "productionSHA256": "833f55174f1ae57c81783bdaac5b9a030a11208c26834b8dbdfe47b37dbb8fd0",
-  "readOnlyDraft": false,
+  "productionSHA256": "6cf7b90905d0e1324150525a20c7a3c0c8cb4bb87c71a7a883ac41f8c89b7a12",
+  "readOnlyDraft": true,
   "checks": {
     "test_navigation.cjs": {
       "exit": 0,
@@ -47,14 +47,14 @@
     "test_process.cjs": {
       "exit": 0,
       "output": [
-        "Riverbend No. 1 11 symbols 15 lines 6 ms",
-        "Twin flow 14 symbols 20 lines 8 ms",
+        "Riverbend No. 1 11 symbols 15 lines 4 ms",
+        "Twin flow 14 symbols 20 lines 4 ms",
         "Nuclear steam 11 symbols 15 lines 1 ms",
         "Combined cycle 11 symbols 15 lines 1 ms",
-        "Geothermal flash 9 symbols 12 lines 1 ms",
+        "Geothermal flash 9 symbols 12 lines 0 ms",
         "Riverbend No. 1 11 symbols 16 lines 1 ms",
-        "Large custom train layout 118 symbols 234 lines 56 ms",
-        "Large custom train layout 160 symbols 234 lines 41 ms",
+        "Large custom train layout 118 symbols 234 lines 31 ms",
+        "Large custom train layout 160 symbols 234 lines 23 ms",
         "Missing main pipe 11 symbols 14 lines 1 ms"
       ]
     },
@@ -67,7 +67,7 @@
     "Studio/checks.cjs": {
       "exit": 0,
       "output": [
-        "PASS 10 plants 180 duty points 54 expected lockouts 124 pinned runs max imbalance 1.6004975122996257e-12 MW"
+        "PASS 10 plants 180 duty points 54 expected lockouts 124 pinned runs max imbalance 1.6004975122996257e-12 MW and legacy draft"
       ]
     },
     "Studio/panels.cjs": {

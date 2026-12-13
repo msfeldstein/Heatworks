@@ -1,9 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-set "UE=%ProgramFiles%\Epic Games\UE_5.9"
-if exist "F:\Epic Games\UE_5.9\Engine\Build\BatchFiles\Build.bat" set "UE=F:\Epic Games\UE_5.9"
-if defined HEATWORKS_UE set "UE=%HEATWORKS_UE%"
+set "UE=F:\Epic Games\UE_5.9"
 set "TEMP=%~dp0Setup\BuildTemp"
 if not exist "%TEMP%" mkdir "%TEMP%"
 set "TMP=%TEMP%"

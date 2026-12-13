@@ -1,9 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-set "UE=%ProgramFiles%\Epic Games\UE_5.9"
-if exist "F:\Epic Games\UE_5.9\Engine\Build\BatchFiles\Build.bat" set "UE=F:\Epic Games\UE_5.9"
-if defined HEATWORKS_UE set "UE=%HEATWORKS_UE%"
+set "UE=F:\Epic Games\UE_5.9"
 set "UE-LocalDataCachePath=%~dp0Tools\DerivedDataCache"
 if not exist "%UE%\Engine\Binaries\Win64\UnrealEditor.exe" goto missing
 if not exist "%~dp0Hall\Binaries\Win64\UnrealEditor-HeatworksHall.dll" goto missing

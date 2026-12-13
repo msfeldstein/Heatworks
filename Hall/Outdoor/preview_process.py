@@ -4,7 +4,7 @@ import json
 here=Path(__file__).parent
 def read(name):
     return (here/name).read_text(encoding='utf8')
-samples=json.loads(read('Sandbox/Tests/Trains.json'))
+samples=json.loads(read('../Saved/OutdoorQA/Trains.json'))
 assert isinstance(samples,list) and len(samples)==6 and 'nodes' in samples[0]
 samples[-1]['name']='Closed heater'
 page="""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
