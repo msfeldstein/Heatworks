@@ -22,7 +22,7 @@ def main():
     build=digest(yard)
     checks={}
     for f in ['test_navigation.cjs','test_models.cjs','test_process.cjs','test_streams.cjs',
-        'Studio/checks.cjs','Studio/panels.cjs','Studio/verify_physics.py',
+        'Studio/checks.cjs','Studio/panels.cjs','Studio/verify_physics.py','Sandbox/Tests/verify_moisture.py',
         *['Sandbox/Tests/'+n for n in ('balance.cjs','manifold.cjs','switchyard.cjs','verify_ac.py','process_net.cjs','verify_process.py','dynamics.cjs','verify_tubes.py','verify_rotor.py','driving.cjs','organization.cjs','earth.cjs','framing.cjs','fabrication.cjs','grid_balance.cjs','thermal_balance.cjs','fleet_balance.cjs',
             'estate_balance.cjs','verify_supply.py','verify_stations.py')]]:
         run=sys.executable if f.endswith('.py') else 'node'

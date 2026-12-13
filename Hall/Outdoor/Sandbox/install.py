@@ -820,3 +820,6 @@ function workspaceCommand(k,v){
 
     from .Industrial.rotor_install import install_rotors
     install_rotors(name,rep,asset,css)
+
+    from .Industrial.msr_install import install_msr
+    install_msr(name,rep,asset,css)

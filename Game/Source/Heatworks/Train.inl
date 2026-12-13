@@ -194,16 +194,31 @@ static bool Evaluate(const TrainSpec& spec,TrainTrace& tr,const SourceData& src,
         }
         if(!(c.drop>0&&c.out.h>w.L().h))return tr.Fail(2,i);
         steam=c.out;
-        if(atom&&i==0&&n>1){
+        if(atom&&i==0&&n>1&&!lines.Vessel[i]){
             const double x=w.Dry(steam);
             if(x>=0){c.ratio=1-x;steam=w.V();}
         }
         pin=p;
         if(a[2]){
             if(!throttle(ColdReheatLine,i,pin,steam))return tr.Fail(16,i);
+            double* duty=tr.ReheatDuty[i];
+            duty[1]=pin;duty[2]=steam.h;
+            if(lines.Vessel[i]){
+                const Water coldSide(pin);
+                const double quality=coldSide.Dry(steam);
+                if(quality>=0){
+                    c.ratio=(1-quality)*.001*(lines.Vessel[i]-1);
+                    if(c.ratio>=1)return tr.Fail(4,i);
+                    steam=coldSide.H((steam.h-c.ratio*coldSide.L().h)/(1-c.ratio));
+                }
+                pin-=lines.VesselDrop[i];
+                if(pin<.05||pin>300)return tr.Fail(16,i);
+                steam=Water(pin).H(steam.h);
+            }
             Water inlet(pin);
             if(a[2]<=steam.t||a[2]<=inlet.L().t)return tr.Fail(4,i);
             Point hot=inlet.T(a[2]);
+            duty[3]=steam.h;duty[4]=pin;duty[5]=hot.h;
             c.rh=hot.h-steam.h;steam=hot;
             if(a[2]>tr.MaxRH)tr.MaxRH=a[2];
         }
@@ -353,17 +368,29 @@ static bool Evaluate(const TrainSpec& spec,TrainTrace& tr,const SourceData& src,
         mass-=bleeds[i];
         if(mass<=0)return tr.Fail(12,i);
         steam=c.out;
-        if(c.ratio>0){
-            tr.Separator=mass*c.ratio;mass-=tr.Separator;
-            returnedHeat+=tr.Separator*(w.L().h-liquid.h);steam=w.V();draw(w,steam,5,3);
+        if(c.ratio>0&&!lines.Vessel[i]){
+            const double drain=mass*c.ratio;
+            tr.Separator+=drain;mass-=drain;
+            returnedHeat+=drain*(w.L().h-liquid.h);steam=w.V();draw(w,steam,5,3);
         }
         if(c.rh>0){
-            pt.Reheat+=mass*c.rh;
             const auto& cold=lines.at(ColdReheatLine,i);
             tr.WallHeat+=mass*cold.dh;
-            const double before=steam.h-cold.dh;
+            const double initial=steam.h-cold.dh;
+            double* duty=tr.ReheatDuty[i];
+            if(lines.Vessel[i]){
+                Water inlet(duty[1]);
+                draw(inlet,inlet.H(initial),6,850+i);
+                const double drain=mass*c.ratio;
+                duty[0]=drain;tr.Separator+=drain;mass-=drain;
+                returnedHeat+=drain*(inlet.L().h-liquid.h);
+                if(drain>0)draw(inlet,inlet.H(duty[3]),5,3);
+            }
+            const double before=lines.Vessel[i]?duty[3]:initial;
+            duty[6]=mass*c.rh;
+            pt.Reheat+=duty[6];
             Water coil(c.hotP);
-            if(cold.dp||cold.dh)draw(coil,coil.H(before),6,850+i);
+            if(lines.Vessel[i]?lines.VesselDrop[i]>0:(cold.dp||cold.dh))draw(coil,coil.H(before),6,850+i);
             for(int j=1;j<=6;j++)draw(coil,coil.H(before+c.rh*j/6),6,j==6?400+i:0);
             steam=coil.H(before+c.rh);
         }

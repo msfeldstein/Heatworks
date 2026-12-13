@@ -1,5 +1,5 @@
 {
-  "productionSHA256": "0f4e10aa563e9310b7307819e27ba909cd39d312c30e0e0e0fb5621b97ffe7ba",
+  "productionSHA256": "286c0ec34af2e0679a50614a4065db2bac063374bbd3cc3f458b07bef2693264",
   "readOnlyDraft": false,
   "checks": {
     "test_navigation.cjs": {
@@ -47,14 +47,14 @@
     "test_process.cjs": {
       "exit": 0,
       "output": [
-        "Riverbend No. 1 11 symbols 15 lines 4 ms",
-        "Twin flow 14 symbols 20 lines 4 ms",
+        "Riverbend No. 1 11 symbols 15 lines 5 ms",
+        "Twin flow 14 symbols 20 lines 7 ms",
         "Nuclear steam 11 symbols 15 lines 1 ms",
         "Combined cycle 11 symbols 15 lines 1 ms",
-        "Geothermal flash 9 symbols 12 lines 0 ms",
+        "Geothermal flash 9 symbols 12 lines 1 ms",
         "Riverbend No. 1 11 symbols 16 lines 1 ms",
-        "Large custom train layout 118 symbols 234 lines 28 ms",
-        "Large custom train layout 160 symbols 234 lines 23 ms",
+        "Large custom train layout 118 symbols 234 lines 32 ms",
+        "Large custom train layout 160 symbols 234 lines 22 ms",
         "Missing main pipe 11 symbols 14 lines 1 ms"
       ]
     },
@@ -116,6 +116,12 @@
         "  \"saturatedBoreMM\": 130.28091036930766,",
         "  \"superheatedBoreMM\": 114.70309959626903",
         "}"
+      ]
+    },
+    "Sandbox/Tests/verify_moisture.py": {
+      "exit": 0,
+      "output": [
+        "543 assertions 60 samples 3.923213463963293e-05 MW agreement. HEOS max relative differences {'drain': 0.00018873106789023505, 'separated h': 9.17778996284924e-06, 'MW': 0.00043128927548182275}"
       ]
     },
     "Sandbox/Tests/balance.cjs": {

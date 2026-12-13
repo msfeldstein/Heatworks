@@ -1,0 +1,17 @@
+clean();replace(lakeshore());const net=s(0);
+choosePart(3);choose('msDesign');
+const p=find(3),v=()=>solution.vessels?.get(3);
+check(p.msr&&solution.solved&&!solution.faults.length,'MSR retrofit');
+check(v().drain>150&&near(v().m,solution.runs.get(1).flow.mass)&&near(v().forward,[2,3,4].reduce((a,i)=>a+solution.runs.get(i).flow.mass,0)),'wet line and three hot legs');
+enter('ms.drain',80);check(v().fault.includes('flooded')&&solution.faults.length,'drain failure');
+enter('ms.drain',290);enter('ms.capture',90);check(v().heat>205&&v().drain<145,'moisture carryover');
+choose('msTab','bundle');enter('ms.foul',80);check(v().fault.includes('area'),'blocked area');
+enter('ms.foul',4);enter('ms.stages',1);check(v().zones.length===1,'one bank');enter('ms.stages',2);
+choose('msTab','duty');check(!solution.faults.length,'serviceable');
+await shot(491);act('inspect');angle=.4;elevation=.41;range*=1.06;applyCamera();await pause(420);await shot(492);
+act('waterCut');angle=.29;elevation=.56;range*=.85;applyCamera();await pause(420);await shot(493);
+act('inspect');$('test9').click();check(live,'live operation');choosePart(3);act('inspect');act('waterCut');angle=.35;elevation=.51;range*=.95;applyCamera();
+check(cycleStreams().length>450,'MSR streams active');await pause(450);await shot(494);
+act('inspect');$('test9').click();choosePart(3);choose('msRemove');check(!find(3).msr&&near(s(0),net),'legacy restored');
+act('undo');check(find(3).msr.capture===90&&validBay(JSON.parse(JSON.stringify(model))),'MSR undo and restore');
+clean();log('MOISTURE DONE');

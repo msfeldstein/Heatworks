@@ -27,6 +27,10 @@ enum LineLeg { AdmissionLine,ColdReheatLine,ExhaustLine,BleedLine,HeaterFeedLine
                DrainLine,PumpSuctionLine,BoilerFeedLine,CrossoverLine,HoodLine,LineLegCount };
 struct RunLoss {double dp=0,dh=0;}; // bar, kJ/kg. Positive means loss.
 struct RouteDuty {
+    // Zero preserves the original separation model. Values 1..1001
+    // encode the fraction of entrained liquid captured at a reheat vessel.
+    int Vessel[MaxSections]={};
+    double VesselDrop[MaxSections]={}; // internal steam loss, bar
     int FinalFeedStart=-1; // Heater index immediately downstream of the explicit feed pump.
     RunLoss lines[LineLegCount][MaxSections]={};
     const RunLoss& at(int leg,int index=0)const{return lines[leg][index];}
@@ -42,6 +46,8 @@ struct TrainTrace {
     int Count=0,Error=0,At=0;
     double Sections[MaxSections][6]={},Heaters[MaxHeaters][5]={};
     double Shaft[3]={},Exits[3]={},Separator=0,MaxRH=0;
+    // Liquid drain fraction, inlet p/h, bundle inlet h, outlet p/h, heat per kg main.
+    double ReheatDuty[MaxSections][7]={};
     int OpenCount=0,PairError=0;
     double Rows[MaxSections][MaxPairs][6]={}; // p, jet m/s, work, stator & rotor losses, h
     double Feed[4]={}; // Final lift: saturated suction bar, deg C, density, head m.

@@ -32,7 +32,10 @@ function cycleLedger(plant=solution){
    }
   }
   if(type===2)section.set(id,t.heaters[i]);
-  if(type===3)section.set(id,{inlet:t.stages[i].forward,outlet:t.stages[i].forward});
+  if(type===3){
+   const outlet=t.stages[i].forward,drain=plant.vessels?.has(id)?Math.max(0,t.stages[i].outlet-outlet):0;
+   section.set(id,{inlet:outlet+drain,outlet,drain})
+  }
   if(type===6)section.set(id,{inlet:t.mass,outlet:t.mass})
  }
  for(const [index,[from,key,to]] of model.links.entries()){
