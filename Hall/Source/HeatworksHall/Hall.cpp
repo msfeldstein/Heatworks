@@ -104,6 +104,7 @@ UStaticMesh* AHallHUD::Turn(const TArray<FVector2D>& P,int Sides,bool TowerUV,do
 #include "Sound/SoundWaveProcedural.h"
 #include "YardAudio.inl"
 #include "YardLight.inl"
+#include "BladeGeometry.inl"
 void AHallHUD::BeginPlay(){
     Super::BeginPlay();
     auto* PC=GetOwningPlayerController();
@@ -150,6 +151,17 @@ void AHallHUD::BeginPlay(){
         // Natural draft shell with an open inlet and a returned top edge. Coordinates in metres.
         Shapes.Add(Turn({{40,7},{40,7.7},{39.4,8},{36.7,17},{33.1,30},{30.3,42},{28,54},{26.45,67},{25.8,78},{25.65,85},{25.85,94},{26.55,103},{28.15,115},{28.5,115.3},{28.5,116},{27.7,116},{26.18,103},{25.5,94},{25.3,85},{25.45,78},{26.1,67},{27.65,54},{29.95,42},{32.75,30},{36.35,17},{39,7}}));
 #include "EquipmentSections.inl"
+        // Indices 64 through 74 are ten-degree twist bins on the yard bridge.
+        check(Shapes.Num()<=64);
+        UStaticMesh* FallbackFoil=Shapes[0].Get();
+        while(Shapes.Num()<64)Shapes.Add(FallbackFoil);
+        int32 FoilCount=0;
+        for(int32 Twist=-50;Twist<=50;Twist+=10){
+            UStaticMesh* Foil=YardFoil(this,Paint.Get(),Twist);
+            if(Foil)++FoilCount;
+            Shapes.Add(Foil?Foil:FallbackFoil);
+        }
+        UE_LOG(LogTemp,Display,TEXT("Yard airfoil library %d of 11"),FoilCount);
         ReactorFinish=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Heatworks/M_PrairiePWR.M_PrairiePWR"));
         Paving=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Heatworks/M_Paving.M_Paving"));
         StreamFinish=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Heatworks/M_ProcessFlow.M_ProcessFlow"));

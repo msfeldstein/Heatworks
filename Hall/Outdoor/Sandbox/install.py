@@ -817,3 +817,6 @@ function workspaceCommand(k,v){
 
     from .Industrial.install import industrial
     industrial(name,rep,asset,css)
+
+    from .Industrial.rotor_install import install_rotors
+    install_rotors(name,rep,asset,css)

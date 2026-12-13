@@ -26,7 +26,7 @@ In progress. [Operating guide, simplifications and test evidence](LivingPowerSta
 
 ## 0.5 · Industrial Realism
 
-In progress. [Equipment notebook](IndustrialRealism.md). The water-cooled condenser has an optional physical bundle editor with adjustable geometry, hydraulic and thermal response, air extraction, hotwell storage and a cutaway. Other equipment, environments, presentation and end-to-end testing remain open.
+In progress. [Equipment notebook](IndustrialRealism.md). The water-cooled condenser has an optional physical bundle editor with adjustable geometry, hydraulic and thermal response, air extraction, hotwell storage and a cutaway. The turbine workshop now drives casing size, annulus, blade and steam geometry, rotating hardware, pressure schedules and duty. RotorSuite passed 27 groups. Reheat and moisture separation, other equipment, environments, presentation and end-to-end testing remain open.
 
 - [ ] Equipment sizing drives dimensions, routing, access and costs. Turbine casing, split flow, blades, diaphragms, rotor, bearings, exhaust, seals, turning gear, moisture separation, reheat and last stage. Condenser bundles, tube design, waterboxes, passes, shells, pressure zones, hotwell, air removal, fouling and plugging.
 - [ ] Steam generators, deaerators, heater zones, pump stages, impellers, motors, generators, compressor and gas turbines, multi-pressure HRSG, tower fill and fans, water treatment, switchgear and motor controls. Inspect and configure each family.
