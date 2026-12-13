@@ -1,7 +1,7 @@
 # Heatworks Outdoor Works
 ## Build a station in the valley
 
-[Launch on this PC](<../../../Play Outdoor.cmd>) · [Plant gallery](Gallery.md) · [Engineering and cost model](Dispatch.md) · [Test record](Verification.md)
+[Plant Designer tools](PlantDesigner.md) · [Launch on this PC](<../../../Play Outdoor.cmd>) · [Plant gallery](Gallery.md) · [Engineering and cost model](Dispatch.md) · [Test record](Verification.md)
 
 ![Northbank from the river crossing](Gallery/Northbank.png)
 

@@ -1,5 +1,5 @@
 {
-  "productionSHA256": "fb1c8548fb469d6d564c6056eaf2eb0e1a6030b7b7e2b49cd2e10413a08df7c7",
+  "productionSHA256": "054df74ad1d0f4cd9b6cddc37d0b8e557b6d67350111d6988502c78d72d5ecda",
   "readOnlyDraft": false,
   "checks": {
     "test_navigation.cjs": {
@@ -48,13 +48,13 @@
       "exit": 0,
       "output": [
         "Riverbend No. 1 11 symbols 15 lines 4 ms",
-        "Twin flow 14 symbols 20 lines 8 ms",
+        "Twin flow 14 symbols 20 lines 6 ms",
         "Nuclear steam 11 symbols 15 lines 1 ms",
         "Combined cycle 11 symbols 15 lines 1 ms",
-        "Geothermal flash 9 symbols 12 lines 1 ms",
+        "Geothermal flash 9 symbols 12 lines 0 ms",
         "Riverbend No. 1 11 symbols 16 lines 1 ms",
-        "Large custom train layout 118 symbols 234 lines 33 ms",
-        "Large custom train layout 160 symbols 234 lines 23 ms",
+        "Large custom train layout 118 symbols 234 lines 28 ms",
+        "Large custom train layout 160 symbols 234 lines 22 ms",
         "Missing main pipe 11 symbols 14 lines 1 ms"
       ]
     },
@@ -141,6 +141,12 @@
       "exit": 0,
       "output": [
         "PASS 17 ventilation load points, 5 frame spacings, hatch sweep, grid, lifts, 4 rotations, retaining wall and extension"
+      ]
+    },
+    "Sandbox/Tests/fabrication.cjs": {
+      "exit": 0,
+      "output": [
+        "PASS NPS chart, route trade-off, fabrication records, reducer event, piece lengths and steam, feed and cooling losses"
       ]
     },
     "Sandbox/Tests/grid_balance.cjs": {

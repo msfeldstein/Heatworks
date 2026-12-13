@@ -260,33 +260,7 @@ def designer(name,rep,splice,asset,css):
         rep("const snapOptions=(inSandbox()?cadControls():'')+", """const snapOptions=(inSandbox()?cadControls()+(n&&(model.grades?.length||shopEntries().some(({v})=>v.fit))?
  row(btn('kitSnap','Snap XZ','2d'),btn('kitSnap','Seat XYZ','3d')):''):'')+""")
 
-    if name=='assembly-model.js':
-        rep('function corridorTrace(i,rule={}){',read('paths.js')+'\nfunction corridorTrace(i,rule={}){')
-        rep('const obstacles=corridorObstacles(i,margin);','''const obstacles=corridorObstacles(i,margin);
- if(rule.goal==='service')for(const t of model.parts){
-  if(!serviceTypes.includes(t.k)||t.id===l[0]||t.id===l[2])continue;
-  const box=handlingSpace(t).box.expandByScalar(D*.5+margin);
-  if(!box.containsPoint(x)&&!box.containsPoint(z))obstacles.push({box,type:0})
- }''')
-        rep('const penalty=bend?Math.max(1.6,D*1.65)+short*9:0;', '''const charge=rule.goal==='dp'?Math.max(4,D*run.bend.K/.017):rule.goal==='length'?.01:rule.goal==='price'?D*3.4:Math.max(1.6,D*1.65);
-   const penalty=bend?charge+short*9:0;''')
-        rep("const weight=1+detour+(rise&&find(l[2]).k==='pump'?6:0);", """const support=rule.goal==='price'&&j!==1?Math.max(0,h.y-1)*.037:rule.goal==='service'&&h.y>3?.22:0;
-   const weight=1+support+detour+(rise&&find(l[2]).k==='pump'?6:0);""")
-    if name=='assembly.js':
-        rep('function benchPanel(){',read('paths_ui.js')+'\nfunction benchPanel(){')
-        rep('if(!batch)return tools+rule+', 'if(!batch)return tools+pathPanel(d)+rule+')
-        rep("if(k==='benchTrace'){if(d)", """if(k==='comparePaths'){compareAlternatives(d);return true}
- if(k==='candidatePath'&&d){pickAlternative(d,+v);return true}
- if(k==='benchTrace'){if(d)""")
-        rep("function invalidateBench(d){","function invalidateBench(d){\n d.alternatives=null;d.chosenPath=null;d.testing='';")
-        rep("d[k]=['turn','rule'].includes(k)?v:Number(v);", """if(k==='objective'){
-  d.objective=v;
-  if(d.alternatives?.length){d.alternatives=bestPaths(d.alternatives,v);pickAlternative(d,0)}
-  else syncUI();
-  return
- }
- d[k]=['turn','rule'].includes(k)?v:Number(v);""")
-    if name=='hall.css' and css:
-        rep('/* Assembly studio.', '''#sdPage .hwOption{display:flex;align-items:flex-start;flex-direction:column;gap:3px;white-space:normal;padding:8px}
-#sdPage .hwOption small{font:11px var(--sdMono)}
-/* Assembly studio.''')
+    from .piping import install_piping
+    install_piping(name,rep,asset,css)
+    from ..Network.install import install_network
+    install_network(name,rep,asset,css)
