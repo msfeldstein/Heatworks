@@ -74,7 +74,7 @@ function createWorld(T){
  const scene=new T.Scene();
  const persp=new T.PerspectiveCamera(50,1,.25,9000);
  const ortho=new T.OrthographicCamera(-1,1,1,-1,.25,20000);
- let camera=persp,valley=false;
+ let camera=persp;
 
  const moods=[
   {sky:0x9fc3d6,fog:0xb7cdd4,sun:0xfff2dc,sunI:2.6,hemi:[0xcfe3ef,0x6d6a55,1.1]},
@@ -202,7 +202,6 @@ function createWorld(T){
   const e=camera.projectionMatrix.elements;
   if(camera.isPerspectiveCamera){e[8]=F[7];e[9]=F[8]}else{e[12]-=F[7];e[13]-=F[8]}
   camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
-  valley=F[10]>=.5;
   gl.setSize(w,h,false)
  }
  let lightDirty=true;
@@ -236,7 +235,7 @@ function createWorld(T){
  for(const k of layers.keys())receive(k);
  const loop=()=>{draw();requestAnimationFrame(loop)};
  if(config.live!==false)requestAnimationFrame(loop);
- return {receive,draw,get valley(){return valley}}
+ return {receive,draw}
 }
 
 const boot=()=>{
