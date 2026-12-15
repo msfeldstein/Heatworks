@@ -118,6 +118,12 @@ function createWorld(T){
   return materials.get(hex)
  };
 
+ // Site plant tints are foliage placeholders; Unreal and macOS swap in tree meshes.
+ const fit=(g,y,sy=1)=>g.scale(1,sy,1).translate(0,y,0);
+ const trunk={geometry:fit(new T.CylinderGeometry(.05,.07,.4,7),-.3),material:new T.MeshStandardMaterial({color:0x5b4633,roughness:1})};
+ const crowns=[[fit(new T.ConeGeometry(.42,.85,9),.08),0x35552c],[fit(new T.IcosahedronGeometry(.46,1),.1,.8),0x4a7236],[fit(new T.IcosahedronGeometry(.5,1),-.05,.7),0x5d8442]]
+  .map(([geometry,hex])=>({geometry,material:new T.MeshStandardMaterial({color:hex,roughness:.95,flatShading:true})}));
+ const plants=new Map([[0x71bd42,0],[0x71bd43,1],[0x71bd44,2]]);
  const groups=new Map();
  const m4=new T.Matrix4(),pos=new T.Vector3(),quat=new T.Quaternion(),scl=new T.Vector3();
  function replaceGroup(key,group){
@@ -136,14 +142,17 @@ function createWorld(T){
   const group=new T.Group();
   for(const [k,list] of buckets){
    const shape=Math.floor(k/16777216),color=k%16777216;
-   const mesh=new T.InstancedMesh(geometries[shape],material(color),list.length);
-   list.forEach((i,j)=>{
-    pos.set(F[i+2],F[i+3],F[i+4]);quat.set(F[i+5],F[i+6],F[i+7],F[i+8]).normalize();scl.set(F[i+9],F[i+10],F[i+11]);
-    mesh.setMatrixAt(j,m4.compose(pos,quat,scl))
-   });
-   mesh.castShadow=mesh.receiveShadow=gl.shadowMap.enabled;
-   mesh.frustumCulled=false;
-   group.add(mesh)
+   const parts=plants.has(color)?[trunk,crowns[plants.get(color)]]:[{geometry:geometries[shape],material:material(color)}];
+   for(const part of parts){
+    const mesh=new T.InstancedMesh(part.geometry,part.material,list.length);
+    list.forEach((i,j)=>{
+     pos.set(F[i+2],F[i+3],F[i+4]);quat.set(F[i+5],F[i+6],F[i+7],F[i+8]).normalize();scl.set(F[i+9],F[i+10],F[i+11]);
+     mesh.setMatrixAt(j,m4.compose(pos,quat,scl))
+    });
+    mesh.castShadow=mesh.receiveShadow=gl.shadowMap.enabled;
+    mesh.frustumCulled=false;
+    group.add(mesh)
+   }
   }
   return group
  }

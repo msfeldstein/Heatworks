@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Linux counterpart of Hall/Outdoor/solver.cmd. Uses Zig when present, otherwise clang + wasm-ld.
+# Optional argument: output path relative to Game (default ../Hall/Outdoor/sim.wasm).
 set -euo pipefail
 cd "$(dirname "$0")/../Game"
-OUT=../Hall/Outdoor/sim.wasm
+OUT="${1:-../Hall/Outdoor/sim.wasm}"
 FLAGS=(-Wl,--no-entry -Wl,--export-memory -Wl,-z,stack-size=524288 -O2 -g0 -fno-exceptions -fno-rtti -fno-builtin)
 ZIG="${HEATWORKS_ZIG:-$(command -v zig || true)}"
 if [[ -n "$ZIG" ]]; then
