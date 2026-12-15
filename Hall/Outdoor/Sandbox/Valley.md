@@ -35,7 +35,7 @@ The vehicle and freight movements are scenery. They carry no fuel inventory. Sta
 | Orbit | Circles the subject once and cuts to the next shot. |
 | Cut | Holds the pose for its full duration and then changes shots immediately. |
 
-The last shot leads back to the first. The map shows the horizontal track. Arc, Dolly and Fly over have eased starts and stops. A light change happens at a shot boundary. Low routes can clip through steel or foliage, so use the preview. Playback is real time in Unreal. It does not write a video file.
+The last shot leads back to the first. The map shows the horizontal track. Arc, Dolly and Fly over have eased starts and stops. A light change happens at a shot boundary. Low routes can clip through steel or foliage, so use the preview. Playback is real time in Unreal. It does not write a video file. To render a sequence to MP4 or WebM, use the [Linux flythrough recorder](../../../README.md#record-a-flythrough-on-linux).
 
 ![Editable camera route](Gallery/Flythrough.png)
 

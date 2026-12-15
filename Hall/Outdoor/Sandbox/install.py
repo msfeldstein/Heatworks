@@ -767,7 +767,7 @@ function workspaceCommand(k,v){
   };
   $('guide9').classic=()=>dialog9('Outdoor works'""")
         rep('function workspaceCommand(k,v){',asset('manual.js').replace('classicControls()', "$('guide9').classic()")+"\nfunction workspaceCommand(k,v){\n if(inSandbox()&&helpAction(k,v))return true;")
-        rep('return {S,atlasTransform,','return {S,sandboxGuide,atlasTransform,')
+        rep('return {S,atlasTransform,','return {S,sandboxGuide,fieldCatalog,flyCamera,atlasTransform,')
 
 
     if name=='assembly.js':

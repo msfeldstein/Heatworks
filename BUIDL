@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Heatworks build command. Wraps Hall/bundle.py and compiles the solver first
+# when the bundle's sim.wasm is missing or older than the C++ source. Arguments pass through to bundle.py.
+#   ./BUIDL                                  Assembly Hall index.html
+#   ./BUIDL --outdoor                        playable yard.html
+#   ./BUIDL --outdoor --test --flythrough-reel   flythrough recording page
+#   ./BUIDL --solver ...                     force a solver rebuild
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+PY="$(command -v python3 || command -v python)"
+args=()
+solver=0
+for a in "$@"; do
+  if [[ "$a" == "--solver" ]]; then solver=1; else args+=("$a"); fi
+done
+if [[ " ${args[*]-} " == *" --outdoor "* ]]; then WASM="$ROOT/Hall/Outdoor/sim.wasm"; else WASM="$ROOT/Game/Preview/sim.wasm"; fi
+if (( solver )) || [[ ! -f "$WASM" ]] || [[ -n "$(find "$ROOT/Game/Source/Heatworks" "$ROOT/Game/Preview/bridge.cpp" -newer "$WASM" -print -quit)" ]]; then
+  echo "BUIDL: compiling solver"
+  "$ROOT/Linux/solver.sh" "$WASM"
+fi
+cd "$ROOT/Hall"
+exec "$PY" bundle.py "${args[@]}"

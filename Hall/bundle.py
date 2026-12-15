@@ -86,10 +86,11 @@ if '--test' in sys.argv and outdoor:
     hook=' return {enter:enter9,render:render9,'
     test=change(page,hook,text('test.js',here/'Outdoor')+'\n'+hook)
     test=change(test,'/*PROCESS_TESTS*/',text('process-tests.js',here/'Outdoor'))
-    if '--sandbox-test' in sys.argv:
+    if '--sandbox-test' in sys.argv or '--flythrough-reel' in sys.argv:
         tests=here/'Outdoor'/'Sandbox'/'Tests'
         suite=text('native.js',tests)
         blocks=[a[5:] for a in sys.argv if a.startswith('--sx-')]
+        if '--flythrough-reel' in sys.argv:blocks.append('reel')
         for key in blocks:
             if not key.replace('_','').isalnum():raise ValueError('Bad sandbox test name')
         suite=change(suite,'// NATIVE BLOCKS','\n'.join('{\n'+text(key+'.js',tests)+'\n}' for key in blocks))

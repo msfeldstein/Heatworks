@@ -33,9 +33,20 @@ To run the model tests separately, install Node.js 24 and use the following in P
 ```powershell
 python -m pip install CoolProp==8.1.0
 .\Hall\Outdoor\solver.cmd
-python Hall/bundle.py --outdoor
+.\BUIDL.cmd --outdoor
 python Hall/Outdoor/Sandbox/Tests/check_release.py
 ```
+
+## Record a flythrough on Linux
+
+`BUIDL` is the build command on every platform. It wraps `Hall/bundle.py`, passes its arguments through and compiles the solver first when an outdoor bundle needs it (`BUIDL.cmd` on Windows). On Linux, install Python 3, Node.js 22 or later, Google Chrome or Chromium, ffmpeg, and Zig 0.15.2 or clang with lld.
+
+```bash
+./BUIDL --outdoor --test --flythrough-reel
+node Linux/record_flythrough.mjs --station Lakeshore --out Releases/Lakeshore.mp4
+```
+
+The recorder opens the isolated QA page in headless Chrome. `Linux/host.js` stands in for the Unreal host: it answers the same `window.ue.hall` calls and draws the submitted scene with three.js behind the controls. The regression suite runs first. The reel then loads a gallery station, plays its saved flythrough or an automatic flight, and captures every frame from the timeline, so the video follows the editor preview exactly. Name any gallery station with `--station`, and add `--auto` to replace its saved shots with the generated flight. `--save-design FILE` writes the rendered station. Replay it, or a player's `Hall/Saved/OutdoorDesigns/Draft.json`, with `--design FILE` to render the same frames again. `--seconds`, `--fps`, `--speed`, `--size 1920x1080`, `--hud` and `--frames DIR` adjust the output. Rendering uses software WebGL, about one second per 1536 × 900 frame. The Linux view has no valley terrain or animated machinery. Use Unreal for final-quality images.
 
 **Hall** contains the active Unreal project. **Game** includes the simulation code and earlier prototypes. Some historical guides refer to local exports outside this repository. Builds, personal designs, toolchains and caches are excluded. Run `git config --local core.hooksPath .githooks` to enable the included check for locally generated secrets before committing.
 
